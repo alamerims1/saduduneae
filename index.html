@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sadu Dune · قهوة اليوم</title>
+<meta name="claude:search" content="صفحة تشويقية لقهوة مختصة منزلية قبل الافتتاح، تعرض قهوة اليوم المحضّرة بطريقة V60 بدون أسعار ولا أسماء محاصيل. تصميم داكن بألوان القهوة والكريمي مع نقشة السدو والهجن، وتصاميم الأكواب، ومؤثرات تفاعلية مثل الزر المغناطيسي وضوء المؤشر والبطاقات المائلة. تشبه صفحة 'قريبًا' لمقهى.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#140d08;--bg2:#1d140d;--coffee:#3B2518;--caramel:#8A5A3B;--cream:#F2EADB;--sand:#D6BF98;--rust:#B23A22;--line:rgba(242,234,219,.12);--mx:-999px;--my:-999px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.2;margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:20px}
+.logo{font-family:Marcellus,serif;letter-spacing:.06em;font-size:22px;white-space:nowrap;direction:ltr;display:inline-flex;align-items:center;gap:.35em;text-decoration:none}
+.logo i{width:.32em;height:.32em;background:var(--rust);transform:rotate(45deg);display:inline-block}
+.sadu{height:44px;background:url(img/sadu.jpg) repeat-x center/auto 100%}
+
+/* spotlight overlay on dark page */
+.spot{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(214,191,152,.07),transparent 60%)}
+
+/* sticky nav */
+nav{position:sticky;top:0;z-index:50;transition:padding .3s,background .3s,border-color .3s;padding-block:22px;border-bottom:1px solid transparent}
+nav.small{padding-block:10px;background:rgba(20,13,8,.62);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav.small .logo{font-size:19px}
+.logo{transition:font-size .3s}
+.menu{position:relative}
+.menu>button{font:inherit;font-size:15px;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:99px;padding:9px 18px;min-height:44px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:background .2s,border-color .2s}
+.menu>button:hover,.menu.open>button{background:rgba(242,234,219,.08);border-color:var(--caramel)}
+.menu>button svg{transition:transform .25s}
+.menu.open>button svg{transform:rotate(180deg)}
+.drop{position:absolute;inset-inline-end:0;top:calc(100% + 10px);width:230px;padding:8px;border-radius:16px;background:rgba(29,20,13,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.22s}
+.menu.open .drop{opacity:1;visibility:visible;transform:none}
+.drop a{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:10px;text-decoration:none;font-size:15px;transition:background .15s,padding .2s}
+.drop a:hover,.drop a:focus-visible{background:rgba(138,90,59,.28);padding-inline-start:20px}
+.drop a span{color:var(--sand);font-size:13px}
+
+/* hero */
+.hero{position:relative;z-index:2;padding-block:32px 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--sand);border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--rust);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800;margin:18px 0 14px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--sand)}
+.hero p{max-width:30em;color:rgba(242,234,219,.78);margin:0 0 30px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:500;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:99px;text-decoration:none;border:1px solid var(--line);cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.btn.main{background:var(--cream);color:var(--coffee);border-color:var(--cream);font-weight:700}
+.btn.main:hover{background:var(--sand);box-shadow:0 10px 40px rgba(214,191,152,.25)}
+.btn.ghost{background:transparent;color:var(--cream)}
+.btn.ghost:hover{border-color:var(--caramel);background:rgba(138,90,59,.15)}
+.btn:active{transform:scale(.97)}
+.mag{transition:transform .45s cubic-bezier(.2,.9,.3,1.4),background .2s,box-shadow .2s}
+.mag.near{transition:transform .12s ease-out,background .2s,box-shadow .2s}
+.mag .in{display:inline-flex;gap:10px;align-items:center;transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.mag.near .in{transition:transform .12s}
+.heroimg{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.heroimg img{width:100%;height:100%;object-fit:cover}
+.heroimg .stamp{position:absolute;bottom:18px;inset-inline-start:18px;background:rgba(20,13,8,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:14px;transform:translateZ(40px)}
+.heroimg .stamp strong{display:block;font-family:"Noto Kufi Arabic";font-size:17px}
+
+/* sections */
+section{position:relative;z-index:2;padding-block:88px}
+.head{max-width:620px;margin-bottom:40px}
+.head h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin-bottom:12px}
+.head p{color:rgba(242,234,219,.72);margin:0}
+
+/* glow cards (spotlight border) */
+.glow{position:relative;border-radius:22px;background:var(--bg2);border:1px solid var(--line);isolation:isolate}
+.glow::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--x,-999px) var(--y,-999px),var(--sand),rgba(178,58,34,.6) 35%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
+.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--x,-999px) var(--y,-999px),rgba(214,191,152,.07),transparent 65%);pointer-events:none;z-index:2}
+
+/* today */
+.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.today .l{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;gap:22px;justify-content:center}
+.date{color:var(--sand);font-size:15px}
+.today h3{font-size:clamp(30px,4vw,44px);font-weight:800}
+.v60{display:flex;align-items:center;gap:18px}
+.v60 svg{flex:none}
+.v60 b{font-family:Marcellus,serif;font-size:40px;font-weight:400;direction:ltr;letter-spacing:.04em}
+.v60 small{display:block;color:rgba(242,234,219,.65);font-size:14px}
+.secret{position:relative;min-height:320px;display:grid;place-items:center;background:var(--coffee) url(img/band-fire.jpg) center/cover;overflow:hidden;border:0;width:100%;font:inherit;color:inherit;cursor:pointer;padding:0}
+.secret::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,13,8,.55),rgba(20,13,8,.85))}
+.secret .q{position:relative;text-align:center;padding:24px;transition:transform .5s,opacity .5s}
+.secret .q span{display:block;font-family:Marcellus,serif;font-size:110px;line-height:1;color:var(--sand)}
+.secret .q p{margin:8px 0 0;font-size:15px;color:rgba(242,234,219,.8)}
+.secret .a{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;opacity:0;transform:translateY(16px);transition:.5s}
+.secret .a p{margin:0;font-family:"Noto Kufi Arabic";font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.5}
+.secret .a small{display:block;margin-top:8px;font-family:"IBM Plex Sans Arabic";font-weight:400;font-size:15px;color:var(--sand)}
+.secret.on .q{opacity:0;transform:scale(.9)}
+.secret.on .a{opacity:1;transform:none}
+.secret:focus-visible{outline:2px solid var(--sand);outline-offset:-4px}
+
+/* cups tilt */
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;perspective:1100px}
+.tilt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s;will-change:transform}
+.tilt.live{transition:transform .08s linear}
+.tilt figure{margin:0;padding:12px}
+.tilt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;transform:translateZ(30px)}
+.tilt figcaption{padding:16px 8px 8px;transform:translateZ(24px)}
+.tilt h3{font-size:20px;font-weight:700}
+.tilt p{margin:4px 0 0;font-size:15px;color:rgba(242,234,219,.68)}
+.tilt:hover{border-color:rgba(214,191,152,.3)}
+
+/* band */
+.band{height:clamp(140px,22vw,260px);background:url(img/band-camels.jpg) center/cover;position:relative;z-index:2}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{padding:26px 22px;transition:transform .25s,border-color .25s}
+.step:hover{transform:translateY(-6px);border-color:rgba(214,191,152,.3)}
+.step .n{font-family:Marcellus,serif;font-size:44px;line-height:1;color:var(--caramel)}
+.step h3{font-size:19px;margin:14px 0 6px}
+.step p{margin:0;font-size:15px;color:rgba(242,234,219,.7)}
+
+/* follow */
+.follow{text-align:center;background:var(--coffee);overflow:hidden}
+.follow h2{font-size:clamp(40px,6vw,72px);font-weight:800;margin-bottom:12px}
+.follow p{color:rgba(242,234,219,.78);max-width:34em;margin:0 auto 34px}
+.follow .ctas{justify-content:center}
+.socials{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.socials a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:15px;transition:background .2s,border-color .2s,transform .2s}
+.socials a:hover{background:rgba(242,234,219,.08);border-color:var(--sand);transform:translateY(-2px)}
+.note{font-size:13px;color:rgba(242,234,219,.5);margin-top:14px}
+
+footer{position:relative;z-index:2;padding:34px 0 40px;font-size:14px;color:rgba(242,234,219,.6)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.seen{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* back to top */
+#top{position:fixed;bottom:22px;left:22px;z-index:60;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(29,20,13,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cream);cursor:pointer;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:.3s}
+#top.show{opacity:1;visibility:visible;transform:none}
+#top:hover{background:var(--caramel);border-color:var(--caramel)}
+#top svg{transition:transform .2s}#top:hover svg{transform:translateY(-3px)}
+
+/* custom cursor (mouse only) */
+.cur,.ring{position:fixed;top:0;left:0;pointer-events:none;z-index:999;border-radius:50%;display:none}
+.cur{width:8px;height:8px;background:var(--rust);margin:-4px 0 0 -4px}
+.ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(214,191,152,.6);transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+.ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(214,191,152,.08);border-color:var(--sand)}
+@media (hover:hover) and (pointer:fine){
+ .cur,.ring{display:block}
+ body.cc,body.cc a,body.cc button{cursor:none}
+}
+
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+
+@media(max-width:860px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:30px}
+ .heroimg{order:-1;max-width:520px;width:100%;margin-inline:auto}
+ .today{grid-template-columns:minmax(0,1fr)}
+ .cups{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .cups .tilt:first-child{grid-column:1/-1}
+ .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ section{padding-block:64px}
+}
+@media(max-width:520px){
+ .cups{grid-template-columns:minmax(0,1fr);gap:16px}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .btn{width:100%;justify-content:center}
+ .hero h1{font-size:46px}
+ #top{bottom:16px;left:16px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="spot" aria-hidden="true"></div>
+<div class="sadu" aria-hidden="true"></div>
+
+<nav id="nav">
+ <div class="wrap">
+  <a class="logo" href="#home" aria-label="Sadu Dune">SADU <i></i> DUNE</a>
+  <div class="menu" id="menu">
+   <button type="button" aria-expanded="false" aria-controls="drop">القائمة
+    <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+   </button>
+   <div class="drop" id="drop">
+    <a href="#today">قهوة اليوم <span>V60</span></a>
+    <a href="#cups">الأكواب <span>٣</span></a>
+    <a href="#how">شلون نصبّها</a>
+    <a href="#follow">تابعونا <span>قريبًا</span></a>
+   </div>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="wrap">
+  <div>
+   <span class="tag rv"><b></b> قريبًا في الوقن</span>
+   <h1 class="rv d1">قهوتك <em>زاهبة</em><br>كل يوم.</h1>
+   <p class="rv d2">كل يوم قهوة وحدة بس، نصبّها على V60 بيدنا. لا تسأل شو هي، تعال وتذوّق وقول لنا.</p>
+   <div class="ctas rv d3">
+    <a class="btn main mag" href="#follow"><span class="in">تابعنا لين نفتح
+     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+    <a class="btn ghost" href="#today">قهوة اليوم</a>
+   </div>
+  </div>
+  <div class="heroimg glow tilt rv d1" data-tilt="6">
+   <img src="img/cup-camels.jpg" alt="كوب Sadu Dune الداكن بشريط سدو وهجن تركض" width="1100" height="1100">
+   <div class="stamp"><strong>V60</strong>قهوة اليوم</div>
+  </div>
+ </div>
+</header>
+
+<section id="today">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>قهوة اليوم</h2>
+   <p>ما في منيو ولا أسعار هني. كل يوم نختار قهوة وحدة ونصبّها V60، والباقي مفاجأة.</p>
+  </div>
+  <div class="today glow rv d1">
+   <div class="l">
+    <div class="date" id="date">اليوم</div>
+    <h3>قهوة اليوم</h3>
+    <div class="v60">
+     <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44L38 40H26z" fill="none" stroke="#D6BF98" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 14h52" stroke="#D6BF98" stroke-width="2.4" stroke-linecap="round"/><path d="M28 40v6h8v-6" fill="none" stroke="#D6BF98" stroke-width="2.4"/><path d="M18 52h28" stroke="#B23A22" stroke-width="2.4" stroke-linecap="round"/><path d="M32 47v3" stroke="#8A5A3B" stroke-width="2.4" stroke-linecap="round"/></svg>
+     <div><b>V60</b><small>مصبوبة باليد، كوب كوب</small></div>
+    </div>
+    <div class="ctas"><a class="btn ghost" href="#follow">بلّغني يوم نفتح</a></div>
+   </div>
+   <button type="button" class="secret" id="secret" aria-pressed="false" aria-label="اكشف سر قهوة اليوم">
+    <div class="q"><span>؟</span><p>شو قهوة اليوم؟ دوس وشوف</p></div>
+    <div class="a"><p>سر بيني وبينك<small>تذوّقها أول، وبعدين احزر</small></p></div>
+   </button>
+  </div>
+ </div>
+</section>
+
+<section id="cups">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>الأكواب</h2>
+   <p>ثلاث أكواب، كل واحد يحكي سالفة من الوقن.</p>
+  </div>
+  <div class="cups">
+   <article class="glow tilt rv">
+    <figure><img src="img/cup-camels.jpg" alt="الكوب الداكن بالهجن وشريط السدو" loading="lazy" width="1100" height="1100">
+    <figcaption><h3>كوب الهجن</h3><p>داكن، بشريط سدو وهجن تركض.</p></figcaption></figure>
+   </article>
+   <article class="glow tilt rv d1">
+    <figure><img src="img/cup-cream.jpg" alt="الكوب الكريمي برسمة هجن" loading="lazy" width="900" height="900">
+    <figcaption><h3>كوب الكريمي</h3><p>رسمة هجن خفيفة على كريمي.</p></figcaption></figure>
+   </article>
+   <article class="glow tilt rv d2">
+    <figure><img src="img/cup-fire.jpg" alt="الكوب الداكن بالضو والنجوم" loading="lazy" width="900" height="900">
+    <figcaption><h3>كوب الضو</h3><p>نجوم وضو وكثبان، للسهرات.</p></figcaption></figure>
+   </article>
+  </div>
+ </div>
+</section>
+
+<div class="band rv" role="img" aria-label="هجن تركض فوق الكثبان بنقشة السدو"></div>
+
+<section id="how">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>شلون نصبّها</h2>
+   <p>على مهلنا، كوب كوب.</p>
+  </div>
+  <div class="steps">
+   <div class="step glow rv"><div class="n">١</div><h3>نطحن فريش</h3><p>الحبوب تنطحن وقت الطلب، مب قبل.</p></div>
+   <div class="step glow rv d1"><div class="n">٢</div><h3>نبلّها</h3><p>شوية ماي حار ونخليها تتنفس.</p></div>
+   <div class="step glow rv d2"><div class="n">٣</div><h3>نصب على مهل</h3><p>دواير هادية على V60 لين تخلص.</p></div>
+   <div class="step glow rv d3"><div class="n">٤</div><h3>زاهبة</h3><p>بكوبك، وتطلع.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="follow" id="follow">
+ <div class="wrap">
+  <h2 class="rv">قريبًا</h2>
+  <p class="rv d1">تابعنا وأول ما نفتح بتعرف. وكل يوم بنلمّح لك عن قهوة اليوم.</p>
+  <div class="ctas rv d2">
+   <a class="btn main mag" href="https://www.instagram.com/sadudune.ae/" id="ig"><span class="in">تابعنا على إنستغرام</span></a>
+  </div>
+  <div class="socials rv d3">
+   <a href="https://www.tiktok.com/@sadudune.ae" id="tt">تيك توك · @sadudune.ae</a>
+   <a href="https://www.instagram.com/sadudune.ae/">إنستغرام · @sadudune.ae</a>
+  </div>
+ </div>
+</section>
+
+<div class="sadu" aria-hidden="true"></div>
+<footer>
+ <div class="wrap">
+  <span class="logo">SADU <i></i> DUNE</span>
+  <span>الوقن، أبوظبي · قهوتك زاهبة</span>
+ </div>
+</footer>
+
+<button type="button" id="top" aria-label="فوق">
+ <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+</button>
+<div class="ring" aria-hidden="true"></div><div class="cur" aria-hidden="true"></div>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const root=document.documentElement;
+
+// date in Gulf style
+try{document.getElementById('date').textContent=new Intl.DateTimeFormat('ar-AE',{weekday:'long',day:'numeric',month:'long'}).format(new Date())}catch(e){}
+
+// sticky nav + back to top
+const nav=document.getElementById('nav'),top=document.getElementById('top');
+const onScroll=()=>{const y=scrollY;nav.classList.toggle('small',y>30);top.classList.toggle('show',y>600)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+
+// dropdown
+const menu=document.getElementById('menu'),mb=menu.querySelector('button');
+const setMenu=o=>{menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',e=>{e.stopPropagation();setMenu(!menu.classList.contains('open'))});
+document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);mb.focus()}});
+menu.querySelectorAll('.drop a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+// secret
+const sec=document.getElementById('secret');
+sec.addEventListener('click',()=>{const on=!sec.classList.contains('on');sec.classList.toggle('on',on);sec.setAttribute('aria-pressed',on)});
+
+// scroll reveal (once)
+const rvs=document.querySelectorAll('.rv');
+if(reduce||!('IntersectionObserver' in window)){rvs.forEach(el=>el.classList.add('seen'))}
+else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('seen');io.unobserve(en.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});rvs.forEach(el=>io.observe(el))}
+
+// spotlight: page glow + card borders
+const glows=[...document.querySelectorAll('.glow')];
+const light=(x,y)=>{root.style.setProperty('--mx',x+'px');root.style.setProperty('--my',y+'px');
+ for(const g of glows){const r=g.getBoundingClientRect();g.style.setProperty('--x',(x-r.left)+'px');g.style.setProperty('--y',(y-r.top)+'px')}};
+let raf=0,px=0,py=0;
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{raf=0;light(px,py)})},{passive:true});
+// touch: light follows the finger while touching
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')light(e.clientX,e.clientY)},{passive:true});
+
+if(!reduce){
+ // tilt cards (mouse); touch gets a short press tilt
+ document.querySelectorAll('.tilt').forEach(c=>{
+  const max=+c.dataset.tilt||10;
+  const move=e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   c.classList.add('live');c.style.transform=`rotateY(${x*max*2}deg) rotateX(${-y*max*2}deg) scale(1.02)`};
+  const reset=()=>{c.classList.remove('live');c.style.transform=''};
+  c.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')move(e)});
+  c.addEventListener('pointerleave',reset);
+  c.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){move(e);setTimeout(reset,350)}});
+ });
+
+ // magnetic buttons (mouse only)
+ if(fine){
+  const mags=[...document.querySelectorAll('.mag')];
+  addEventListener('pointermove',e=>{for(const m of mags){const r=m.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy),R=Math.max(r.width,r.height)*.9+40;const inner=m.querySelector('.in');
+   if(d<R){m.classList.add('near');m.style.transform=`translate(${dx*.35}px,${dy*.45}px)`;inner.style.transform=`translate(${dx*.15}px,${dy*.15}px)`}
+   else if(m.classList.contains('near')){m.classList.remove('near');m.style.transform='';inner.style.transform=''}}},{passive:true});
+ }
+
+ // custom cursor
+ if(fine){
+  document.body.classList.add('cc');
+  const dot=document.querySelector('.cur'),ring=document.querySelector('.ring');
+  let tx=-100,ty=-100,rx=-100,ry=-100;
+  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;dot.style.transform=`translate(${tx}px,${ty}px)`},{passive:true});
+  const loop=()=>{rx+=(tx-rx)*.18;ry+=(ty-ry)*.18;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)};loop();
+  document.addEventListener('pointerover',e=>ring.classList.toggle('big',!!e.target.closest('a,button')));
+  document.addEventListener('pointerleave',()=>{tx=ty=-100});
+ }
+}
+}
+</script>
+</body>
+</html>
