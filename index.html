@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#140d08">
 <title>Sadu Dune · قهوتك زاهبة</title>
-<meta name="description" content="Sadu Dune سدو دون: قهوة مختصة V60 في الوقن، أبوظبي. ثلاث أكواب: Tobacco، المحصول الثاني، وقهوة اليوم. قهوتك زاهبة.">
+<meta name="description" content="Sadu Dune سدو دون: قهوة مختصة في الوقن، أبوظبي. صنفين: V60 وقهوة اليوم، وتختار كوبك من ثلاث تصاميم. قهوتك زاهبة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -57,9 +57,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
  animation:breathe 9s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1.08) rotate(2deg)}}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;z-index:-1;background:linear-gradient(transparent,var(--bg))}
-.hero[data-d="tobacco"]{--g1:#8A5A3B;--g2:#3B2518;--hl:#D6BF98}
-.hero[data-d="crop2"]{--g1:#c9ae8a;--g2:#5a3d2a;--hl:#F2EADB}
-.hero[data-d="today"]{--g1:#B23A22;--g2:#2a120a;--hl:#e8a37c}
+.hero[data-d="camels"]{--g1:#8A5A3B;--g2:#3B2518;--hl:#D6BF98}
+.hero[data-d="cream"]{--g1:#c9ae8a;--g2:#5a3d2a;--hl:#F2EADB}
+.hero[data-d="fire"]{--g1:#B23A22;--g2:#2a120a;--hl:#e8a37c}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center;text-align:center;width:100%}
 .kicker{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--sand);border:1px solid var(--line);border-radius:99px;padding:5px 14px;background:rgba(20,13,8,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .kicker b{width:7px;height:7px;border-radius:50%;background:var(--rust);animation:pulse 2s infinite}
@@ -125,16 +125,23 @@ section{position:relative;z-index:2;padding-block:72px}
 .temp[data-v="iced"] .ind{transform:translateX(-100%)}
 .temp button{position:relative;border:0;background:none;min-height:36px;padding:0 14px;cursor:pointer;font-size:14px;display:flex;gap:6px;align-items:center}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.card{position:relative;border-radius:24px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:grid;grid-template-columns:120px minmax(0,1fr);transition:opacity .45s,transform .55s var(--spring),border-color .3s}
-@media(min-width:700px){.card{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{position:relative;border-radius:24px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);transition:opacity .45s,transform .55s var(--spring),border-color .3s}
+.card .ph{aspect-ratio:16/10}
+.card .ph img{position:absolute;inset:0;aspect-ratio:auto;opacity:0;transform:scale(1.08);transition:opacity .6s,transform .9s var(--ease),filter .6s}
+.card .ph img.on{opacity:1;transform:none}
+.cupsel{display:flex;gap:8px;flex-wrap:wrap}
+.cupsel button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:none;border-radius:99px;padding:4px 12px 4px 4px;min-height:44px;cursor:pointer;font-size:13px;transition:border-color .2s,background .2s}
+.cupsel button img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.cupsel button[aria-pressed="true"]{border-color:var(--sand);background:rgba(214,191,152,.12)}
+.lbl{font-size:13px;color:var(--sand)}
 .card.hide{display:none}
 .card.fade{opacity:0;transform:scale(.94)}
 .card .ph{position:relative;overflow:hidden;background:var(--coffee)}
 .card .ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;transition:transform .8s var(--ease),filter .6s}
-.card:hover .ph img{transform:scale(1.05)}
+.card:hover .ph img.on{transform:scale(1.04)}
 .card .ice{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(180deg,rgba(200,225,235,.18),transparent 60%)}
-.card .ice i{position:absolute;width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(242,234,219,.7);background:rgba(242,234,219,.12);animation:bob 3s ease-in-out infinite}
+.card .ice i{display:none;position:absolute;width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(242,234,219,.7);background:rgba(242,234,219,.12);animation:bob 3s ease-in-out infinite}
 .card .ice i:nth-child(1){top:14%;left:18%;transform:rotate(14deg)}
 .card .ice i:nth-child(2){top:26%;left:58%;animation-delay:-1s;width:14px;height:14px}
 .card .ice i:nth-child(3){top:8%;left:74%;animation-delay:-2s}
@@ -321,7 +328,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </nav>
 
 <!-- ============ HERO ============ -->
-<header class="hero" id="home" data-d="tobacco" data-temp="hot">
+<header class="hero" id="home" data-d="camels" data-temp="hot">
  <div class="wrap">
   <span class="kicker"><b></b> الوقن، أبوظبي</span>
   <h1>قهوتك <em>زاهبة</em></h1>
@@ -329,9 +336,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="stage" id="stage" aria-hidden="true">
    <div class="halo"></div>
    <div class="ring"></div>
-   <div class="shot on" data-d="tobacco"><img src="img/cup-camels.jpg" alt="" width="1100" height="1100" fetchpriority="high"></div>
-   <div class="shot" data-d="crop2"><img src="img/cup-cream.jpg" alt="" width="900" height="900"></div>
-   <div class="shot" data-d="today"><img src="img/cup-fire.jpg" alt="" width="900" height="900"></div>
+   <div class="shot on" data-d="camels"><img src="img/cup-camels.jpg" alt="" width="1100" height="1100" fetchpriority="high"></div>
+   <div class="shot" data-d="cream"><img src="img/cup-cream.jpg" alt="" width="900" height="900"></div>
+   <div class="shot" data-d="fire"><img src="img/cup-fire.jpg" alt="" width="900" height="900"></div>
    <svg class="steam" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M30 60c-8-12 8-20 0-32s6-18 0-28"/><path d="M50 60c-8-12 8-20 0-32s6-18 0-28"/><path d="M70 60c-8-12 8-20 0-32s6-18 0-28"/></svg>
   </div>
 
@@ -339,12 +346,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
   <div class="switch" role="tablist" aria-label="اختر الكوب" id="switch">
    <span class="ind" aria-hidden="true"></span>
-   <button type="button" role="tab" data-d="tobacco" aria-selected="true">Tobacco</button>
-   <button type="button" role="tab" data-d="crop2" aria-selected="false">المحصول الثاني</button>
-   <button type="button" role="tab" data-d="today" aria-selected="false">قهوة اليوم</button>
+   <button type="button" role="tab" data-d="camels" aria-selected="true">الهجن</button>
+   <button type="button" role="tab" data-d="cream" aria-selected="false">الكريمي</button>
+   <button type="button" role="tab" data-d="fire" aria-selected="false">الضو</button>
   </div>
   <div class="ctas">
-   <button type="button" class="btn main" id="heroAdd">ضيفه لطلبي</button>
+   <button type="button" class="btn main" id="heroAdd">اطلب بهالكوب</button>
    <a class="btn ghost" href="#menu">شوف المنيو</a>
   </div>
   <span class="hint">اسحب الكوب يمين ويسار</span>
@@ -356,14 +363,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
  <div class="wrap">
   <div class="head rv">
    <div class="eyebrow">المنيو</div>
-   <h2>ثلاث أكواب، كلها V60</h2>
-   <p>محصولين نصبّهم على V60، وقهوة اليوم تتغير كل يوم. اختار كوبك، حار ولا بارد.</p>
+   <h2>صنفين، والكوب على كيفك</h2>
+   <p>V60 مصبوبة باليد، وقهوة اليوم تتغير كل يوم. اختار الصنف، وبعدين اختار الكوب اللي يعجبك، حار ولا بارد.</p>
   </div>
   <div class="bar rv d1">
    <div class="chips" id="chips" role="group" aria-label="فلتر المنيو">
     <button type="button" class="chip" data-f="all" aria-pressed="true">الكل</button>
-    <button type="button" class="chip" data-f="best" aria-pressed="false">الأكثر طلب</button>
-    <button type="button" class="chip" data-f="crop" aria-pressed="false">المحاصيل</button>
+    <button type="button" class="chip" data-f="v60" aria-pressed="false">V60</button>
     <button type="button" class="chip" data-f="today" aria-pressed="false">قهوة اليوم</button>
    </div>
    <div class="temp" id="temp" data-v="hot" role="group" aria-label="حار ولا بارد">
@@ -515,9 +521,13 @@ const CONFIG={
  mapUrl:'https://www.google.com/maps/search/?api=1&query=Al+Wagan+Abu+Dhabi' // حط رابط اللوكيشن الحقيقي
 };
 const DRINKS=[
- {id:'tobacco',name:'Tobacco',en:true,kind:'crop',best:true,img:'img/cup-camels.jpg',line:'الكوب اللي الكل يرجع له',tag:'الأكثر طلب'},
- {id:'crop2',name:'المحصول الثاني',kind:'crop',img:'img/cup-cream.jpg',line:'محصول ثاني نصبّه على V60'},
- {id:'today',name:'قهوة اليوم',kind:'today',img:'img/cup-fire.jpg',line:'تتغير كل يوم، والسر عندنا'}
+ {id:'v60',name:'V60',en:true,kind:'v60',line:'مصبوبة باليد، كوب كوب'},
+ {id:'today',name:'قهوة اليوم',kind:'today',line:'تتغير كل يوم، والسر عندنا'}
+];
+const CUPS=[
+ {id:'camels',name:'كوب الهجن',img:'img/cup-camels.jpg',line:'داكن، بشريط سدو وهجن تركض'},
+ {id:'cream',name:'كوب الكريمي',img:'img/cup-cream.jpg',line:'رسمة هجن خفيفة على كريمي'},
+ {id:'fire',name:'كوب الضو',img:'img/cup-fire.jpg',line:'نجوم وضو وكثبان، للسهرات'}
 ];
 /* ================================== */
 
@@ -525,6 +535,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const byId=id=>DRINKS.find(d=>d.id===id);
+const cupById=id=>CUPS.find(c=>c.id===id);
 const nameHTML=d=>d.en?`<span class="en">${d.name}</span>`:d.name;
 const T={hot:'حار',iced:'بارد'};
 $('#maplink').href=CONFIG.mapUrl;
@@ -533,10 +544,7 @@ $('#maplink').href=CONFIG.mapUrl;
 const tile=`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='none' stroke='#F2EADB' stroke-width='1.5'><path d='M16 2l14 14-14 14L2 16z'/><path d='M16 9l7 7-7 7-7-7z'/></g><rect x='14.5' y='14.5' width='3' height='3' fill='#B23A22'/><path d='M0 0l4 4M32 0l-4 4M0 32l4-4M32 32l-4-4' stroke='#F2EADB' stroke-width='1.5'/></svg>`;
 document.documentElement.style.setProperty('--sadu-pat',`url("data:image/svg+xml,${encodeURIComponent(tile)}")`);
 
-/* toast */
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
-
-/* nav */
 const nav=$('#nav');
 const onScroll=()=>nav.classList.toggle('small',scrollY>20);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -544,43 +552,43 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* ======= state ======= */
 let temp='hot';
 let cart=[];
-try{cart=JSON.parse(localStorage.getItem('sd_cart')||'[]').filter(l=>byId(l.id))}catch(e){}
-const save=()=>{try{localStorage.setItem('sd_cart',JSON.stringify(cart))}catch(e){}};
+try{cart=JSON.parse(localStorage.getItem('sd_cart2')||'[]').filter(l=>byId(l.id)&&cupById(l.c))}catch(e){}
+const save=()=>{try{localStorage.setItem('sd_cart2',JSON.stringify(cart))}catch(e){}};
 
-/* ======= HERO morph ======= */
-const hero=$('#home'),order=DRINKS.map(d=>d.id);
-let cur='tobacco';
-const setDrink=(id,dir)=>{
- if(!byId(id))return;cur=id;const d=byId(id),i=order.indexOf(id);
+/* ======= HERO: 3 cups morph ======= */
+const hero=$('#home'),order=CUPS.map(c=>c.id);
+let cur='camels';
+const setCup=id=>{
+ const c=cupById(id);if(!c)return;cur=id;const i=order.indexOf(id);
  hero.dataset.d=id;
  $$('.shot').forEach(s=>{const on=s.dataset.d===id;if(s.classList.contains('on')&&!on){s.classList.add('out');setTimeout(()=>s.classList.remove('out'),900)}s.classList.toggle('on',on)});
  $('#switch').style.setProperty('--i',i);
  $$('#switch button').forEach(b=>b.setAttribute('aria-selected',b.dataset.d===id));
- $('#dinfo').innerHTML=`<div class="swap" style="display:grid;justify-items:inherit;gap:6px"><div class="nm">${nameHTML(d)}</div><div class="meta"><span class="pill">V60</span>${d.best?`<span class="pill hot">${d.tag}</span>`:`<span class="pill">${d.line}</span>`}</div></div>`;
- $('#heroAdd').textContent=`ضيف ${d.en?d.name:d.name} لطلبي`;
+ $('#dinfo').innerHTML=`<div class="swap" style="display:grid;justify-items:inherit;gap:6px"><div class="nm">${c.name}</div><div class="meta"><span class="pill hot">V60</span><span class="pill hot">قهوة اليوم</span><span class="pill">${c.line}</span></div></div>`;
 };
-$$('#switch button').forEach(b=>b.addEventListener('click',()=>setDrink(b.dataset.d)));
+$$('#switch button').forEach(b=>b.addEventListener('click',()=>setCup(b.dataset.d)));
 $('#switch').addEventListener('keydown',e=>{const i=order.indexOf(cur);let n=null;
  if(e.key==='ArrowLeft')n=(i+1)%3;if(e.key==='ArrowRight')n=(i+2)%3;
- if(n!==null){setDrink(order[n]);$(`#switch button[data-d="${order[n]}"]`).focus();e.preventDefault()}});
-/* swipe on stage */
+ if(n!==null){setCup(order[n]);$(`#switch button[data-d="${order[n]}"]`).focus();e.preventDefault()}});
 {let sx=null;const st=$('#stage');
  st.addEventListener('pointerdown',e=>{sx=e.clientX});
  addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)<40)return;const i=order.indexOf(cur);
-  setDrink(order[dx<0?(i+1)%3:(i+2)%3])});
- /* gentle tilt on mouse */
+  setCup(order[dx<0?(i+1)%3:(i+2)%3])});
  if(!reduce&&matchMedia('(pointer:fine)').matches){st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;st.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});st.addEventListener('pointerleave',()=>st.style.transform='');st.style.transition='transform .3s'}}
-$('#heroAdd').addEventListener('click',e=>addToCart(cur,temp,1,$('.shot.on img')));
-setDrink('tobacco');
+/* hero CTA: pick this cup on every menu card and go to the menu */
+$('#heroAdd').addEventListener('click',()=>{$$('.card').forEach(c=>c._setCup&&c._setCup(cur));$('#menu').scrollIntoView({behavior:reduce?'auto':'smooth'});toast(`اخترنا ${cupById(cur).name}، اختار الصنف`)});
+setCup('camels');
 
 /* ======= MENU ======= */
 const grid=$('#grid');
 grid.innerHTML=DRINKS.map(d=>`
- <article class="card rv" data-id="${d.id}" data-kind="${d.kind}" ${d.best?'data-best':''}>
-  <div class="ph"><img src="${d.img}" alt="كوب ${d.en?d.name:d.name}" loading="lazy" width="900" height="900">${d.best?`<span class="tag">${d.tag}</span>`:''}<span class="ice" aria-hidden="true"><i></i><i></i><i></i></span></div>
+ <article class="card rv" data-id="${d.id}" data-kind="${d.kind}">
+  <div class="ph">${CUPS.map((c,i)=>`<img src="${c.img}" alt="${d.name} في ${c.name}" loading="lazy" width="900" height="900" data-c="${c.id}" class="${i?'':'on'}">`).join('')}<span class="ice" aria-hidden="true"><i></i><i></i><i></i></span></div>
   <div class="bd">
-   <h3>${nameHTML(d)} <small>V60</small></h3>
+   <h3>${nameHTML(d)}</h3>
    ${d.id==='today'?`<button type="button" class="reveal" aria-pressed="false">شو قهوة اليوم؟ دوس وشوف</button>`:`<p class="ds">${d.line}</p>`}
+   <span class="lbl">اختار كوبك</span>
+   <div class="cupsel" role="group" aria-label="اختار الكوب">${CUPS.map((c,i)=>`<button type="button" data-c="${c.id}" aria-pressed="${!i}"><img src="${c.img}" alt="" loading="lazy">${c.name.replace('كوب ','')}</button>`).join('')}</div>
    <div class="act">
     <div class="step" role="group" aria-label="الكمية"><button type="button" data-q="1" aria-label="زيد">+</button><output>${ar(1)}</output><button type="button" data-q="-1" aria-label="نقّص">−</button></div>
     <button type="button" class="add">ضيف</button>
@@ -588,32 +596,32 @@ grid.innerHTML=DRINKS.map(d=>`
   </div>
  </article>`).join('');
 $$('.card').forEach(c=>{
- let q=1;const o=c.querySelector('output');
+ let q=1,cup='camels';const o=c.querySelector('output');
+ c._setCup=id=>{cup=id;c.querySelectorAll('.cupsel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===id));c.querySelectorAll('.ph img').forEach(im=>im.classList.toggle('on',im.dataset.c===id))};
+ c.querySelectorAll('.cupsel button').forEach(b=>b.addEventListener('click',()=>c._setCup(b.dataset.c)));
  c.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{q=Math.max(1,Math.min(9,q+ +b.dataset.q));o.textContent=ar(q)}));
  const add=c.querySelector('.add');
- add.addEventListener('click',()=>{addToCart(c.dataset.id,temp,q,c.querySelector('img'));add.classList.add('ok');add.textContent='انضاف ✓';setTimeout(()=>{add.classList.remove('ok');add.textContent='ضيف'},1400);q=1;o.textContent=ar(1)});
+ add.addEventListener('click',()=>{addToCart(c.dataset.id,cup,temp,q,c.querySelector('.ph img.on'));add.classList.add('ok');add.textContent='انضاف ✓';setTimeout(()=>{add.classList.remove('ok');add.textContent='ضيف'},1400);q=1;o.textContent=ar(1)});
  const rb=c.querySelector('.reveal');
  if(rb)rb.addEventListener('click',()=>{const on=rb.getAttribute('aria-pressed')!=='true';rb.setAttribute('aria-pressed',on);rb.textContent=on?'سر بيني وبينك، تذوّقها أول وبعدين احزر':'شو قهوة اليوم؟ دوس وشوف'});
 });
-/* filters */
 const chips=$$('.chip');
 chips.forEach(ch=>ch.addEventListener('click',()=>{
  chips.forEach(c=>c.setAttribute('aria-pressed',c===ch));const f=ch.dataset.f;
- const match=c=>f==='all'||(f==='best'&&c.hasAttribute('data-best'))||(f==='crop'&&c.dataset.kind==='crop')||(f==='today'&&c.dataset.kind==='today');
+ const match=c=>f==='all'||c.dataset.kind===f;
  const cards=$$('.card');
  cards.forEach(c=>c.classList.add('fade'));
  setTimeout(()=>{let n=0;cards.forEach(c=>{const m=match(c);c.classList.toggle('hide',!m);if(m)n++});$('#empty').style.display=n?'none':'block';
   requestAnimationFrame(()=>requestAnimationFrame(()=>cards.forEach((c,i)=>{if(!c.classList.contains('hide'))setTimeout(()=>c.classList.remove('fade'),i*70)})))},reduce?0:220);
 }));
-/* temp toggle */
 const setTemp=v=>{temp=v;$('#temp').dataset.v=v;grid.dataset.temp=v;hero.dataset.temp=v;$$('#temp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
 $$('#temp button').forEach(b=>b.addEventListener('click',()=>setTemp(b.dataset.v)));
 
 /* ======= CART ======= */
 const fab=$('#fab'),sheet=$('#sheet'),scrim=$('#scrim');
 const count=()=>cart.reduce((a,l)=>a+l.q,0);
-function addToCart(id,t,q,fromImg){
- const ex=cart.find(l=>l.id===id&&l.t===t);ex?ex.q=Math.min(20,ex.q+q):cart.push({id,t,q});
+function addToCart(id,c,t,q,fromImg){
+ const ex=cart.find(l=>l.id===id&&l.c===c&&l.t===t);ex?ex.q=Math.min(20,ex.q+q):cart.push({id,c,t,q});
  save();render();
  if(fromImg&&!reduce){const r=fromImg.getBoundingClientRect(),f=fab.getBoundingClientRect();
   const fl=document.createElement('img');fl.src=fromImg.src;fl.className='fly';fl.alt='';document.body.append(fl);
@@ -627,77 +635,71 @@ function render(){
  $('#fabcnt').textContent=ar(n);$('#navcnt').textContent=ar(n);
  fab.classList.toggle('show',n>0&&!sheet.classList.contains('on'));$('#navcart').classList.toggle('has',n>0);
  const L=$('#lines');
- if(!cart.length){L.innerHTML='<p class="emptycart">سلتك فاضية. اختار كوبك من المنيو.</p>';$('#form').style.display='none';$('#send').disabled=true;$('#send').style.opacity=.5;return}
+ if(!cart.length){L.innerHTML='<p class="emptycart">سلتك فاضية. اختار من المنيو.</p>';$('#form').style.display='none';$('#send').disabled=true;$('#send').style.opacity=.5;return}
  $('#form').style.display='';$('#send').disabled=false;$('#send').style.opacity='';
- L.innerHTML=cart.map((l,i)=>{const d=byId(l.id);return `<div class="line"><img src="${d.img}" alt=""><div><b>${nameHTML(d)} · V60</b><button type="button" class="tt" data-i="${i}" aria-label="غيّر لـ ${l.t==='hot'?'بارد':'حار'}">${T[l.t]} ⇄</button></div>
+ L.innerHTML=cart.map((l,i)=>{const d=byId(l.id),c=cupById(l.c);return `<div class="line"><img src="${c.img}" alt=""><div><b>${nameHTML(d)}</b><small>${c.name}</small><br><button type="button" class="tt" data-i="${i}" aria-label="غيّر لـ ${l.t==='hot'?'بارد':'حار'}">${T[l.t]} ⇄</button></div>
   <div class="step"><button type="button" data-i="${i}" data-q="1" aria-label="زيد">+</button><output>${ar(l.q)}</output><button type="button" data-i="${i}" data-q="-1" aria-label="${l.q===1?'شيل':'نقّص'}">${l.q===1?'×':'−'}</button></div></div>`}).join('');
 }
 $('#lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=cart[+b.dataset.i];if(!l)return;
- if(b.classList.contains('tt')){const nt=l.t==='hot'?'iced':'hot';const ex=cart.find(x=>x!==l&&x.id===l.id&&x.t===nt);if(ex){ex.q+=l.q;cart.splice(+b.dataset.i,1)}else l.t=nt}
+ if(b.classList.contains('tt')){const nt=l.t==='hot'?'iced':'hot';const ex=cart.find(x=>x!==l&&x.id===l.id&&x.c===l.c&&x.t===nt);if(ex){ex.q+=l.q;cart.splice(+b.dataset.i,1)}else l.t=nt}
  else{l.q+= +b.dataset.q;if(l.q<1)cart.splice(+b.dataset.i,1)}
  save();render()});
-let lastFocus=null;
-const open=()=>{lastFocus=document.activeElement;finished=false;$('#send').textContent=CONFIG.whatsapp?'أرسل الطلب على الواتساب':'جهّز طلبي';$('#done').classList.remove('on');$('#lines').style.display='';render();sheet.classList.add('on');scrim.classList.add('on');sheet.setAttribute('aria-hidden','false');document.body.classList.add('lock');fab.classList.remove('show');setTimeout(()=>$('#close').focus(),300)};
+let lastFocus=null,finished=false;
+const sendLabel=()=>CONFIG.whatsapp?'أرسل الطلب على الواتساب':'جهّز طلبي';
+const open=()=>{lastFocus=document.activeElement;finished=false;$('#send').textContent=sendLabel();$('#done').classList.remove('on');$('#lines').style.display='';render();sheet.classList.add('on');scrim.classList.add('on');sheet.setAttribute('aria-hidden','false');document.body.classList.add('lock');fab.classList.remove('show');setTimeout(()=>$('#close').focus(),300)};
 const close=()=>{sheet.classList.remove('on');scrim.classList.remove('on');sheet.setAttribute('aria-hidden','true');document.body.classList.remove('lock');render();if(lastFocus)lastFocus.focus()};
 fab.addEventListener('click',open);$('#navcart').addEventListener('click',open);$('#close').addEventListener('click',close);scrim.addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))close()});
-/* swipe down to close */
-{let sy=null;sheet.querySelector('.grab').parentElement.addEventListener('touchstart',e=>{if(e.target.closest('.body'))return;sy=e.touches[0].clientY},{passive:true});
+{let sy=null;sheet.addEventListener('touchstart',e=>{if(e.target.closest('.body'))return;sy=e.touches[0].clientY},{passive:true});
  sheet.addEventListener('touchend',e=>{if(sy!==null&&e.changedTouches[0].clientY-sy>70)close();sy=null})}
-/* when */
 let when='الحين';
 $$('#when button').forEach(b=>b.addEventListener('click',()=>{when=b.dataset.v;$$('#when button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 try{$('#nm').value=localStorage.getItem('sd_name')||''}catch(e){}
-if(CONFIG.whatsapp){$('#send').textContent='أرسل الطلب على الواتساب';$('#sendNote').textContent='بيفتح لك الواتساب والطلب مكتوب';$('#doneMsg').textContent='فتحنا لك الواتساب، بس اضغط إرسال.'}
-let finished=false;
+if(CONFIG.whatsapp){$('#send').textContent=sendLabel();$('#sendNote').textContent='بيفتح لك الواتساب والطلب مكتوب';$('#doneMsg').textContent='فتحنا لك الواتساب، بس اضغط إرسال.'}
 $('#send').addEventListener('click',async()=>{
- if(finished){finished=false;$('#send').textContent=CONFIG.whatsapp?'أرسل الطلب على الواتساب':'جهّز طلبي';close();return}
+ if(finished){finished=false;$('#send').textContent=sendLabel();close();return}
  if(!cart.length)return;
  const name=$('#nm').value.trim(),note=$('#note').value.trim();
  try{localStorage.setItem('sd_name',name)}catch(e){}
- const txt=['طلب Sadu Dune ☕',...cart.map(l=>`• ${byId(l.id).name} V60 (${T[l.t]}) × ${l.q}`),name?`الاسم: ${name}`:'',`الاستلام: ${when}`,note?`ملاحظة: ${note}`:''].filter(Boolean).join('\n');
+ const txt=['طلب Sadu Dune',...cart.map(l=>`• ${byId(l.id).name} (${T[l.t]}) في ${cupById(l.c).name} × ${l.q}`),name?`الاسم: ${name}`:'',`الاستلام: ${when}`,note?`ملاحظة: ${note}`:''].filter(Boolean).join('\n');
  try{const saved=JSON.parse(localStorage.getItem('sd_orders')||'[]');saved.push({at:new Date().toISOString(),txt});localStorage.setItem('sd_orders',JSON.stringify(saved.slice(-10)))}catch(e){}
- if(CONFIG.whatsapp){open_wa(txt)}else{try{await navigator.clipboard.writeText(txt)}catch(e){}}
+ if(CONFIG.whatsapp){window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`,'_blank','noopener')}else{try{await navigator.clipboard.writeText(txt)}catch(e){}}
  $('#summary').textContent=txt;$('#lines').style.display='none';$('#form').style.display='none';$('#done').classList.add('on');
  cart=[];save();$('#fabcnt').textContent=ar(0);$('#navcnt').textContent=ar(0);$('#navcart').classList.remove('has');
  finished=true;$('#send').textContent='تمام';
 });
-function open_wa(txt){window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`,'_blank','noopener')}
 render();
 
 /* ======= QUIZ ======= */
 const ICON={
- sun:'<svg width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="#D6BF98" stroke-width="1.8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="#D6BF98" stroke-width="1.8" stroke-linecap="round"/></svg>',
- dune:'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M2 18c4-6 8-6 11-3s6 2 9-2M2 21h20" fill="none" stroke="#D6BF98" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="6" r="2.5" fill="none" stroke="#8A5A3B" stroke-width="1.8"/></svg>',
- moon:'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="#D6BF98" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 4l.5 1.5L19 6l-1.5.5L17 8l-.5-1.5L15 6l1.5-.5z" fill="#B23A22"/></svg>',
  star:'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="none" stroke="#D6BF98" stroke-width="1.8" stroke-linejoin="round"/></svg>',
- leaf:'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7" fill="none" stroke="#D6BF98" stroke-width="1.8" stroke-linecap="round"/></svg>',
  gift:'<svg width="30" height="30" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2" fill="none" stroke="#D6BF98" stroke-width="1.8"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1" fill="none" stroke="#D6BF98" stroke-width="1.8"/></svg>',
  hot:'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 3c-2 3 2 4 0 7M13 3c-2 3 2 4 0 7M5 13h13v3a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z" fill="none" stroke="#D6BF98" stroke-width="1.8" stroke-linecap="round"/></svg>',
  ice:'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10" fill="none" stroke="#D6BF98" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
+const cupIcon=id=>`<img src="${cupById(id).img}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none">`;
 const QS=[
- {h:'شو جوك الحين؟',o:[{i:'sun',b:'صباح وصحصحة',s:'أبي أبدأ يومي',w:{tobacco:2,crop2:1}},{i:'dune',b:'عصرية رايقة',s:'على مهلي',w:{crop2:2,today:1}},{i:'moon',b:'سهرة',s:'مع الربع',w:{today:2,tobacco:1}}]},
- {h:'تمشي على المضمون ولا تجرب؟',o:[{i:'star',b:'على المضمون',s:'أبي اللي الكل يطلبه',w:{tobacco:3}},{i:'leaf',b:'أبي شي جديد',s:'خلني أجرب',w:{crop2:3}},{i:'gift',b:'فاجئني',s:'ما أبي أعرف',w:{today:3}}]},
- {h:'حار ولا بارد؟',o:[{i:'hot',b:'حار',s:'دفّني',t:'hot'},{i:'ice',b:'بارد',s:'بارد ومنعش',t:'iced'}]}
+ {h:'تبي تعرف شو تشرب ولا تبي مفاجأة؟',o:[{ic:ICON.star,b:'أبي أعرف',s:'V60 مصبوبة باليد',d:'v60'},{ic:ICON.gift,b:'فاجئني',s:'ما أبي أعرف',d:'today'}]},
+ {h:'حار ولا بارد؟',o:[{ic:ICON.hot,b:'حار',s:'دفّني',t:'hot'},{ic:ICON.ice,b:'بارد',s:'بارد ومنعش',t:'iced'}]},
+ {h:'أي جو يشبهك؟',o:[{ic:cupIcon('camels'),b:'الهجن',s:'أصيل وداكن',c:'camels'},{ic:cupIcon('cream'),b:'الكريمي',s:'هادي وفاتح',c:'cream'},{ic:cupIcon('fire'),b:'الضو',s:'سهرة ونجوم',c:'fire'}]}
 ];
-const WHY={tobacco:'أكثر كوب ينطلب عندنا، وما يخيّب.',crop2:'محصولنا الثاني، لعيون اللي يحب يجرب.',today:'ما بنقول لك شو هو. تذوّق وبعدين احزر.'};
-const qs=$('#qs'),bars=$$('.prog i');let score,ans;
-function startQuiz(){score={tobacco:0,crop2:0,today:0};ans={t:'hot'};
- qs.innerHTML=QS.map((q,k)=>`<div class="q${k?'':' on'}" data-k="${k}"><div class="n">${ar(k+1)} / ${ar(3)}</div><h3>${q.h}</h3><div class="opts">${q.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${ICON[o.i]}<div><b>${o.b}</b><span>${o.s}</span></div></button>`).join('')}</div></div>`).join('')+'<div class="q" data-k="3" aria-live="polite"></div>';
+const WHY={v60:'تعرف شو تشرب، ومصبوبة قدامك على مهل.',today:'ما بنقول لك شو هي. تذوّق وبعدين احزر.'};
+const qs=$('#qs'),bars=$$('.prog i');let ans;
+function startQuiz(){ans={d:'v60',t:'hot',c:'camels'};
+ qs.innerHTML=QS.map((q,k)=>`<div class="q${k?'':' on'}" data-k="${k}"><div class="n">${ar(k+1)} / ${ar(3)}</div><h3>${q.h}</h3><div class="opts">${q.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o.ic}<div><b>${o.b}</b><span>${o.s}</span></div></button>`).join('')}</div></div>`).join('')+'<div class="q" data-k="3" aria-live="polite"></div>';
  bars.forEach(b=>b.classList.remove('done'))}
 qs.addEventListener('click',e=>{
  const b=e.target.closest('.opt');if(b){const qd=b.closest('.q'),k=+qd.dataset.k,o=QS[k].o[+b.dataset.j];
-  if(o.w)for(const id in o.w)score[id]+=o.w[id];if(o.t)ans.t=o.t;
+  if(o.d)ans.d=o.d;if(o.t)ans.t=o.t;if(o.c)ans.c=o.c;
   bars[k].classList.add('done');qd.classList.remove('on');qd.classList.add('gone');
   const nx=qs.querySelector(`.q[data-k="${k+1}"]`);if(k===2)showRes(nx);nx.classList.add('on');
   const f=nx.querySelector('button');if(f)setTimeout(()=>f.focus({preventScroll:true}),350);return}
- if(e.target.closest('#qAdd')){addToCart(ans.id,ans.t,1,qs.querySelector('.res img'))}
+ if(e.target.closest('#qAdd'))addToCart(ans.d,ans.c,ans.t,1,qs.querySelector('.res img'));
  if(e.target.closest('#qAgain'))startQuiz();
 });
 function showRes(el){
- const id=Object.keys(score).sort((a,b)=>score[b]-score[a])[0];ans.id=id;const d=byId(id);
- el.innerHTML=`<div class="n">مشروبك</div><div class="res" style="margin-top:12px"><img src="${d.img}" alt="كوب ${d.name}"><div><h3 style="margin:0">${nameHTML(d)} · ${T[ans.t]}</h3><p class="why">${WHY[id]}</p><div class="row"><button type="button" class="btn main" id="qAdd">ضيفه لطلبي</button><button type="button" class="btn ghost" id="qAgain">عيد</button></div></div></div>`;
+ const d=byId(ans.d),c=cupById(ans.c);
+ el.innerHTML=`<div class="n">مشروبك</div><div class="res" style="margin-top:12px"><img src="${c.img}" alt="${c.name}"><div><h3 style="margin:0">${nameHTML(d)} · ${T[ans.t]}</h3><p class="why">${WHY[d.id]} في ${c.name}.</p><div class="row"><button type="button" class="btn main" id="qAdd">ضيفه لطلبي</button><button type="button" class="btn ghost" id="qAgain">عيد</button></div></div></div>`;
 }
 startQuiz();
 
@@ -707,12 +709,10 @@ if(reduce||!('IntersectionObserver' in window)){rvs.forEach(el=>el.classList.add
 else{
  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('seen');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
  rvs.forEach(el=>io.observe(el));$$('.chap').forEach(el=>io.observe(el));
- /* story parallax + timeline fill */
  const story=$('#story'),chaps=$$('.chap');let ticking=false;
  const upd=()=>{ticking=false;const r=story.getBoundingClientRect(),vh=innerHeight;
   const p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));story.style.setProperty('--sp',p.toFixed(3));
   chaps.forEach(c=>{const cr=c.getBoundingClientRect();const f=Math.min(1,Math.max(0,(vh*.6-cr.top)/cr.height));c.style.setProperty('--fill',f.toFixed(3))});
-  /* active nav link */
   let act=null;for(const a of $$('#links a')){const s=$(a.getAttribute('href'));const sr=s.getBoundingClientRect();if(sr.top<vh*.4&&sr.bottom>vh*.4)act=a}
   $$('#links a').forEach(a=>a.classList.toggle('on',a===act));
  };
