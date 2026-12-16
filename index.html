@@ -114,6 +114,11 @@ section{position:relative;z-index:2;padding-block:72px}
 .head h2{font-size:clamp(30px,7vw,48px);margin-bottom:10px}
 .head p{color:var(--mute)}
 
+/* ===== 3D cup ===== */
+.c3d-frame{position:relative;border:1px solid var(--line);border-radius:28px;overflow:hidden;aspect-ratio:3/4;max-height:80svh;width:100%;background:radial-gradient(120% 80% at 50% 35%,#4a2d1c,#140d08 78%);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.c3d-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media(min-width:900px){.c3d-frame{aspect-ratio:16/10}}
+
 /* ===== menu ===== */
 .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:2px;margin-inline:-20px;padding-inline:20px}
@@ -315,6 +320,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
  <div class="wrap">
   <a class="logo" href="#home" aria-label="Sadu Dune سدو دون">SADU <i></i> DUNE</a>
   <div class="links" id="links">
+   <a href="#cup3d">الكوب 3D</a>
    <a href="#menu">المنيو</a>
    <a href="#quiz">اكتشف مشروبك</a>
    <a href="#how">كيف نصبّها</a>
@@ -357,6 +363,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <span class="hint">اسحب الكوب يمين ويسار</span>
  </div>
 </header>
+
+<!-- ============ 3D CUP ============ -->
+<section id="cup3d" class="c3d">
+ <div class="wrap">
+  <div class="head rv">
+   <div class="eyebrow">الكوب ثلاثي الأبعاد</div>
+   <h2>لفّ الكوب بصبعك</h2>
+   <p>كوب الهجن الأسود بنقشة السدو، شوفه من كل زاوية، وافتح الغطا وشوف القهوة تحته.</p>
+  </div>
+  <div class="c3d-frame rv">
+   <iframe id="c3dFrame" title="كوب سدو دون ثلاثي الأبعاد" data-src="cup3d.html?embed" loading="lazy" allow="fullscreen"></iframe>
+  </div>
+ </div>
+</section>
 
 <!-- ============ MENU ============ -->
 <section id="menu">
@@ -719,6 +739,10 @@ else{
  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd();
 }
 }
+
+/* 3D cup: load when near, pause when off screen */
+{const fr=document.getElementById('c3dFrame');if(fr){const go=v=>{try{fr.contentWindow&&fr.contentWindow.postMessage({cup3d:v?'play':'pause'},location.origin)}catch(e){}};
+ if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!fr.src)fr.src=fr.dataset.src;go(en.isIntersecting)}),{rootMargin:'300px 0px'}).observe(fr)}else fr.src=fr.dataset.src}}
 </script>
 </body>
 </html>
