@@ -11,26 +11,26 @@
 <style>
 :root{color-scheme:dark;--cream:#F2EADB;--caramel:#8A5A3B;--brown:#3B2518;--soft:#c9a27f}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:#0a0705}
-body{color:var(--cream);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;
- background:radial-gradient(120% 75% at 50% 28%,#4a2d1c 0%,#26170f 38%,#0f0a07 70%,#070504 100%)}
+html,body{margin:0;height:100%;overflow:hidden;background:#efdcc2}
+body{color:var(--brown);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;
+ background:linear-gradient(180deg,#fbf3e6 0%,#f5e6d0 45%,#ecd5b6 70%,#e2c29c 100%)}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 header{position:fixed;top:0;inset-inline:0;padding:calc(env(safe-area-inset-top) + 18px) 20px 0;text-align:center;pointer-events:none}
 h1{margin:0;font:700 clamp(30px,7vw,44px)/1.05 "Reem Kufi",sans-serif;letter-spacing:0}
-header p{margin:6px 0 0;font:600 13px/1 Cinzel,serif;letter-spacing:.32em;color:var(--soft);direction:ltr}
+header p{margin:6px 0 0;font:600 13px/1 Cinzel,serif;letter-spacing:.32em;color:var(--caramel);direction:ltr}
 header p b{color:#a24a2c;font-weight:600;margin:0 .1em}
 footer{position:fixed;bottom:0;inset-inline:0;padding:0 14px calc(env(safe-area-inset-bottom) + 16px);display:grid;justify-items:center;gap:12px}
-#hint{margin:0;font-size:14px;color:#d8c4ad;transition:opacity .8s}
+#hint{margin:0;font-size:14px;color:#6b4a36;transition:opacity .8s}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
-button,#full{font:500 15px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--cream);background:rgba(30,19,13,.62);border:1px solid rgba(242,234,219,.18);
+button,#full{font:500 15px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--brown);background:rgba(251,246,236,.72);border:1px solid rgba(59,37,24,.16);
  border-radius:999px;min-height:44px;padding:0 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;transition:background .25s,border-color .25s}
-button[aria-pressed=true]{background:var(--caramel);border-color:var(--caramel)}
-button:focus-visible,#full:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
-#load{position:fixed;inset:0;display:grid;place-items:center;font:700 22px "Reem Kufi",sans-serif;color:var(--soft);transition:opacity .9s;pointer-events:none}
+button[aria-pressed=true]{background:var(--caramel);border-color:var(--caramel);color:var(--cream)}
+button:focus-visible,#full:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:700 22px "Reem Kufi",sans-serif;color:var(--caramel);transition:opacity .9s;pointer-events:none}
 #load.done{opacity:0}
 .hide{opacity:0}.embed #hint{display:none}.embed nav{gap:6px}.embed button,.embed #full{min-height:40px;padding:0 13px;font-size:14px}
 @media (max-height:560px){header{display:none}}
-.embed header{display:none}.embed #c{touch-action:pan-y}.embed footer{padding-bottom:14px}.embed body{background:radial-gradient(120% 80% at 50% 35%,#4a2d1c 0%,#26170f 40%,#140d08 78%)}
+.embed header{display:none}.embed #c{touch-action:pan-y}.embed footer{padding-bottom:14px}.embed body{background:linear-gradient(180deg,#fbf3e6 0%,#f3e2ca 55%,#e6c9a5 100%)}
 #full{display:none}.embed #full{display:inline-flex;align-items:center;text-decoration:none}
 </style>
 </head>
@@ -80,28 +80,28 @@ const tex=(c,srgb)=>{const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THR
 const canvas=$('c');
 const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
 R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const S=new THREE.Scene();
-S.fog=new THREE.Fog('#0b0705',38,80);
+S.fog=new THREE.Fog('#efdcc2',60,150);
 const pm=new THREE.PMREMGenerator(R);
-S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.32;
+S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.5;
 const cam=new THREE.PerspectiveCamera(30,1,.5,200);
 const target=new THREE.Vector3(0,document.documentElement.classList.contains('embed')?4.6:6.2,0);
 cam.position.set(0,16,70);
 const ctl=new OrbitControls(cam,canvas);
-Object.assign(ctl,{enableDamping:true,dampingFactor:.07,enablePan:false,minDistance:12,maxDistance:58,minPolarAngle:.2,maxPolarAngle:1.6,rotateSpeed:.75,zoomSpeed:.9,autoRotate:!reduce,autoRotateSpeed:1.1});
+Object.assign(ctl,{enableDamping:true,dampingFactor:.07,enablePan:false,minDistance:12,maxDistance:58,minPolarAngle:.2,maxPolarAngle:1.48,rotateSpeed:.75,zoomSpeed:.9,autoRotate:!reduce,autoRotateSpeed:1.1});
 ctl.target.copy(target);
 if(EMB){ctl.enableZoom=false;}
 
 /* ---------- lights ---------- */
-S.add(new THREE.HemisphereLight('#ffe3c8','#1a0e07',.35));
-const key=new THREE.DirectionalLight('#ffe8d2',3.2);key.position.set(-11,19,13);key.castShadow=true;
-Object.assign(key.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:1,far:60});key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=.03;
+S.add(new THREE.HemisphereLight('#fff3e2','#b4835a',1.1));
+const key=new THREE.DirectionalLight('#fff0dc',3.4);key.position.set(-11,19,13);key.castShadow=true;
+Object.assign(key.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:70});key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=.03;
 S.add(key);
 const spot=(c,i,p)=>{const l=new THREE.SpotLight(c,i,60,.55,1,1.6);l.position.set(...p);l.target.position.set(0,6,0);S.add(l,l.target);return l};
-spot('#ff9a5c',420,[-12,11,-11]);   // warm rim left/back
-spot('#ffd0a3',380,[13,9,-9]);      // cream rim right/back
+spot('#ff9a5c',260,[-12,11,-11]);   // warm rim left/back
+spot('#ffd0a3',240,[13,9,-9]);      // cream rim right/back
 spot('#ffb98a',90,[0,22,-14]);     // top back kicker (lid edge)
 const fill=new THREE.PointLight('#ffcfa2',90,60,1.6);fill.position.set(10,5,16);S.add(fill);
 
@@ -175,18 +175,32 @@ const spout=new THREE.Mesh(spoutG,lidMat);spout.rotation.z=Math.PI/2;spout.scale
 const hole=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.62,6,16),holeMat);hole.rotation.z=Math.PI/2;hole.scale.set(.35,1,1);hole.position.set(0,1.39,3.17);lid.add(hole);
 const vent=new THREE.Mesh(new THREE.CircleGeometry(.07,16),holeMat);vent.rotation.x=-Math.PI/2;vent.position.set(0,1.16,-2.9);lid.add(vent);
 
-// turned plinth in coffee brown
-const wood=grain(1024,[[8,.5],[32,.4],[256,.35]],60,200);{const g=wood.getContext('2d');g.globalCompositeOperation='multiply';g.fillStyle='#7a5a44';g.fillRect(0,0,1024,1024)}
-const plMap=tex(wood,true);plMap.wrapS=plMap.wrapT=THREE.RepeatWrapping;plMap.repeat.set(1,6);
-const plBump=tex(grain(512,[[128,.5],[512,.5]],50,205));plBump.wrapS=plBump.wrapT=THREE.RepeatWrapping;plBump.repeat.set(3,3);
-const plG=lathe([[0,0],[6.2,0],[6.75,-.05],[7.0,-.22],[7.08,-.5],[7.12,-2],[7.15,-12]],220);
-const plinth=new THREE.Mesh(plG,new THREE.MeshPhysicalMaterial({color:'#4a2f20',map:plMap,bumpMap:plBump,bumpScale:.35,roughness:.78,sheen:.4,sheenColor:new THREE.Color('#8A5A3B')}));
-plinth.receiveShadow=true;S.add(plinth);
-// thin caramel inlay ring on the plinth top
-const inlay=new THREE.Mesh(new THREE.RingGeometry(6.05,6.18,180),new THREE.MeshStandardMaterial({color:'#8A5A3B',roughness:.6}));inlay.rotation.x=-Math.PI/2;inlay.position.y=.012;S.add(inlay);
+// desert floor: the cup sits on a flat patch of sand, dunes roll away into the haze
+const sandMap=(()=>{const n=1024,c=cv(n,n),g=c.getContext('2d');g.fillStyle='#d9b48a';g.fillRect(0,0,n,n);
+ // wind ripples
+ for(let y=0;y<n;y+=7){g.strokeStyle=`rgba(${Math.random()<.5?'246,226,198':'176,128,86'},${.1+Math.random()*.12})`;g.lineWidth=1.5+Math.random()*2;g.beginPath();
+  for(let x=0;x<=n;x+=16){const yy=y+Math.sin(x*.012+y*.05)*5+Math.sin(x*.041)*2;x?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}
+ const d=g.getImageData(0,0,n,n);for(let k=0;k<d.data.length;k+=4){const v=(Math.random()-.5)*22;d.data[k]+=v;d.data[k+1]+=v;d.data[k+2]+=v}g.putImageData(d,0,0);return c})();
+const sTex=tex(sandMap,true);sTex.wrapS=sTex.wrapT=THREE.RepeatWrapping;sTex.repeat.set(22,22);
+const sBump=tex(sandMap);sBump.wrapS=sBump.wrapT=THREE.RepeatWrapping;sBump.repeat.set(22,22);
+const duneH=(x,z)=>{const r=Math.hypot(x,z),k=THREE.MathUtils.smoothstep(r,9,46);
+ const ridge=Math.pow(Math.abs(Math.sin(x*.045+z*.07+Math.sin(z*.03)*1.6)),1.6)*7+Math.sin(x*.02-z*.035)*3.2;
+ return k*(ridge+fbm(x*.03,z*.03,.5)*7-1.5)};
+const gG=new THREE.PlaneGeometry(320,320,300,300);gG.rotateX(-Math.PI/2);
+{const P=gG.attributes.position,col=new Float32Array(P.count*3),a=new THREE.Color('#e6c49b'),b=new THREE.Color('#b98557'),t=new THREE.Color();
+ for(let k=0;k<P.count;k++){const x=P.getX(k),z=P.getZ(k),h=duneH(x,z);P.setY(k,h);
+  const sh=THREE.MathUtils.clamp(.5+(duneH(x+.6,z)-h)*.9,0,1);t.copy(a).lerp(b,sh*.7);col.set([t.r,t.g,t.b],k*3)}
+ gG.setAttribute('color',new THREE.BufferAttribute(col,3));gG.computeVertexNormals()}
+const ground=new THREE.Mesh(gG,new THREE.MeshStandardMaterial({map:sTex,bumpMap:sBump,bumpScale:.6,vertexColors:true,roughness:.97,metalness:0}));
+ground.receiveShadow=true;S.add(ground);
+// drifting sand grains
+const grains=(()=>{const N=reduce?0:260,g=new THREE.BufferGeometry(),p=new Float32Array(N*3);
+ for(let k=0;k<N;k++){p[k*3]=(Math.random()-.5)*60;p[k*3+1]=Math.random()*9;p[k*3+2]=(Math.random()-.5)*40}
+ g.setAttribute('position',new THREE.BufferAttribute(p,3));
+ const m=new THREE.Points(g,new THREE.PointsMaterial({color:'#f3dcb8',size:.09,transparent:true,opacity:.75,depthWrite:false}));S.add(m);return m})();
 // soft contact shadow
-{const n=256,c=cv(n,n),g=c.getContext('2d'),gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);gr.addColorStop(0,'rgba(0,0,0,.85)');gr.addColorStop(.42,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,n,n);
- const m=new THREE.Mesh(new THREE.PlaneGeometry(9.5,9.5),new THREE.MeshBasicMaterial({map:tex(c),transparent:true,depthWrite:false,opacity:.9}));m.rotation.x=-Math.PI/2;m.position.y=.045;S.add(m)}
+{const n=256,c=cv(n,n),g=c.getContext('2d'),gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);gr.addColorStop(0,'rgba(60,32,16,.7)');gr.addColorStop(.42,'rgba(60,32,16,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,n,n);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(9.5,9.5),new THREE.MeshBasicMaterial({map:tex(c),transparent:true,depthWrite:false,opacity:.9}));m.rotation.x=-Math.PI/2;m.position.y=.02;S.add(m)}
 
 /* ---------- steam ---------- */
 const steamV=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
@@ -199,7 +213,7 @@ void main(){vec2 u=vUv;float y=u.y;float x=u.x-.5;
  float w=mix(.05,.3,pow(y,.8));float m=smoothstep(w,0.,abs(x));
  float d=fb(vec2(u.x*3.+seed,y*2.2-t*.55))*.75+fb(vec2(u.x*7.-seed,y*5.-t*.95))*.45;
  d=m*smoothstep(.42,.95,d);d*=smoothstep(0.,.12,y)*smoothstep(1.,.35,y);
- gl_FragColor=vec4(vec3(.96,.92,.86),d*op);}`;
+ gl_FragColor=vec4(vec3(.62,.5,.42),d*op*1.25);}`;
 const steam=new THREE.Group();S.add(steam);
 const steamMats=[0,1,2].map(i=>new THREE.ShaderMaterial({vertexShader:steamV,fragmentShader:steamF,transparent:true,depthWrite:false,uniforms:{t:{value:0},seed:{value:i*3.7+1},op:{value:0}}}));
 steamMats.forEach((m,i)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(5.2,11),m);p.position.set((i-1)*.45,5.5,(i-1)*.2);p.renderOrder=10+i;steam.add(p)});
@@ -258,6 +272,7 @@ function frame(){
  steam.visible=steamK>.01;
  steam.children.forEach((p,i)=>{p.quaternion.copy(cam.quaternion)});
  steamMats.forEach((m,i)=>{m.uniforms.t.value=T*(reduce?0:1)+i*5;m.uniforms.op.value=steamK*(.34+lidK*.18)});
+ if(grains.geometry.attributes.position.count){const P=grains.geometry.attributes.position;for(let k=0;k<P.count;k++){let x=P.getX(k)+dt*(2.2+(k%7)*.3),y=P.getY(k)+Math.sin(T*1.3+k)*dt*.4;if(x>30){x=-30;y=Math.random()*9}P.setXY(k,x,y)}P.needsUpdate=true}
  if(intro>=0)ctl.update();
  R.render(S,cam);
 }
