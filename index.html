@@ -294,6 +294,64 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .toast{visibility:hidden;position:fixed;z-index:99;top:16px;left:50%;translate:-50% 0;background:var(--cream);color:var(--coffee);font-weight:600;border-radius:99px;padding:10px 18px;font-size:14px;transform:translateY(-160%);transition:transform .45s var(--spring);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .toast.on{transform:none;visibility:visible}
 
+
+/* ===== redesign v3: tidy layout ===== */
+section{padding-block:clamp(64px,10vw,112px)}
+.head{max-width:none;display:grid;gap:12px;margin-bottom:clamp(24px,4vw,40px);padding-bottom:20px;border-bottom:1px solid var(--line)}
+.head .idx{font:400 14px/1 Marcellus,serif;color:var(--caramel);letter-spacing:.1em}
+.head h2{margin-bottom:0}
+.head p{max-width:34em}
+@media(min-width:900px){.head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;column-gap:48px}.head .eyebrow,.head .idx{grid-column:1/-1}.head p{justify-self:end;text-align:start}}
+.alt{background:linear-gradient(180deg,transparent,rgba(59,37,24,.35) 18%,rgba(59,37,24,.35) 82%,transparent)}
+/* mobile menu */
+.burger{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;place-items:center}
+.burger span{display:block;width:18px;height:1.6px;background:currentColor;border-radius:2px;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;transition:box-shadow .3s,transform .3s}
+.navr{display:flex;gap:8px;align-items:center}
+@media(max-width:640px){.burger{display:grid}}
+.mnav{position:fixed;inset:0;z-index:60;background:rgba(20,13,8,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;justify-content:center;padding:90px 28px calc(40px + var(--safe-b));opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mnav.on{opacity:1;visibility:visible}
+.mnav a{display:flex;align-items:baseline;gap:14px;text-decoration:none;font:800 clamp(28px,8vw,40px)/1.2 "Noto Kufi Arabic";padding:12px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(16px);transition:opacity .4s,transform .5s var(--ease)}
+.mnav.on a{opacity:1;transform:none}
+.mnav a small{font:400 14px Marcellus,serif;color:var(--caramel)}
+.mnav a:nth-child(2){transition-delay:.04s}.mnav a:nth-child(3){transition-delay:.08s}.mnav a:nth-child(4){transition-delay:.12s}.mnav a:nth-child(5){transition-delay:.16s}.mnav a:nth-child(6){transition-delay:.2s}
+.mnav .mfoot{margin-top:28px;color:var(--mute);font-size:14px}
+body.menu nav{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.menu .burger span{box-shadow:none;transform:rotate(45deg)}
+body.menu .burger span::after{content:"";display:block;width:18px;height:1.6px;background:currentColor;transform:rotate(-90deg)}
+nav{z-index:65}
+/* hero facts strip */
+.facts{position:relative;z-index:2;border-block:1px solid var(--line);background:rgba(20,13,8,.6)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts div.f{padding:18px 12px;display:grid;gap:2px;text-align:center}
+.facts div.f+div.f{border-inline-start:1px solid var(--line)}
+.facts b{font:800 clamp(15px,3.6vw,20px)/1.3 "Noto Kufi Arabic"}
+.facts small{font-size:12px;color:var(--mute)}
+.cue{display:none}
+@media(min-width:900px){.cue{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);text-decoration:none;margin-top:8px}.cue i{width:1px;height:34px;background:linear-gradient(var(--sand),transparent);animation:cue 2s ease-in-out infinite}}
+@keyframes cue{50%{transform:scaleY(.4);transform-origin:top}}
+/* menu cards side by side on wide */
+@media(min-width:1000px){.card{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}.card .ph{aspect-ratio:auto;min-height:100%}.card .bd{padding:24px}}
+/* footer */
+.foot3{display:grid;gap:28px;padding-block:44px 0}
+@media(min-width:800px){.foot3{grid-template-columns:1.4fr 1fr 1fr}}
+.foot3 h4{margin:0 0 10px;font:700 14px "Noto Kufi Arabic";color:var(--sand)}
+.foot3 ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot3 a{text-decoration:none;color:var(--mute);transition:color .2s}
+.foot3 a:hover{color:var(--cream)}
+.foot3 .tag{font:800 clamp(26px,5vw,34px)/1.2 "Noto Kufi Arabic";color:var(--cream);margin:10px 0 6px}
+.foot3 .tag em{font-style:normal;color:var(--sand)}
+footer .bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:13px}
+footer .wrap{display:block}
+/* sheet: fully hidden when closed */
+.sheet{visibility:hidden;transition:transform .5s var(--ease),visibility .5s}
+.sheet.on{visibility:visible}
+@media(min-width:700px){.sheet{transform:translateY(calc(100% + 40px))}}
+.head{position:relative}.head::after{content:"";position:absolute;bottom:-1px;inset-inline-start:0;width:min(160px,40%);height:2px;background:var(--caramel);transform:scaleX(var(--u,1));transform-origin:right}
+/* gsap drives reveals when loaded */
+html.gs .rv,html.gs .chap .rv2{transition:none}
+.band{overflow:hidden;background:none}
+.band i{position:absolute;inset:-18% 0;background:url(img/band-camels.jpg) center/cover;will-change:transform}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s var(--ease)}
 .rv.seen{opacity:1;transform:none}
@@ -320,18 +378,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
  <div class="wrap">
   <a class="logo" href="#home" aria-label="Sadu Dune سدو دون">SADU <i></i> DUNE</a>
   <div class="links" id="links">
-   <a href="#cup3d">الكوب 3D</a>
    <a href="#menu">المنيو</a>
-   <a href="#quiz">اكتشف مشروبك</a>
    <a href="#how">كيف نصبّها</a>
+   <a href="#cup3d">الكوب 3D</a>
+   <a href="#quiz">اكتشف مشروبك</a>
    <a href="#story">قصتنا</a>
   </div>
+  <div class="navr">
+  <button type="button" class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><span></span></button>
   <button type="button" class="navcart" id="navcart" aria-label="سلة الطلب">
    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
    <b id="navcnt">٠</b>
   </button>
+  </div>
  </div>
 </nav>
+<div class="mnav" id="mnav" aria-hidden="true">
+ <a href="#menu"><small>٠١</small>المنيو</a>
+ <a href="#how"><small>٠٢</small>كيف نصبّها</a>
+ <a href="#cup3d"><small>٠٣</small>الكوب 3D</a>
+ <a href="#quiz"><small>٠٤</small>اكتشف مشروبك</a>
+ <a href="#story"><small>٠٥</small>قصتنا</a>
+ <p class="mfoot">الوقن، أبوظبي · قهوتك زاهبة</p>
+</div>
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="home" data-d="camels" data-temp="hot">
@@ -361,28 +430,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
    <a class="btn ghost" href="#menu">شوف المنيو</a>
   </div>
   <span class="hint">اسحب الكوب يمين ويسار</span>
+  <a class="cue" href="#menu"><i></i>انزل تحت</a>
  </div>
 </header>
-
-<!-- ============ 3D CUP ============ -->
-<section id="cup3d" class="c3d">
+<div class="facts" aria-label="عن سدو دون">
  <div class="wrap">
-  <div class="head rv">
-   <div class="eyebrow">الكوب ثلاثي الأبعاد</div>
-   <h2>لفّ الكوب بصبعك</h2>
-   <p>كوب الهجن الأسود بنقشة السدو، شوفه من كل زاوية، وافتح الغطا وشوف القهوة تحته.</p>
-  </div>
-  <div class="c3d-frame rv">
-   <iframe id="c3dFrame" title="كوب سدو دون ثلاثي الأبعاد" data-src="cup3d.html?embed" loading="lazy" allow="fullscreen"></iframe>
-  </div>
+  <div class="f"><b>صنفين</b><small>V60 وقهوة اليوم</small></div>
+  <div class="f"><b>٣ أكواب</b><small>الهجن، الكريمي، الضو</small></div>
+  <div class="f"><b>الوقن</b><small>أبوظبي</small></div>
  </div>
-</section>
+</div>
 
 <!-- ============ MENU ============ -->
 <section id="menu">
  <div class="wrap">
   <div class="head rv">
-   <div class="eyebrow">المنيو</div>
+   <div class="eyebrow"><span class="idx">٠١</span> المنيو</div>
    <h2>صنفين، والكوب على كيفك</h2>
    <p>V60 مصبوبة باليد، وقهوة اليوم تتغير كل يوم. اختار الصنف، وبعدين اختار الكوب اللي يعجبك، حار ولا بارد.</p>
   </div>
@@ -405,28 +468,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
  </div>
 </section>
 
-<!-- ============ QUIZ ============ -->
-<section id="quiz">
- <div class="wrap">
-  <div class="head rv">
-   <div class="eyebrow">٣ خطوات</div>
-   <h2>اكتشف مشروبك</h2>
-   <p>جاوب على ثلاث أسئلة، ونقول لك أي كوب يناسبك اليوم.</p>
-  </div>
-  <div class="quiz rv d1" id="qz">
-   <div class="prog" aria-hidden="true"><i></i><i></i><i></i></div>
-   <div class="qs" id="qs"></div>
-  </div>
- </div>
-</section>
-
 <!-- ============ HOW ============ -->
-<section id="how" style="padding-top:20px">
+<section id="how" class="alt">
  <div class="wrap">
   <div class="head rv">
-   <div class="eyebrow">V60</div>
+   <div class="eyebrow"><span class="idx">٠٢</span> V60</div>
    <h2>كيف نصبّها</h2>
-   <p>على مهلنا، كوب كوب.</p>
+   <p>على مهلنا، كوب كوب. أربع خطوات وقهوتك بيدك.</p>
   </div>
   <div class="strip">
    <div class="how rv"><div class="n">١</div><h3>نطحن فريش</h3><p>الحبوب تنطحن وقت الطلب، مب قبل.</p></div>
@@ -437,7 +485,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
  </div>
 </section>
 
-<div class="band" role="img" aria-label="هجن تركض فوق الكثبان بنقشة السدو"></div>
+<!-- ============ 3D CUP ============ -->
+<section id="cup3d" class="c3d">
+ <div class="wrap">
+  <div class="head rv">
+   <div class="eyebrow"><span class="idx">٠٣</span> الكوب ثلاثي الأبعاد</div>
+   <h2>لفّ الكوب بصبعك</h2>
+   <p>كوب الهجن الأسود بنقشة السدو، شوفه من كل زاوية، وافتح الغطا وشوف القهوة تحته.</p>
+  </div>
+  <div class="c3d-frame rv">
+   <iframe id="c3dFrame" title="كوب سدو دون ثلاثي الأبعاد" data-src="cup3d.html?embed" loading="lazy" allow="fullscreen"></iframe>
+  </div>
+ </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" class="alt">
+ <div class="wrap">
+  <div class="head rv">
+   <div class="eyebrow"><span class="idx">٠٤</span> ٣ خطوات</div>
+   <h2>اكتشف مشروبك</h2>
+   <p>جاوب على ثلاث أسئلة، ونقول لك أي كوب يناسبك اليوم.</p>
+  </div>
+  <div class="quiz rv d1" id="qz">
+   <div class="prog" aria-hidden="true"><i></i><i></i><i></i></div>
+   <div class="qs" id="qs"></div>
+  </div>
+ </div>
+</section>
+
+<div class="band" role="img" aria-label="هجن تركض فوق الكثبان بنقشة السدو"><i></i></div>
 
 <!-- ============ STORY ============ -->
 <section id="story" class="story">
@@ -448,8 +525,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
  </svg>
  <div class="wrap">
   <div class="head rv">
-   <div class="eyebrow">سدو دون</div>
+   <div class="eyebrow"><span class="idx">٠٥</span> سدو دون</div>
    <h2>قصتنا</h2>
+   <p>نقشة وكثيب، وكوب يقول سالفة من الوقن.</p>
   </div>
   <div class="cols">
    <div class="chaps" id="chaps">
@@ -492,8 +570,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <div class="sadu" aria-hidden="true"></div>
 <footer>
  <div class="wrap">
-  <span class="logo">SADU <i></i> DUNE</span>
-  <span>سدو دون · الوقن، أبوظبي · قهوتك زاهبة</span>
+  <div class="foot3">
+   <div>
+    <span class="logo">SADU <i></i> DUNE</span>
+    <p class="tag">قهوتك <em>زاهبة</em></p>
+    <p style="color:var(--mute);max-width:26em">قهوة مختصة على V60، كوب كوب، من الوقن في أبوظبي.</p>
+   </div>
+   <div>
+    <h4>الموقع</h4>
+    <ul><li><a href="#menu">المنيو</a></li><li><a href="#how">كيف نصبّها</a></li><li><a href="#cup3d">الكوب 3D</a></li><li><a href="#quiz">اكتشف مشروبك</a></li><li><a href="#story">قصتنا</a></li></ul>
+   </div>
+   <div>
+    <h4>لقانا</h4>
+    <ul><li><a id="maplink2" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Wagan+Abu+Dhabi" target="_blank" rel="noopener">الوقن، أبوظبي</a></li><li><a href="https://www.instagram.com/sadudune.ae/" target="_blank" rel="noopener">إنستغرام</a></li><li><a href="https://www.tiktok.com/@sadudune.ae" target="_blank" rel="noopener">تيك توك</a></li></ul>
+   </div>
+  </div>
+  <div class="bot"><span>© <span id="yr">2026</span> سدو دون</span><span class="en">@sadudune.ae</span></div>
  </div>
 </footer>
 
@@ -533,6 +625,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 <script>
 {
 /* ======= إعدادات: عدّل هني ======= */
@@ -558,7 +652,7 @@ const byId=id=>DRINKS.find(d=>d.id===id);
 const cupById=id=>CUPS.find(c=>c.id===id);
 const nameHTML=d=>d.en?`<span class="en">${d.name}</span>`:d.name;
 const T={hot:'حار',iced:'بارد'};
-$('#maplink').href=CONFIG.mapUrl;
+$('#maplink').href=CONFIG.mapUrl;$('#maplink2').href=CONFIG.mapUrl;$('#yr').textContent=new Date().getFullYear();
 
 /* sadu pattern (SVG tile) as CSS var */
 const tile=`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='none' stroke='#F2EADB' stroke-width='1.5'><path d='M16 2l14 14-14 14L2 16z'/><path d='M16 9l7 7-7 7-7-7z'/></g><rect x='14.5' y='14.5' width='3' height='3' fill='#B23A22'/><path d='M0 0l4 4M32 0l-4 4M0 32l4-4M32 32l-4-4' stroke='#F2EADB' stroke-width='1.5'/></svg>`;
@@ -568,6 +662,14 @@ let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on')
 const nav=$('#nav');
 const onScroll=()=>nav.classList.toggle('small',scrollY>20);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+
+/* ======= mobile menu ======= */
+{const bg=$('#burger'),mn=$('#mnav');
+ const setM=on=>{mn.classList.toggle('on',on);mn.setAttribute('aria-hidden',!on);bg.setAttribute('aria-expanded',on);document.body.classList.toggle('menu',on);document.body.classList.toggle('lock',on)};
+ bg.addEventListener('click',()=>setM(!mn.classList.contains('on')));
+ mn.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('on')){setM(false);bg.focus()}});}
 
 /* ======= state ======= */
 let temp='hot';
@@ -725,7 +827,40 @@ startQuiz();
 
 /* ======= SCROLL ======= */
 const rvs=$$('.rv');
-if(reduce||!('IntersectionObserver' in window)){rvs.forEach(el=>el.classList.add('seen'));$$('.chap').forEach(c=>{c.classList.add('seen');c.style.setProperty('--fill',1)})}
+const G=window.gsap&&window.ScrollTrigger&&!reduce;
+if(G){
+ gsap.registerPlugin(ScrollTrigger);document.documentElement.classList.add('gs');
+ /* hero intro */
+ gsap.timeline({defaults:{ease:'power3.out'}})
+  .from('.hero .kicker',{y:16,opacity:0,duration:.6})
+  .from('.hero h1',{y:40,opacity:0,duration:.9},'<.1')
+  .from('.hero .stage',{scale:.85,opacity:0,duration:1.1},'<.15')
+  .from('.hero .dinfo,.hero .switch,.hero .ctas,.hero .cue',{y:20,opacity:0,duration:.6,stagger:.08},'<.2')
+  .from('.facts .f',{y:14,opacity:0,duration:.5,stagger:.08},'<.2');
+ gsap.to('.hero .stage',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ /* reveals */
+ const rv1=rvs.filter(el=>!el.classList.contains('how'));
+ gsap.set(rv1,{opacity:0,y:36});
+ ScrollTrigger.batch(rv1,{start:'top 88%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.1,overwrite:true,onComplete:()=>b.forEach(el=>el.classList.add('seen'))})});
+ /* how steps count up */
+ gsap.fromTo('.how',{y:50,opacity:0,rotate:-2},{y:0,opacity:1,rotate:0,duration:.8,stagger:.12,ease:'back.out(1.4)',onComplete:()=>$$('.how').forEach(el=>el.classList.add('seen')),scrollTrigger:{trigger:'.strip',start:'top 85%',once:true}});
+ /* band parallax */
+ gsap.fromTo('.band i',{yPercent:-10},{yPercent:10,ease:'none',scrollTrigger:{trigger:'.band',start:'top bottom',end:'bottom top',scrub:true}});
+ /* section heads underline draw */
+ $$('.head').forEach(h=>gsap.fromTo(h,{'--u':0},{'--u':1,duration:1.2,ease:'power2.out',scrollTrigger:{trigger:h,start:'top 85%',once:true}}));
+ /* story chapters + map */
+ $$('.chap').forEach(c=>{
+  ScrollTrigger.create({trigger:c,start:'top 75%',once:true,onEnter:()=>c.classList.add('seen')});
+  gsap.fromTo(c,{'--fill':0},{'--fill':1,ease:'none',scrollTrigger:{trigger:c,start:'top 60%',end:'bottom 60%',scrub:true}});
+ });
+ gsap.to('#story',{'--sp':1,ease:'none',scrollTrigger:{trigger:'#story',start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.from('.map .pin',{y:-60,opacity:0,duration:1,ease:'bounce.out',scrollTrigger:{trigger:'.map',start:'top 75%',once:true}});
+ /* active nav link */
+ $$('#links a').forEach(a=>ScrollTrigger.create({trigger:a.getAttribute('href'),start:'top 40%',end:'bottom 40%',onToggle:st=>a.classList.toggle('on',st.isActive)}));
+ /* re-measure after cards render and fonts load */
+ document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
+else if(reduce||!('IntersectionObserver' in window)){rvs.forEach(el=>el.classList.add('seen'));$$('.chap').forEach(c=>{c.classList.add('seen');c.style.setProperty('--fill',1)})}
 else{
  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('seen');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
  rvs.forEach(el=>io.observe(el));$$('.chap').forEach(el=>io.observe(el));
