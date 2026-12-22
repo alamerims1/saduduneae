@@ -76,23 +76,23 @@ nav{position:absolute;z-index:6;top:0;inset-inline:0;padding:calc(var(--t) + 12p
 #cups{display:flex;gap:4px;margin-inline-start:-6px}#cups button{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;font-weight:600;border-radius:12px;white-space:nowrap;opacity:.72}
 #cups i{width:30px;height:30px;border-radius:50%;background:linear-gradient(#1b1613 58%,#B23A22 58% 70%,#1b1613 70%);border:1.5px solid rgba(59,37,24,.35)}#cups i.cr{background:linear-gradient(#EADFCB 58%,#8E3A28 58% 70%,#EADFCB 70%)}
 #cups button[aria-pressed=true]{opacity:1}#cups button[aria-pressed=true] i{box-shadow:0 0 0 2.5px var(--paper),0 0 0 4.5px var(--coffee)}
-#shake{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+#shake{min-height:48px;min-width:56px;margin-inline-end:-10px;font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
 .m .hero{opacity:0;transform:translateY(-24px)}.m .go{opacity:0;visibility:hidden}
 .m #drink{transform:translate(-50%,0);visibility:visible}.m #sheet{transform:none;visibility:visible}
 .m nav{visibility:hidden}
 
 /* story and follow */
-.band{height:clamp(300px,46vh,420px);background:#1b1613 url(img/band-camels.jpg) center/cover}
+.band{height:clamp(300px,46vh,420px);background:#1b1613;overflow:hidden}.band img{display:block;width:100%;height:100%;object-fit:cover}
 .end{background:var(--coffee);color:var(--cream);position:relative}
 .wrap{max-width:1080px;margin:auto;padding:44px 26px calc(var(--b) + 26px);display:grid;gap:44px}
 .end h2{font-size:clamp(34px,8.6vw,50px)}.end h3{font-size:24px}
 #story p{font-size:19px;margin-top:12px;max-width:34em}
 #story p+p{margin-top:16px}#story .big{font:800 25px/1.6 "Noto Kufi Arabic",sans-serif;color:#EBC48A}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){#story p{animation:lit linear both;animation-timeline:view();animation-range:entry 20% cover 32%}}}@keyframes lit{from{opacity:.25;transform:translateY(14px)}to{opacity:1;transform:none}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){#story p{animation:lit linear both;animation-timeline:view();animation-range:entry 20% cover 32%}}}@keyframes lit{from{opacity:.62;transform:translateY(14px)}to{opacity:1;transform:none}}
 #map svg{display:block;width:100%;max-height:420px;border-radius:26px;background:#2C1A10}#map .btn{width:100%;margin-top:14px}
 .land{fill:#6A4630;stroke:#C39A78;stroke-width:1.2;stroke-linejoin:round}.dunes{fill:none;stroke:#C39A78;stroke-width:1.5;stroke-linecap:round;opacity:.5}
-#map text{font:600 17px "IBM Plex Sans Arabic",sans-serif;fill:var(--cream);text-anchor:middle;direction:rtl}#map .pt circle{fill:var(--cream)}
-#map .here text{font:800 26px "Noto Kufi Arabic",sans-serif;text-anchor:start}#map .here path{fill:#E0573A}#map .here circle{fill:none;stroke:#E0573A;stroke-width:2;transform-origin:296px 262px;animation:ping 2.4s ease-out infinite}
+#map text{font:600 21px "IBM Plex Sans Arabic",sans-serif;fill:var(--cream);text-anchor:middle;direction:rtl}#map .pt circle{fill:var(--cream)}
+#map .here text{font:800 29px "Noto Kufi Arabic",sans-serif;text-anchor:start}#map .here path{fill:#E0573A}#map .here circle{fill:none;stroke:#E0573A;stroke-width:2;transform-origin:296px 262px;animation:ping 2.4s ease-out infinite}
 @keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.7);opacity:0}}
 .btns{display:grid;gap:12px;margin-top:20px}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;border-top:1px solid rgba(242,234,219,.2);padding-top:14px;font-size:15px}
@@ -122,7 +122,7 @@ footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
   <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/hero-phone.webp"><img id="still" src="img/hero-wide.webp" alt="كوب سدو دون الأسود على سجادة سدو، ووراه عراقيب رمل وقت الغروب"></picture>
   <canvas id="c" tabindex="0" role="img" aria-label="كوب سدو دون ثلاثي الأبعاد. الأسهم تلف الكوب وتميله، والمسافة تهزه"></canvas>
   <nav aria-label="القائمة">
-   <a class="logo" href="#stage" aria-label="Sadu Dune">SADU<i></i>DUNE</a>
+   <a class="logo" href="#stage">SADU<i aria-hidden="true"></i> DUNE</a>
    <button id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
    <div id="links"><a href="#menu">المنيو</a><a href="#story">من الوقن</a><a href="#follow">تابعنا</a></div>
   </nav>
@@ -141,7 +141,7 @@ footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
  <span id="menu"></span>
 </div>
 <div class="end">
- <div class="band" role="img" aria-label="رسمة كوبنا: هجن تركض بين العراقيب"></div>
+ <div class="band"><img src="img/band-camels.webp" width="1600" height="522" loading="lazy" decoding="async" alt="رسمة كوبنا: هجن تركض بين العراقيب"></div>
  <div class="wrap">
   <section id="story"><h2>ورا كل عرقوب سالفة</h2>
    <p>في الوقن، الرملة ما تتم على حالها. المهب تمحي الأثر في الليل، والصبح العرقوب له شكل يديد.</p>
@@ -150,12 +150,12 @@ footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
    <p>خذنا السدو من البيت، والعرقوب من برّع، وحطيناهم على كوب واحد.</p>
    <p class="big">سدو دون. قهوتك زاهبة.</p></section>
   <section id="map"><svg viewBox="20 40 430 330" role="img" aria-label="خريطة: الوقن جنوب مدينة العين في إمارة أبوظبي"><path class="land" d="M466 -170L470 -167L475 -165L478 -164L484 -147L483 -127L484 -119L482 -115L484 -109L486 -106L486 -101L486 -94L485 -88L484 -78L483 -47L486 -28L476 -27L473 -18L473 -14L472 -10L466 -6L458 2L455 3L448 4L445 6L441 14L437 19L435 23L430 26L426 26L422 26L417 21L410 6L403 -1L401 -4L402 -7L406 -8L409 -7L416 -3L415 -7L414 -17L411 -23L406 -26L397 -28L389 -26L383 -22L376 -15L370 -8L368 -1L370 16L370 20L368 28L369 32L373 41L373 45L368 50L367 57L364 60L362 63L363 68L365 77L364 89L365 92L370 97L372 101L371 111L370 114L363 128L361 132L363 136L376 139L391 135L396 137L400 145L402 154L409 168L407 171L395 174L371 184L368 183L363 179L359 180L355 181L346 180L340 180L334 181L328 183L322 186L319 189L310 192L301 193L301 197L302 200L306 204L313 208L316 212L317 219L318 235L316 238L308 252L306 256L299 283L296 287L289 295L285 301L283 308L278 330L274 343L255 377L249 398L248 404L250 436L247 468L234 485L231 486L203 482L176 479L148 475L120 471L93 467L64 464L37 460L9 456L-19 452L-46 449L-74 445L-102 441L-130 437L-158 434L-185 430L-213 426L-242 423L-273 418L-278 417L-283 413L-293 399L-303 386L-314 372L-324 359L-334 345L-345 332L-355 318L-366 305L-376 291L-387 278L-397 264L-408 251L-418 237L-429 224L-439 210L-450 197L-460 183L-471 168L-474 163L-476 157L-475 144L-475 138L-476 129L-472 123L-472 114L-476 106L-471 101L-470 105L-465 111L-465 116L-465 128L-463 136L-460 138L-458 134L-455 125L-452 134L-450 137L-446 137L-445 134L-442 125L-438 122L-434 128L-434 133L-436 147L-435 152L-433 163L-433 172L-432 175L-431 179L-428 185L-424 186L-414 187L-409 189L-406 192L-403 193L-404 190L-399 187L-388 188L-383 190L-376 193L-366 191L-363 193L-359 193L-356 191L-352 191L-345 191L-342 190L-334 185L-331 184L-324 184L-319 182L-317 179L-314 177L-311 176L-308 175L-304 174L-301 172L-300 169L-293 164L-290 162L-287 159L-283 157L-280 155L-275 152L-275 148L-275 144L-270 140L-266 141L-263 144L-256 154L-252 153L-246 152L-238 155L-234 155L-226 153L-222 152L-219 153L-200 155L-192 152L-190 149L-187 151L-180 157L-177 159L-169 155L-164 157L-161 159L-157 158L-160 157L-161 154L-162 149L-157 148L-152 151L-147 154L-144 158L-141 163L-128 164L-103 159L-99 160L-96 164L-91 166L-88 165L-82 167L-79 169L-75 173L-72 175L-67 175L-64 173L-60 174L-52 172L-49 170L-46 171L-19 172L-14 171L0 163L13 161L17 158L21 158L26 155L32 154L37 152L41 149L44 146L46 143L61 137L71 129L75 126L87 130L88 127L95 122L99 116L107 101L106 95L107 92L110 91L107 90L111 88L115 90L118 91L117 88L113 84L116 83L119 84L122 85L124 88L124 82L121 80L115 80L110 79L98 71L93 70L96 68L100 64L101 67L103 64L106 61L108 67L113 73L118 77L122 76L118 73L125 74L129 71L137 55L134 53L133 50L136 49L139 48L140 42L144 40L142 35L141 32L141 28L138 25L139 22L148 15L150 11L157 13L161 13L164 11L165 8L162 4L184 -8L193 -15L200 -21L203 -24L208 -25L211 -26L214 -27L220 -31L219 -36L226 -37L242 -54L262 -80L263 -83L262 -86L267 -89L273 -85L274 -82L273 -79L270 -75L275 -76L277 -81L275 -85L271 -93L272 -96L278 -103L283 -103L282 -106L283 -111L286 -112L291 -114L298 -123L300 -120L303 -124L307 -131L309 -134L309 -138L313 -143L314 -147L315 -151L317 -155L320 -159L324 -160L322 -157L320 -154L319 -151L323 -147L327 -148L331 -149L335 -150L340 -160L342 -163L347 -169L350 -171L357 -174L362 -181L366 -183L370 -185L373 -187L378 -188L386 -194L396 -208L402 -212L399 -206L397 -202L400 -200L401 -204L403 -210L403 -215L413 -224L414 -227L417 -232L418 -236L415 -233L412 -230L417 -239L421 -248L424 -262L430 -264L440 -267L445 -258L447 -254L446 -250L445 -243L444 -224L442 -221L439 -215L438 -212L439 -208L443 -202L445 -199L443 -196L440 -195L438 -192L439 -179L440 -176L446 -175L450 -169L454 -167L458 -167L466 -170ZM-59 151L-62 150L-62 145L-59 143L-54 141L-51 140L-48 137L-44 135L-41 134L-37 136L-30 131L-24 129L-20 125L-19 128L-18 133L-13 137L-5 139L1 141L3 148L0 153L-6 155L-13 155L-19 152L-20 147L-25 151L-28 156L-35 157L-41 156L-48 154L-51 152L-59 151ZM48 136L46 132L42 130L37 129L33 126L31 120L33 116L37 114L40 116L45 122L48 125L50 130L48 136ZM87 90L77 87L77 83L85 76L88 71L88 76L90 80L93 83L100 87L104 90L101 94L96 92L87 90ZM63 121L59 123L56 124L51 119L46 117L47 112L51 108L54 107L58 111L60 114L64 119ZM75 104L77 109L75 115L72 117L67 107L70 106L68 101L75 104Z"/><g class="dunes"><path d="M120 300q28-16 56 0t56 0M96 322q28-16 56 0t56 0t56 0M196 278q22-12 44 0"/></g>
-   <g class="pt"><circle cx="89" cy="87" r="4"/><text x="89" y="112">أبوظبي</text><circle cx="362" cy="144" r="4"/><text x="352" y="132" class="s">العين</text></g>
+   <g class="pt"><circle cx="89" cy="87" r="4"/><text x="92" y="117">أبوظبي</text><circle cx="362" cy="144" r="4"/><text x="352" y="132" class="s">العين</text></g>
    <g class="here"><circle cx="296" cy="262" r="17"/><path d="M296 251l11 11-11 11-11-11z"/><text x="272" y="271">الوقن</text></g></svg>
    <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Wagan+Abu+Dhabi" target="_blank" rel="noopener">افتح الخريطة</a></section>
   <section id="follow"><h3>بعدنا ما فتحنا</h3><p>تابعنا، وبتكون أول من يدري.</p>
    <div class="btns"><a class="btn" href="https://www.instagram.com/sadudune.ae/" data-app="instagram://user?username=sadudune.ae" target="_blank" rel="noopener">إنستغرام</a><a class="btn line" href="https://www.tiktok.com/@sadudune.ae" target="_blank" rel="noopener">تيك توك</a></div></section>
-  <footer><a class="logo" href="#stage" aria-label="Sadu Dune">SADU<i></i>DUNE</a><a href="cup3d.html">العب بالكوب</a><span>© <span id="yr">2026</span> سدو دون</span></footer>
+  <footer><a class="logo" href="#stage">SADU<i aria-hidden="true"></i> DUNE</a><a href="cup3d.html">العب بالكوب</a><span>© <span id="yr">2026</span> سدو دون</span></footer>
  </div>
 </div>
 </main>
@@ -197,7 +197,9 @@ const onScroll=()=>{const m=scrollY>innerHeight*.45;if(m!==inMenu){inMenu=m;appl
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',apply);onScroll();
 
 /* the picture is there at once; the live cup comes after the page has finished loading */
-const boot=async()=>{try{const m=await import('./cup3d/main.js');await m.loaded;cup=m.cup3d;if(cream)cup.design('cream').catch(()=>{});apply();view.classList.add('live');$('shake').hidden=false;
+const boot=async()=>{for(const [rel,href] of[['modulepreload','https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js'],['modulepreload','cup3d/physics.js'],['modulepreload','cup3d/shaders.js']])document.head.append(Object.assign(document.createElement('link'),{rel,href,crossOrigin:'anonymous'}));
+ new Image().src='cup3d/band.webp'; // fetch the parts side by side, not one after another
+ try{const m=await import('./cup3d/main.js');await m.loaded;cup=m.cup3d;if(cream)cup.design('cream').catch(()=>{});apply();view.classList.add('live');$('shake').hidden=false;
  new IntersectionObserver(([e])=>cup.play(e.isIntersecting)).observe($('stage'))}catch(e){console.warn('3D cup unavailable, keeping the picture',e);failed=true;$('c').remove();apply()}};
 const later=()=>('requestIdleCallback'in window?requestIdleCallback(boot,{timeout:1500}):setTimeout(boot,300));
 document.readyState==='complete'?later():addEventListener('load',later,{once:true});
