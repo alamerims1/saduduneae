@@ -1,0 +1,82 @@
+@font-face{font-family:Reem;src:url(fonts/reem-kufi-arabic.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Reem;src:url(fonts/reem-kufi-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Marcellus;src:url(fonts/marcellus-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alexandria;src:url(fonts/alexandria-arabic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;src:url(fonts/alexandria-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+
+/* ألوان الهوية. النسيج والكوب يقرون من هني بعد. */
+:root{--rust:#b23a22;--coffee:#3b2518;--cream:#f2eadb;--caramel:#8a5a3b;--sand:#d9a878;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--coffee);color:var(--cream);font:400 17px/1.75 Alexandria,"Noto Sans Arabic",sans-serif;overflow-x:clip}
+::selection{background:var(--sand);color:var(--coffee)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2,h3{font-family:Reem,"Noto Kufi Arabic",sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,7vw,76px)}
+p{margin:0}
+a{color:inherit;text-underline-offset:.3em}
+canvas{display:block}
+.skip{position:absolute;inset-inline-start:-999px}
+.skip:focus{inset-inline-start:16px;top:16px;background:var(--cream);color:var(--coffee);padding:8px 16px;z-index:2}
+
+.hero{min-height:100svh;display:flex;flex-direction:column}
+nav{display:flex;justify-content:space-between;align-items:center;padding:8px var(--pad);background:var(--coffee)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav span{display:flex;gap:24px;font-size:15px}
+.logo{display:inline-block;font:400 24px/1 Marcellus,serif;letter-spacing:.04em;white-space:nowrap}
+.logo i{display:inline-block;width:.32em;height:.32em;margin:0 .02em .16em;background:var(--rust);transform:rotate(45deg)}
+.cloth{position:relative;flex:1;min-height:360px;overflow:hidden}
+.cloth canvas{position:absolute;inset:0;width:100%;height:100%}
+.cloth h1{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:clamp(72px,16vw,200px)}
+.woven h1{opacity:0}
+.intro{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;padding:20px var(--pad) 32px}
+.lead{font-size:clamp(18px,2vw,23px);line-height:1.65;max-width:34em}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 28px;background:var(--cream);color:var(--coffee);font-weight:700;text-decoration:none;transition:background .2s}
+.go:hover{background:var(--sand)}
+
+.menu{background:var(--cream);color:var(--coffee);display:grid;grid-template-columns:1fr 1fr}
+.items{padding:clamp(56px,8vw,112px) var(--pad);align-self:center}
+figure{margin:0;order:2;position:relative;min-height:min(100svh,760px);color:var(--cream)}
+figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+figcaption{position:absolute;inset:auto 0 0;padding:72px var(--pad) 24px;background:linear-gradient(transparent,rgba(20,10,5,.88) 55%)}
+small{display:block;margin-top:12px;font-size:14px}
+.temp,.picks{display:flex}
+.temp{margin:24px 0 8px}
+button{font:600 16px/1 Alexandria,sans-serif;min-height:48px;min-width:92px;padding:0 16px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+button+button{border-inline-start:0}
+.temp [aria-pressed=true]{background:var(--coffee);color:var(--cream);border-color:var(--coffee)}
+.picks [aria-pressed=true]{background:var(--cream);color:var(--coffee);border-color:var(--cream)}
+article{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 24px;padding:24px 0;border-bottom:2px solid var(--coffee)}
+article:last-child{border:0}
+h3{font-size:clamp(34px,4.6vw,56px)}
+h3[dir=ltr]{text-align:end}
+.price{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+article p:last-child{grid-column:1/-1;max-width:32em}
+
+.steps{background:var(--coffee);padding:clamp(56px,8vw,112px) var(--pad)}
+.steps>p{margin:12px 0 40px;max-width:36em}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,17em) 1fr;gap:0 40px;align-items:center}
+li strong{display:block;font:700 clamp(23px,2.6vw,32px)/1.3 Reem,sans-serif}
+li span{color:#d8cdbf}
+li[data-state=now] span{color:var(--sand)}
+li canvas{width:100%;height:104px}
+
+.about{background:var(--caramel);padding:clamp(56px,8vw,112px) var(--pad);display:grid;grid-template-columns:minmax(0,17em) 1fr;gap:16px 40px;align-items:baseline}
+.about p{font-size:clamp(20px,2.4vw,29px);line-height:1.7;max-width:28em}
+footer{background:var(--coffee);padding:32px var(--pad);display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center}
+.links{display:flex;gap:24px;margin-inline-start:auto}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:760px){
+  .menu,.about{grid-template-columns:1fr}
+  figure{order:0;min-height:0;background:var(--coffee)}
+  figure img{position:static;height:auto;aspect-ratio:1}
+  figcaption{position:static;padding:16px var(--pad) 24px;background:none}
+  .picks button{flex:1}
+  .go{width:100%}
+  li{grid-template-columns:1fr;padding-top:20px}
+  li canvas{height:72px;margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
