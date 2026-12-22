@@ -196,14 +196,16 @@ vec3 trace(vec3 ro,vec3 rd,bool cof){
  return C;}
 void main(){gl_FragColor=vec4(tone(trace(vP,normalize(vP-uCam),false))+(hash(gl_FragCoord.xy)-.5)*.008,1.);}`;
 // printed black paper
-export const paperF=common+/*glsl*/`varying vec3 vW,vN,vL;uniform sampler2D uPrint;uniform vec2 uPrintY;uniform float uPlain;
+export const paperF=common+/*glsl*/`varying vec3 vW,vN,vL;uniform sampler2D uPrint,uPrintB;uniform vec2 uPrintY;uniform float uPlain,uSwap;
 float fib(vec2 p){return vn(p*vec2(7.,11.))*.45+vn(p*vec2(19.,27.))*.35+vn(p*vec2(43.,51.))*.2;}
 void main(){vec3 v=normalize(vW-cameraPosition),n=normalize(vN);float ang=atan(vL.x,vL.z);
  vec3 tu=normalize(cross(vec3(0,1,0),n)),tv=cross(n,tu);vec2 s=vec2(ang*3.7,vL.y);
  float e=.02,f0=fib(s);float px=fwidth(vL.y)+length(fwidth(vL.xz));n=normalize(n-(tu*(fib(s+vec2(e,0))-f0)+tv*(fib(s+vec2(0,e))-f0))*.42*smoothstep(.10,.02,px));
- vec3 alb=vec3(.0125,.0095,.0075);float w=(vL.y-uPrintY.x)/(uPrintY.y-uPrintY.x);
+ // changing the cup: the new design climbs from the base with a ragged, sandy edge
+ float edge=vL.y+.9*(vn(vec2(ang*7.,vL.y*2.))-.5)+.35*(vn(vec2(ang*60.,vL.y*16.))-.5),sw=smoothstep(-.06,.06,uSwap*14.4-.9-edge);
+ vec3 alb=mix(vec3(.0125,.0095,.0075),vec3(.80,.70,.56),sw);float w=(vL.y-uPrintY.x)/(uPrintY.y-uPrintY.x);
  float pr=length(vL.xz)*6.2831853;vec2 dx=vec2(length(dFdx(vL.xz))/pr,dFdx(w)),dy=vec2(length(dFdy(vL.xz))/pr,dFdy(w));
- if(uPlain<.5&&w>0.&&w<1.)alb=textureGrad(uPrint,vec2(ang/6.2831853+.5,w),dx,dy).rgb;
+ if(uPlain<.5&&w>0.&&w<1.){vec2 q=vec2(ang/6.2831853+.5,w);alb=mix(textureGrad(uPrint,q,dx,dy).rgb,textureGrad(uPrintB,q,dx,dy).rgb,sw);}
  float ndl=max(dot(n,L),0.),f=min(fres(max(-dot(n,v),0.),.04),.14);
  float ao=mix(.35,1.,smoothstep(0.,3.,vW.y));
  // shade under the lid skirt

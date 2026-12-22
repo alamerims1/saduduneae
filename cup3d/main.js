@@ -31,7 +31,7 @@ const PRINT_Y=[1.0,12.5],outerR=y=>CUP.rb+(CUP.rt-CUP.rb)*y/CUP.H;
 const cupU={uCam:{value:new THREE.Vector3()},uIP:{value:[]},uIH:{value:[]},uIQ:{value:[]},uLn:{value:new THREE.Vector3(0,1,0)},uLd:{value:CUP.level},uRip:{value:0}};
 // the open mouth: everything inside is traced from this disc
 {const g=new THREE.CircleGeometry(CUP.rt-.085,128);g.rotateX(-Math.PI/2);g.translate(0,CUP.H,0);cup.add(new THREE.Mesh(g,mat(cupV,cupF,cupU)))}
-const paperU={uPrint:{value:null},uPrintY:{value:new THREE.Vector2(...PRINT_Y)},uPlain:{value:0}};
+const paperU={uPrint:{value:null},uPrintB:{value:null},uSwap:{value:0},uPrintY:{value:new THREE.Vector2(...PRINT_Y)},uPlain:{value:0}};
 {const V=a=>a.map(p=>new THREE.Vector2(...p)),m=mat(solidV,paperF,paperU),plain=mat(solidV,paperF,{...paperU,uPlain:{value:1}});
  const wall=[];for(let i=0;i<=24;i++){const y=1.0+(CUP.H-1.0)*i/24;wall.push([outerR(y),y])}
  cup.add(new THREE.Mesh(new THREE.LatheGeometry(V(wall),200),m));
@@ -65,13 +65,23 @@ const lid=new THREE.Group();cup.add(lid);
 /* ---------- print: the approved black cup artwork, logo and line ---------- */
 const img=new Image();img.src=asset('band.webp');
 const fonts=Promise.race([Promise.all([document.fonts.load('200px Marcellus','SADUNE'),document.fonts.load('700 200px "Noto Kufi Arabic"','قهوتك زاهبة')]),new Promise(r=>setTimeout(r,5000))]);
-function drawPrint(){
- const W=Math.min(4096,R.capabilities.maxTextureSize),mid=CUP.rb+(CUP.rt-CUP.rb)*(PRINT_Y[0]+PRINT_Y[1])/2/CUP.H,ppc=W/(2*Math.PI*mid),H=Math.round((PRINT_Y[1]-PRINT_Y[0])*ppc);
+const imgB=new Image();
+// the woven rust line under the camels: diamonds between two rules
+function creamBand(g,W,top,bot,k){const h=bot-top,n=36,s=W/n,m=(top+bot)/2,a=h*.40;g.save();g.fillStyle=g.strokeStyle='#8E3A28';g.lineWidth=.05*k;
+ g.fillRect(0,top-.05*k,W,.07*k);g.fillRect(0,bot-.02*k,W,.07*k);
+ const dia=(x,q)=>{g.beginPath();g.moveTo(x,m-a*q);g.lineTo(x+s*.40*q,m);g.lineTo(x,m+a*q);g.lineTo(x-s*.40*q,m);g.closePath()};
+ for(let i=0;i<=n;i++){const x=i*s;dia(x,.86);g.stroke();dia(x,.42);g.fill();for(const d of[-1,1]){g.beginPath();g.moveTo(x+s/2-s*.34,m+d*a);g.lineTo(x+s/2+s*.34,m+d*a);g.lineTo(x+s/2,m+d*a*.28);g.fill()}}
+ g.restore()}
+function drawPrint(light){ // light = the cream cup
+ const W=Math.min(SITE&&matchMedia('(pointer: coarse)').matches?3072:4096,R.capabilities.maxTextureSize),mid=CUP.rb+(CUP.rt-CUP.rb)*(PRINT_Y[0]+PRINT_Y[1])/2/CUP.H,ppc=W/(2*Math.PI*mid),H=Math.round((PRINT_Y[1]-PRINT_Y[0])*ppc);
  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
- const k=ppc,Y=y=>H-(y-PRINT_Y[0])*k,cream='#EEE5D3',ground='#1b1613';
+ const k=ppc,Y=y=>H-(y-PRINT_Y[0])*k,cream=light?'#2C1C14':'#EEE5D3',ground=light?'#EADFCB':'#1b1613';
  g.fillStyle=ground;g.fillRect(0,0,W,H);
- const n=4,tw=W/n,th=tw*img.height/img.width*.98,y0=Y(1.4)-th;
- for(let i=0;i<n;i++)g.drawImage(img,Math.floor(i*tw),y0,Math.ceil(tw)+1,th);
+ const n=4,tw=W/n,art=light?imgB:img,th=tw*art.height/art.width*.98,y0=Y(light?3.05:1.4)-th;
+ if(light)g.globalCompositeOperation='multiply';
+ for(let i=0;i<n;i++)g.drawImage(art,Math.floor(i*tw),y0,Math.ceil(tw)+1,th);
+ g.globalCompositeOperation='source-over';
+ if(light)creamBand(g,W,Y(2.75),Y(1.75),k);
  // SADU ◆ DUNE, front
  const cy=Y(9.45);g.fillStyle=g.strokeStyle=cream;g.lineWidth=.045*k;g.lineJoin='round';g.textBaseline='middle';g.font=`${1.30*k}px Marcellus, serif`;const sp=.05*k;
  const wid=w=>[...w].reduce((a,ch)=>a+g.measureText(ch).width+sp,-sp),a=wid('SADU'),b=wid('DUNE'),gap=.80*k,T=a+gap+b;let x=W/2-T/2;
@@ -120,7 +130,7 @@ function hand(dt){
  h.up.t=busy?.55:0;
  const kx=h.px.t,kr=h.tz.t;h.px.t=kx+sx;h.tz.t=kr+sr;
  if(!held&&spin)h.yaw.t+=spin*dt,spin*=Math.exp(-dt*2.2);
- go(h.yaw,18,dt);go(h.px,busy?24:13,dt);go(h.pz,13,dt);go(h.tx,held?18:12,dt);go(h.tz,busy?22:12,dt);go(h.up,held?14:10,dt);
+ go(h.yaw,swapK!==swapT&&!held?6:18,dt);go(h.px,busy?24:13,dt);go(h.pz,13,dt);go(h.tx,held?18:12,dt);go(h.tz,busy?22:12,dt);go(h.up,held?14:10,dt);
  h.px.t=kx;h.tz.t=kr;
  const lean=Math.max(-.2,Math.min(.2,-h.px.v*.006));
  const tilt=qmul(q3([0,0,1],h.tz.x+lean),q3([1,0,0],h.tx.x)),q=qmul(tilt,q3([0,1,0],h.yaw.x));
@@ -171,7 +181,7 @@ function sync(){$('bLid').setAttribute('aria-pressed',!st.lid);$('bLid').textCon
 sync();
 
 /* ---------- frame ---------- */
-let lidK=st.lid?0:1,elev=st.top?1.12:.44,dpr=Math.min(devicePixelRatio||1,2),sum=0,cnt=0,before=0,prev=0,locked=false;
+let swapT=0,swapK=0,lidK=st.lid?0:1,elev=st.top?1.12:.44,dpr=Math.min(devicePixelRatio||1,2),sum=0,cnt=0,before=0,prev=0,locked=false;
 let ready=false,vw=1,vh=1,shift=[0,0],shiftT=[0,0];
 const size=()=>{vw=canvas.clientWidth||innerWidth;vh=canvas.clientHeight||innerHeight;sandU.uPx.value=vh*dpr/(2*Math.tan(cam.fov*Math.PI/360));
  R.setPixelRatio(dpr);R.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix();if(ready){place(1e-4);R.render(S,cam)}};
@@ -180,6 +190,7 @@ for(let i=0;i<N_ICE;i++){cupU.uIP.value.push(new THREE.Vector3());cupU.uIQ.value
 function place(dt){
  const e=1-Math.exp(-dt*(reduce?60:4.2));
  lidK+=((st.lid?0:1)-lidK)*(1-Math.exp(-dt*(reduce?60:3.4)));if(Math.abs(lidK-(st.lid?0:1))<.0015)lidK=st.lid?0:1;
+ if(swapK!==swapT){const d=dt/(reduce?.01:1.1);swapK=swapT>swapK?Math.min(swapT,swapK+d):Math.max(swapT,swapK-d)}paperU.uSwap.value=swapK*swapK*(3-2*swapK);
  elev+=(((st.top?1.12:st.lid?.44:.62))-elev)*e;zoom+=(zoomT-zoom)*Math.min(1,dt*10);
  cup.position.set(...W.cup.p);cup.quaternion.set(...W.cup.q);cup.updateMatrixWorld();
  // the lid lifts straight up and out of the frame
@@ -212,13 +223,17 @@ function frame(now){
 }
 const run=()=>{if(!ready||window.__hold)return;const on=playing&&!document.hidden;last=performance.now();R.setAnimationLoop(on?frame:null);
  if(on&&!SITE&&!touched&&saved.lid==null){touched=true;setTimeout(()=>{if(st.lid&&!held){st.lid=false;sync()}},1500)}};
+// the cream cup is fetched and drawn only when someone asks for it
+let creamReady=null,want='camels',turned=0;
+const needCream=()=>creamReady||(creamReady=(imgB.src=asset('cream.webp'),Promise.all([imgB.decode(),fonts])).then(()=>{paperU.uPrintB.value=drawPrint(true);R.initTexture(paperU.uPrintB.value)}).catch(e=>{creamReady=null;throw e}));
+async function design(name){want=name;if(name==='cream')await needCream();if(want!==name)return;const t=name==='cream'?1:0;if(t===swapT)return;swapT=t;spin=0;if(!reduce)h.yaw.t+=(++turned%2?1:-1)*2*Math.PI}
 // what the home page may do with the cup
 export const cup3d={
- lid(on){st.lid=on},shake,
+ lid(on){st.lid=on},shake,design,prepare:needCream,
  face(back){const b=back?Math.PI:0,k=2*Math.PI;spin=0;h.yaw.t=b+k*Math.round((h.yaw.t-b)/k)},
  shift(x,y){shiftT=[x,y]}, // move the picture by this many pixels: left, up
  play(on){if(on!==playing){playing=on;run()}}};
-window.sadu={W,h,st,advance,place,R,S,cam,shake,sync,size,set(o){if('zoom'in o)zoom=zoomT=o.zoom;if('elev'in o)elev=o.elev;if('lidK'in o)lidK=o.lidK;if('held'in o)held=o.held},
+window.sadu={design,get swap(){return swapK},set swap(v){swapK=swapT=v},W,h,st,advance,place,R,S,cam,shake,sync,size,set(o){if('zoom'in o)zoom=zoomT=o.zoom;if('elev'in o)elev=o.elev;if('lidK'in o)lidK=o.lidK;if('held'in o)held=o.held},
  async shot(){place(1e-4);R.render(S,cam);return canvas.toDataURL('image/jpeg',.93)}};
 export const loaded=Promise.all([img.decode(),fonts]).then(async()=>{paperU.uPrint.value=drawPrint();size();place(1);await R.compileAsync(S,cam);
  R.render(S,cam);ready=true;new ResizeObserver(size).observe(canvas);$('load').classList.add('done');run();window.__ready=true});
