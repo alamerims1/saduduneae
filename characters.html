@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2EADB">
+<title>أهل البيت · Sadu Dune</title>
+<meta name="description" content="يدّوه ودلّول وحبّوب وبلوم: أربع شخصيات من خيال سدو دون، عايشين في بيت واحد في الوقن.">
+<link rel="canonical" href="https://saduduneae.netlify.app/characters.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saduduneae.netlify.app/characters.html">
+<meta property="og:image" content="https://saduduneae.netlify.app/characters/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="أهل البيت · Sadu Dune">
+<meta property="og:description" content="أربعة في بيت واحد في الوقن، وكل واحد فيهم يشوف إن القهوة ما تضبط إلا بطريقته.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Kufi+Arabic:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--coffee:#3B2518;--cream:#F2EADB;--paper:#F7EFE1;--caramel:#8A5A3B;--rust:#B23A22;
+ --ease:cubic-bezier(.2,.8,.2,1);--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--coffee);color:var(--coffee);font:400 17px/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ol,dl,dd,blockquote{margin:0;padding:0}ol{list-style:none}
+h1,h2,h3{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;line-height:1.35}
+a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--coffee);outline-offset:3px;border-radius:8px}.end :focus-visible{outline-color:var(--cream)}
+.logo{font:400 21px/1 Marcellus,serif;letter-spacing:.06em;direction:ltr;display:inline-flex;align-items:center;gap:.35em;text-decoration:none;min-height:44px}
+.logo i{width:.32em;height:.32em;background:var(--rust);transform:rotate(45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;font-weight:600;text-decoration:none;background:var(--cream);color:var(--coffee)}
+.btn:active{transform:scale(.98)}
+
+/* first screen: the character, and the four names under it */
+#stage{background:linear-gradient(#F2EADB,#E9D9BD);height:100vh;height:100svh;min-height:520px;display:flex;flex-direction:column;padding:calc(var(--t) + 12px) 22px 18px}
+nav{display:flex;justify-content:space-between;align-items:center}
+nav a:not(.logo){font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.head{text-align:center;margin-top:4px}
+h1{font-size:clamp(32px,9vw,54px)}
+.head p{max-width:30em;margin:2px auto 0;line-height:1.6;text-wrap:balance}
+.show{position:relative;flex:1;min-height:0;margin:0 -22px}
+.show img,#c{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+#c{opacity:0;cursor:grab;touch-action:pan-y;outline-offset:-6px}#c:active{cursor:grabbing}
+.live #c{opacity:1}.live .show img{visibility:hidden}
+#hi{align-self:center;min-height:44px;padding:0 18px;font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+#stage:not(.live) #hi{visibility:hidden}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:460px;margin:6px auto 0;border-radius:99px;padding:5px;background:rgba(59,37,24,.1)}
+.tabs button{min-height:46px;font-weight:600;border-radius:99px;transition:background .3s,color .3s}
+.tabs [aria-selected=true]{background:var(--coffee);color:var(--cream)}
+
+/* the story of whoever is picked */
+.end{background:var(--coffee);color:var(--cream)}
+.wrap{max-width:1000px;margin:auto;padding:44px 26px calc(var(--b) + 26px)}
+article{display:grid;gap:30px}
+h2{font-size:clamp(44px,12vw,64px)}h2+p{font-weight:600;font-size:19px}
+blockquote{font:800 clamp(26px,7vw,36px)/1.5 "Noto Kufi Arabic",sans-serif;color:#EBC48A}
+.tale{display:grid;gap:16px;font-size:18px;max-width:34em}
+.traits{display:grid;gap:14px}.traits dt,li b{font-weight:600;color:#EBC48A}
+h3{font-size:24px;margin-bottom:14px}
+li{padding-block:12px;border-top:1px solid rgba(242,234,219,.2)}li b,li span{display:block}
+.next{justify-self:stretch}
+.note{margin-top:34px;font-size:15px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;border-top:1px solid rgba(242,234,219,.2);margin-top:18px;padding-top:14px;font-size:15px}
+footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:820px){#stage{padding-inline:5vw}.show{margin:0 -5vw}.wrap{padding-top:72px}
+ article{grid-template-columns:1.25fr 1fr;gap:34px 64px}article>header{grid-column:1}blockquote{grid-column:2;align-self:end}.next{grid-column:1/-1;justify-self:start}.traits{align-content:start}article>section{grid-column:1/-1}ol{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}}
+@media(max-height:620px){.head p{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="stage">
+ <nav aria-label="القائمة"><a class="logo" href="./">SADU<i aria-hidden="true"></i> DUNE</a><a href="./">الصفحة الأولى</a></nav>
+ <div class="head"><h1>أهل البيت</h1><p>أربعة في بيت واحد في الوقن، وكل واحد فيهم يشوف إن القهوة ما تضبط إلا بطريقته.</p></div>
+ <div class="show"><img id="still" src="characters/habboub.webp" alt="حبّوب" width="900" height="900"><canvas id="c" tabindex="0" role="img" aria-label="مجسم حبّوب. الأسهم تلفّه، وزر الإدخال يخليه يسلّم"></canvas></div>
+ <button type="button" id="hi">سلّم عليه</button>
+ <div class="tabs" role="tablist" aria-label="اختار الشخصية">
+  <button type="button" role="tab" id="t-habboub" data-who="habboub" aria-controls="habboub" aria-selected="true">حبّوب</button>
+  <button type="button" role="tab" id="t-dalloul" data-who="dalloul" aria-controls="dalloul" aria-selected="false" tabindex=-1>دلّول</button>
+  <button type="button" role="tab" id="t-bloom" data-who="bloom" aria-controls="bloom" aria-selected="false" tabindex=-1>بلوم</button>
+  <button type="button" role="tab" id="t-yaddoh" data-who="yaddoh" aria-controls="yaddoh" aria-selected="false" tabindex=-1>يدّوه</button>
+ </div>
+</div>
+<div class="end"><div class="wrap">
+<article id="habboub" role="tabpanel" aria-labelledby="t-habboub" data-name="حبّوب" data-act="سلّم عليه">
+ <header><h2>حبّوب</h2><p>الضيف اللي ما راح</p></header>
+ <blockquote>«لحظة لحظة، بتنتفخ!»</blockquote>
+ <div class="tale"><p>حبّوب من جبال بعيدة وباردة في إثيوبيا، أول ديار البن. كان أصغر حبة في الشوال، وأكثر وحدة تسأل: وين بنروح؟ شو بنصير؟</p><p>في الطريق انفتق الشوال وطاح في الرمل، عدال بيت يدّوه. أول مرة يشوف كثيب، فقال: «هذا جبل ذايب؟». يدّوه ضحكت، ودخلته، ولفّت على راسه عمامة عن الشمس.</p><p>كان ناوي يبات ليلة وحدة ويكمل دربه. شرب عندهم، وسمع سوالف دلّول، وقال باجر. وللحين يقول باجر.</p></div>
+ <dl class="traits"><div><dt>يحب</dt><dd>الأسئلة، والناس اليداد، والكوب مالِه</dd></div><div><dt>ما يحب</dt><dd>الرطوبة، وحد يقول «كلها قهوة وحدة»</dd></div><div><dt>سره</dt><dd>يخاف من المطحنة، ويقول إنها «تصميمها مب حلو»</dd></div></dl>
+ <section><h3>دربه لين اليوم</h3><ol><li><b>في الجبل</b><span>كرزة حمرا على غصن، يسولف ويا الطيور.</span></li><li><b>في المحمصة</b><span>دخل أخضر وطلع بني. يقول: «سمعت طقّة، طلعت أنا!».</span></li><li><b>في الدرب</b><span>طاح من الشوال في الوقن.</span></li><li><b>أول ليلة</b><span>عطوه عمامة ونعال. النعال أكبر عنه، وما طاع يبدلها.</span></li><li><b>الحين</b><span>شال كوب أكبر عنه، ويبا كل حد يذوق.</span></li></ol></section>
+ <button type="button" class="btn next" data-who="dalloul">تعرّف على دلّول</button>
+</article>
+<article id="dalloul" role="tabpanel" aria-labelledby="t-dalloul" data-name="دلّول" data-act="خذ فنيالك" hidden>
+ <header><h2>دلّول</h2><p>شيخ المجلس</p></header>
+ <blockquote>«على أيامنا…»</blockquote>
+ <div class="tale"><p>دلّول يقول إنه حضر كل مجلس في المنطقة، من الصلح للعرس. نص السوالف صدق، والنص الثاني يزيد كل سنة.</p><p>أكبر فخره الدرهم. كل ما شاف واحد، رفعه عدال ويهه وقال: «هذي صورتي». وإذا حد قال له كل الدلال جذي، زعل يومين.</p><p>قبل لا توصل بيت يدّوه، مرّت عليه سنين صعبة. ناس يابوا دلة كهربا ونسوه في المخزن. يدّوه لقته مدعوم ومغبّر، ولمّعته بإيدها. ما ينسى لها هالشي، بس ما يعترف إلا إذا رقد الكل.</p></div>
+ <dl class="traits"><div><dt>يحب</dt><dd>الهيل، والزعفران، وحد يقول له «يا الشيخ»</dd></div><div><dt>ما يحب</dt><dd>الكوب الورقي، وكلمة «مختصة»</dd></div><div><dt>سره</dt><dd>ذاق V60 بالليل، ورد عليه مرتين</dd></div></dl>
+ <section><h3>دربه لين اليوم</h3><ol><li><b>البداية</b><span>طرقه صفّار بالمطرقة، وبعدها الضربات باينة على جسمه. يسميها «أوسمة».</span></li><li><b>أيام العز</b><span>يدور في المجالس، والفنيال ما ينزل من إيده.</span></li><li><b>يوم طلع الدرهم</b><span>شاف الدلة عليه، ومن يومها ما ينتكلم وياه.</span></li><li><b>أيام المخزن</b><span>سنين في الظلمة ويا رادو خربان. يقول كانت «إجازة».</span></li><li><b>بيت يدّوه</b><span>رد عدال النار، وربطت له حزام سدو بكركوشة. ما يفصخه.</span></li><li><b>الحين</b><span>يدافع عن الهيل جدام حبّة بن وروبوت.</span></li></ol></section>
+ <button type="button" class="btn next" data-who="bloom">تعرّف على بلوم</button>
+</article>
+<article id="bloom" role="tabpanel" aria-labelledby="t-bloom" data-name="بلوم" data-act="ضحّكه" hidden>
+ <header><h2>بلوم</h2><p>اللي يوزن كل شي</p></header>
+ <blockquote>«ناقص غرامين»</blockquote>
+ <div class="tale"><p>وصل بلوم في كرتون مكتوب عليه عنوان غلط. فتحه حبّوب يتحراه هدية، فاشتغلت الشاشة وطلعت عينين. أول كلمة قالها: «الحرارة هني عالية». ردّت عليه يدّوه: «هذا يونيو يا وليدي».</p><p>ما يا وياه كتالوج، فقام يكتبه بروحه. كل يوم يسجل شي: كم غرام، كم ثانية، وكم مرة قال دلّول «على أيامنا».</p><p>اللي محيّره يدّوه. تصب بالنظر، بدون ميزان، وتطلع القهوة مضبوطة كل مرة. قاسها أربعين مرة وما لقى السبب. كتب في الكتالوج: «خطأ في الميزان»، وبعدين شطبها وكتب: «يدّوه».</p></div>
+ <dl class="traits"><div><dt>يحب</dt><dd>الميزان، والأرقام الزوجية، والهدوء</dd></div><div><dt>ما يحب</dt><dd>كلمة «شوي»، والرمل</dd></div><div><dt>سره</dt><dd>يزيد غرام بن حق حبّوب، وما يسجله</dd></div></dl>
+ <section><h3>دربه لين اليوم</h3><ol><li><b>الكرتون</b><span>ما يتذكر شي قبله، إلا صوت شريط لاصق.</span></li><li><b>أول يوم</b><span>وزن كل شي في البيت، حتى نعال حبّوب.</span></li><li><b>أول غلطة</b><span>دخل الرمل في مفاصله، ومشى يومين يصرّ.</span></li><li><b>حزام السدو</b><span>نسجته له يدّوه. عدّ خيوطه وقال: «غير متساوية»، وما خلى حد يلمسه.</span></li><li><b>الحين</b><span>يكتب صفحة يديدة كل ليلة، وعنوانها «أشياء ما تنوزن».</span></li></ol></section>
+ <button type="button" class="btn next" data-who="yaddoh">تعرّف على يدّوه</button>
+</article>
+<article id="yaddoh" role="tabpanel" aria-labelledby="t-yaddoh" data-name="يدّوه" data-act="سلّم عليها" hidden>
+ <header><h2>يدّوه</h2><p>راعية البيت</p></header>
+ <blockquote>«اشرب واسكت»</blockquote>
+ <div class="tale"><p>تعلّمت السدو وهي صغيرة، يالسة عدال أمها تفرز الصوف وتطالع. ما حد شرح لها شي، حفظت النقشات من كثر ما شافتها. ويوم كبرت صارت الحريم ييونها العصر، يغزلن ويسولفن ويقولن الشعر، والقهوة تدور بينهن.</p><p>مرة هبّت ريح قوية ودفنت طرف النول. يوم شلّت الرمل عنه، شافت الكثيب راسم على القطعة خط ما نسجته هي. عيبها، ونسجته مثل ما هو. من يومها تقول: «السدو من إيدي، والدون من ربي».</p><p>محد يعرف اسمها الحقيقي. كل ما سألوها قالت: «يدّوه، وبس».</p></div>
+ <dl class="traits"><div><dt>تحب</dt><dd>السوالف، والهجن، والفنيال الأول الصبح</dd></div><div><dt>ما تحب</dt><dd>حد يقوم قبل لا يخلّص قهوته</dd></div><div><dt>سرها</dt><dd>عيبتها قهوة حبّوب، وما بتقولها جدام دلّول</dd></div></dl>
+ <section><h3>دربها لين اليوم</h3><ol><li><b>وهي بنت</b><span>تفرز الصوف حق أمها، وأول خيط غزلته انقطع عشر مرات.</span></li><li><b>وهي شابة</b><span>نسجت أول قطعة كاملة، حزام حق ناقة أبوها.</span></li><li><b>يوم خذت دلّول</b><span>لقته مرمي ومدعوم، لمّعته وعطته مكان عدال النار.</span></li><li><b>يوم كبروا عيالها</b><span>البيت هدا، فقامت تصب القهوة لأي حد يمر.</span></li><li><b>الحين</b><span>عندها ثلاثة يتناقرون طول اليوم، وهي مستانسة وما تقول.</span></li></ol></section>
+ <button type="button" class="btn next" data-who="habboub">تعرّف على حبّوب</button>
+</article>
+<p class="note">الشخصيات وسوالفها من خيالنا. الوقن والسدو حقيقيين.</p>
+<footer><a class="logo" href="./">SADU<i aria-hidden="true"></i> DUNE</a><a href="https://www.instagram.com/sadudune.ae/" target="_blank" rel="noopener">إنستغرام</a><a href="https://www.tiktok.com/@sadudune.ae" target="_blank" rel="noopener">تيك توك</a></footer>
+</div></div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+<script type="module">
+const $=i=>document.getElementById(i),stage=$('stage'),tabs=[...document.querySelectorAll('[role=tab]')],names=tabs.map(t=>t.dataset.who);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let who='habboub',three=null;
+/* the picture and the story switch at once; the live model follows when it is ready */
+async function pick(k,push){
+ who=k;const a=$(k);
+ tabs.forEach(t=>{const on=t.dataset.who===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.dataset.who).hidden=!on});
+ $('still').src=`characters/${k}.webp`;$('still').alt=a.dataset.name;$('hi').textContent=a.dataset.act;
+ $('c').setAttribute('aria-label',`مجسم ${a.dataset.name}. الأسهم تلفّه، وزر الإدخال يخليه يسلّم`);
+ if(push)history.replaceState(null,'','#'+k);
+ if(!three)return;stage.classList.remove('live');
+ try{if(await three.show(k))stage.classList.add('live')}catch(e){console.warn('3D character unavailable, keeping the picture',e)}
+}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t.dataset.who,true);t.onkeydown=e=>{const s={ArrowLeft:1,ArrowRight:-1}[e.key];if(s){const n=tabs[(i+s+4)%4];n.focus();pick(n.dataset.who,true)}}});
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>{pick(b.dataset.who,true);scrollTo({top:0,behavior:calm?'auto':'smooth'});$('t-'+b.dataset.who).focus({preventScroll:true})});
+$('hi').onclick=()=>three?.hello();
+const fromHash=()=>{const k=location.hash.slice(1);return names.includes(k)?k:null};
+addEventListener('hashchange',()=>{const k=fromHash();if(k&&k!==who){pick(k);scrollTo(0,0)}});
+pick(fromHash()??who);
+if(fromHash()){history.scrollRestoration='manual';addEventListener('load',()=>scrollTo(0,0),{once:true})}
+const boot=async()=>{try{three=await(await import('./characters/main.js')).start($('c'));await pick(who);new IntersectionObserver(([e])=>three.play(e.isIntersecting)).observe(stage)}catch(e){console.warn('3D unavailable, keeping the picture',e);$('c').remove()}};
+document.readyState==='complete'?boot():addEventListener('load',boot,{once:true});
+</script>
+</body>
+</html>
