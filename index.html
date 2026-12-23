@@ -26,6 +26,7 @@
 :root{color-scheme:light;--coffee:#3B2518;--cream:#F2EADB;--paper:#F7EFE1;--caramel:#8A5A3B;--rust:#B23A22;--sand:#E2BE84;
  --ease:cubic-bezier(.2,.8,.2,1);--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--coffee);color:var(--coffee);font:400 17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
@@ -60,7 +61,8 @@ nav{position:absolute;z-index:6;top:0;inset-inline:0;padding:calc(var(--t) + 12p
 .hero{position:absolute;inset-inline:22px;top:calc(var(--t) + 66px);text-align:center;pointer-events:none;transition:opacity .4s,transform .6s var(--ease)}
 .hero h1{font-size:clamp(40px,12vw,56px)}
 .hero p{font-weight:600}
-.go{position:absolute;inset-inline:22px;bottom:calc(var(--b) + 24px);transition:opacity .3s,visibility .3s}
+.go{display:flex;gap:10px;position:absolute;inset-inline:22px;bottom:calc(var(--b) + 24px);transition:opacity .3s,visibility .3s}
+.go .btn{flex:1 1 auto;padding-inline:16px;white-space:nowrap}.go .tell:not([hidden])+.btn{background:var(--coffee);color:var(--cream);flex-grow:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;border-radius:99px;padding:5px;position:relative;isolation:isolate}
 .seg::before{content:"";position:absolute;z-index:-1;inset-block:5px;inset-inline-start:5px;width:calc(50% - 5px);border-radius:99px;background:var(--coffee);transition:transform .45s var(--ease)}
 .seg[data-i="1"]::before{transform:translateX(-100%)}
@@ -103,6 +105,7 @@ footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
  #links,#links.on{position:static;visibility:visible;opacity:1;transform:none;display:flex;padding:0;background:none;box-shadow:none}
  .hero{inset-inline:7vw auto;top:24vh;text-align:start}.hero h1{font-size:clamp(40px,6.4vw,104px);line-height:1.25}.hero h1 span{display:block}.hero p{font-size:20px}
  .go{inset-inline:7vw auto;top:calc(24vh + clamp(170px,20vw,330px));bottom:auto}
+ .go .tell{background:var(--coffee);color:var(--cream)}.go .tell:not([hidden])+.btn{background:var(--cream);color:var(--coffee)}
  #sheet{inset:auto 7vw auto auto;top:calc(50vh - 60px);width:min(400px,35vw);border-radius:28px;padding:26px;transform:translateY(40px);opacity:0;transition:transform .6s var(--ease),opacity .4s,visibility .6s}
  .m #sheet{opacity:1}
  #drink{left:auto;right:7vw;width:min(400px,35vw);top:calc(50vh - 134px);transform:translateY(40px);opacity:0;transition:transform .6s var(--ease),opacity .4s,visibility .6s}.m #drink{transform:none;opacity:1}
@@ -127,7 +130,7 @@ footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
    <div id="links"><a href="#menu">المنيو</a><a href="#story">من الوقن</a><a href="#follow">تابعنا</a></div>
   </nav>
   <div class="hero"><h1>قهوتك <span>زاهبة</span></h1><p>من الوقن، أبوظبي. بعدنا ما فتحنا.</p></div>
-  <a class="btn go" href="#menu">شوف المنيو</a>
+  <div class="go"><a class="btn tell" target="_blank" rel="noopener" hidden>خبرني يوم تفتحون</a><a class="btn" href="#menu">شوف المنيو</a></div>
   <div class="seg" id="drink" data-i="0" role="group" aria-label="اختار قهوتك">
    <button type="button" aria-pressed="true"><span class="en">V60</span></button><button type="button" aria-pressed="false">قهوة اليوم</button>
   </div>
@@ -153,8 +156,8 @@ footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
    <g class="pt"><circle cx="89" cy="87" r="4"/><text x="92" y="117">أبوظبي</text><circle cx="362" cy="144" r="4"/><text x="352" y="132" class="s">العين</text></g>
    <g class="here"><circle cx="296" cy="262" r="17"/><path d="M296 251l11 11-11 11-11-11z"/><text x="272" y="271">الوقن</text></g></svg>
    <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Wagan+Abu+Dhabi" target="_blank" rel="noopener">افتح الخريطة</a></section>
-  <section id="follow"><h3>بعدنا ما فتحنا</h3><p>تابعنا، وبتكون أول من يدري.</p>
-   <div class="btns"><a class="btn" href="https://www.instagram.com/sadudune.ae/" data-app="instagram://user?username=sadudune.ae" target="_blank" rel="noopener">إنستغرام</a><a class="btn line" href="https://www.tiktok.com/@sadudune.ae" target="_blank" rel="noopener">تيك توك</a></div></section>
+  <section id="follow"><h3>بعدنا ما فتحنا</h3><p id="how">تابعنا، وبتكون أول من يدري.</p>
+   <div class="btns"><a class="btn tell" target="_blank" rel="noopener" hidden>خبرني يوم تفتحون</a><a class="btn" id="ig" href="https://www.instagram.com/sadudune.ae/" data-app="instagram://user?username=sadudune.ae" target="_blank" rel="noopener">إنستغرام</a><a class="btn line" href="https://www.tiktok.com/@sadudune.ae" target="_blank" rel="noopener">تيك توك</a></div></section>
   <footer><a class="logo" href="#stage">SADU<i aria-hidden="true"></i> DUNE</a><a href="cup3d.html">العب بالكوب</a><span>© <span id="yr">2026</span> سدو دون</span></footer>
  </div>
 </div>
@@ -163,6 +166,12 @@ footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
 <script type="module">
 const $=i=>document.getElementById(i),smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 $('yr').textContent=new Date().getFullYear();
+
+/* «خبرني يوم تفتحون»: opens WhatsApp with the message written. International format, digits only (9715XXXXXXXX).
+   While it is empty the buttons stay hidden and the page reads as before. */
+const WHATSAPP='',TELL='السلام عليكم، خبروني يوم تفتحون سدو دون.\nاسمي: ';
+if(WHATSAPP){document.querySelectorAll('.tell').forEach(a=>{a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(TELL)}`;a.hidden=false});
+ $('how').textContent='طرش لنا رسالة على الواتساب، وبنخبرك أول ما نفتح.';$('ig').classList.add('line')}
 
 /* links: smooth scroll and the phone menu */
 const burger=$('burger'),links=$('links'),open=on=>{links.classList.toggle('on',on);burger.setAttribute('aria-expanded',on)};
