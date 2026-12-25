@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>راعي البوش</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="لعبة بكسل إماراتية عن البوش والهجن، من كوفي سدو دون.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6e4229">
+<meta property="og:title" content="راعي البوش">
+<meta property="og:description" content="عزبة جدّك، وناقة وحدة، وحوار تربيه لين الختامي.">
+<meta property="og:image" content="https://saduduneae.netlify.app/game/share.jpg">
+<meta property="og:url" content="https://saduduneae.netlify.app/game/">
+<meta name="apple-mobile-web-app-title" content="راعي البوش">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="لعبة راعي البوش"></canvas>
+<div id="fade"></div>
+<div id="flash"></div>
+
+<div id="hud" hidden>
+  <div class="box" id="clock"><b id="hClock"></b><small id="hDay"></small></div>
+  <div class="box" id="energy"><b id="hMoney"></b><span><small>طاقة</small><div class="bar"><i id="hEn"></i></div></span></div>
+  <button class="box" id="quest" aria-label="شو تبا تسوي؟"><span id="hQuest"></span><i aria-hidden="true"></i></button>
+  <div class="box" id="res" hidden></div>
+</div>
+<div id="tools" hidden><button id="bMenu">القايمة</button><button id="bRide" hidden>اركب مطيتك</button></div>
+<div id="mnu" hidden><div class="sheet"><h2>القايمة</h2><div class="mg"><button class="card" id="bMap">الخريطة</button><button class="card" id="bGoal">المشوار</button><button class="card" id="bRep">التقرير</button><button class="card" id="bArr" hidden>رتّب العزبة</button><button class="card" id="bFolk">ربعك</button><button class="card" id="bSkill">مهاراتك</button><button class="card" id="bBook">الدفتر</button><button class="card" id="bTurn">اللعب بالعرض</button><button class="card" id="bMove">انقل حفظك</button><button class="card" id="bSay" hidden>قول رايك</button><button class="card" id="bMute">الصوت شغال</button></div><button class="go sec" id="mX">ارجع</button></div></div>
+<button id="mini" hidden aria-label="الخريطة"><canvas id="mm"></canvas><span id="mmN"></span></button>
+<div id="bark" hidden></div>
+
+<div id="arr" hidden><svg viewBox="0 0 24 24" width="46" height="46" shape-rendering="crispEdges"><path d="M8 1h8v10h5v3h-2v2h-2v2h-2v2h-2v2h-2v-2H9v-2H7v-2H5v-2H3v-3h5z" fill="#fff8ec" stroke="#2b1810" stroke-width="1.6"/><path d="M10 3h4v10h4l-6 6-6-6h4z" fill="#c23f26"/></svg></div>
+<div id="edit" hidden><button class="go sec" id="eAdd">أضف زينة</button><button class="go sec" id="eDel" hidden>شيلها</button><button class="go" id="eOk">خلصت</button></div>
+<div id="stick"><i></i></div>
+<button id="act" class="round" hidden></button>
+
+<div id="race" hidden>
+  <div id="rTop">
+    <div class="box"><b id="rPos"></b><small id="rName"></small></div>
+    <div class="box"><b>النفَس</b><div class="bar"><i id="rSt"></i></div></div>
+  </div>
+  <div id="rLine"><span id="rDots"></span></div>
+  <div id="say"></div>
+  <div id="count"></div>
+  <div id="rBtns">
+    <button id="bCall" class="round big"><i id="ring"></i><span>ازقر</span></button>
+    <button id="bStick" class="round">العصا</button>
+    <button id="bEase" class="round">هدّها</button>
+  </div>
+  <div id="hint"></div>
+</div>
+
+<div id="dlg" hidden><canvas id="dPic" width="60" height="60"></canvas><div><b id="dWho"></b><p id="dTxt"></p></div><small>اضغط تكمل</small></div>
+<div id="scene" hidden><p></p><small>اضغط تكمل</small></div>
+<div id="modal" hidden></div>
+<div id="toast"></div>
+
+<script src="data.js"></script>
+<script src="maps.js"></script>
+<script src="race.js"></script>
+<script src="story.js"></script>
+<script src="herd.js"></script>
+<script src="sound.js"></script>
+<script src="talk.js"></script>
+<script src="gate.js"></script>
+</body>
+</html>
