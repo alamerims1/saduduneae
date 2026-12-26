@@ -2,3 +2,15 @@
   publish = "."
   command = ""
 
+# اللعبة انتقلت. هالتحويل يشتغل على Netlify بس، ومجلد game/ يتم لأن GitHub Pages ينشر اللعبة منه.
+[[redirects]]
+  from = "/game/*"
+  to = "/moved.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/rabaa/*"
+  to = "/moved.html"
+  status = 200
+  force = true
