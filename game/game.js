@@ -530,16 +530,24 @@ let SOL=null;const allSol=()=>SOL=SOL||MAPD.maghas.objs.filter(o=>o.s).map(o=>o.
 function spawn(t){const f=S.fm;for(let i=0;i<60;i++){const x=Math.round(30+Math.random()*890),y=Math.round(110+Math.random()*840),r=[x-20,y-12,40,14];if(allSol().some(s=>over(r,s,14))||WORLD.maghas.solid.some(s=>over(r,s,14))||f.deb.some(d=>Math.hypot(d[2]-x,d[3]-y)<46)||Math.hypot(x-190,y-372)<50||Math.hypot(x-S.x,y-S.y)<40)continue;f.deb.push([t,Math.random()<.5?0:1,x,y]);return}}
 function litter(n){const f=S.fm,want=ALLB.filter(g=>!built(g)&&!wip(g)).slice(0,3),W=[];for(const g of want)for(const k in BLD[g].r)W.push(k,k);for(let i=0;i<n&&f.deb.length<46;i++)spawn(Math.random()<.7&&W.length?pick(W):pick(RK))}
 const left=k=>S.fm.deb.filter(d=>d[0]===k).length*PICK;
-const PICK=4;function stepPick(){if(S.map!=='maghas'||busy||ED||!S.fm||S.kid&&stepping)return;const d=nearDeb();if(d&&Math.hypot(d[2]-S.x,(d[3]-S.y)*1.2)<30)pickUp(d)}
+const PICK=3,HEAVY={rock:1,iron:1},hvOff=()=>{const f=T/.85%1;return Math.min(f,1-f)};
+const debNear=(r,K)=>{if(S.map!=='maghas'||busy||ED||!S.fm||S.carry||S.lead||ev.tf||ev.hr||S.kid&&stepping)return null;const d=nearDeb(K);return d&&Math.hypot(d[2]-S.x,(d[3]-S.y)*1.2)<r?d:null};
+function debAct(r){const d=debNear(r);return d&&['شل',()=>{if(!HEAVY[d[0]]){S.en=Math.max(0,S.en-1);popMe();return pickUp(d)}const on=hvOff()<.2;S.en=Math.max(0,S.en-2);if(on||d[4]||xl('bd')>2){pickUp(d);if(on){Feel.hit('small');toast(`على الإيقاع! +${got(d[0])} ${RES[d[0]]}`,900)}return}
+  d[4]=1;popMe();Snd.clank();for(let i=0;i<6;i++)parts.push({k:'s',x:d[2],y:d[3]-4,vx:Math.random()*70-35,vy:-24*Math.random(),l:.5,z:3});toast('تحركت! ضربة ثانية',900);hud()}]}
+// الحلقة تصغر على القطعة الثقيلة: اضغط يوم توصلها
+function drawHeavy(){const d=debNear(60,['rock','iron']);if(!d)return;const f=T/.85%1,r=13+(1-f)*17,ok=hvOff()<.2;g.lineWidth=2;g.strokeStyle=ok?'#fbeccd':'#c98a4b';g.beginPath();g.ellipse(d[2],d[3]-7,13,10,0,0,7);g.stroke();g.globalAlpha=.75;g.beginPath();g.ellipse(d[2],d[3]-7,r,r*.77,0,0,7);g.stroke();g.globalAlpha=1}
+const got=k=>PICK+(HEAVY[k]?1:0)+(xl('bd')>1?1:0)+(pk('bd',2,0)?1:0)+(k==='iron'&&pk('bd',2,1)?1:0);
+// إذا شغلك اليوم التجميع، «شل» قبل غيرها يوم تكون فوق القطعة
+const debJob=()=>{if(!S.kid||!S.fm)return true;const q=stp();return q[0]==='clean'||q[0]==='build'&&lack(q[1]).length>0};
 function lack(g){const r=BLD[g].r;return Object.keys(r).filter(k=>S.fm.res[k]<r[k])}
 const nearDeb=k=>S.fm.deb.filter(d=>!k||k.includes(d[0])).sort((a,b)=>Math.hypot(a[2]-S.x,a[3]-S.y)-Math.hypot(b[2]-S.x,b[3]-S.y))[0];
 function pickUp(d){popMe();const f=S.fm,C={wood:'#8a5a34',bush:'#d8b46a',rock:'#b9ad9b',iron:'#9a5a38'}[d[0]];for(let i=0;i<9;i++)parts.push({k:'c',x:d[2]+Math.random()*24-12,y:d[3]-8,vx:Math.random()*90-45,vy:-50*Math.random()-10,l:.6,c:C,z:2+Math.floor(Math.random()*2)});
   d[0]==='bush'||d[0]==='wood'?Snd.hay():Snd.clank();
-  f.deb.splice(f.deb.indexOf(d),1);const z=PICK+(pk('bd',2,0)?1:0)+(Math.random()<xl('bd')*.08?1:0)+(d[0]==='iron'&&pk('bd',2,1)?1:0);f.res[d[0]]+=z;gain('bd',4);tally('clean');Snd.ok(2);if(Math.random()<.07){S.money+=50;Snd.coin();toast('لقيت 50 د تحتها!',1300)}else toast(`+${z} ${RES[d[0]]}`,650);if(S.kid&&stp()[0]==='clean'){f.n++;if(f.n>=stp()[1])step()}hud();save()}
+  f.deb.splice(f.deb.indexOf(d),1);const z=got(d[0]);f.res[d[0]]+=z;gain('bd',4);tally('clean');Snd.ok(2);if(Math.random()<.07){S.money+=50;Snd.coin();toast('لقيت 50 د تحتها!',1300)}else toast(`+${z} ${RES[d[0]]}`,650);if(S.kid&&stp()[0]==='clean'){f.n++;if(f.n>=stp()[1])step()}hud();save()}
 const cost=(r,c)=>Object.keys(r).map(k=>`${RES[k]} ${Math.min(S.fm.res[k],r[k])}/${r[k]}`).join(' · ')+(c?` · ${c} د`:'');
 const cashB=B=>Math.round((B.cash||0)*(pk('bd',4,1)?.5:1));
 function buildCard(g){if(wip(g)){toast(`${BLD[g].n} تحت الشغل`);return}const B=BLD[g],no=B.late&&S.kid?'تنفتح عقب ما توصل حمران وتركض أول مركاض.':B.after&&!built(B.after)?`صلّح ${BLD[B.after].n} أول.`:'',ok=!no&&!lack(g).length&&S.money>=cashB(B);
-  const m=modal(`<div class="sheet"><h2>${B.n} · مقفل</h2><p>${B.d}.</p><p class="tick">${no||cost(B.r,cashB(B))}</p>${no?'':`<p>${ok?'كل شي عندك.':'امش على الخردة وتنشال، وكل شي ينفعك.'}</p>`}${ok?'<button class="go" id="bB">ابن</button>':''}<button class="go sec" id="kx">زين</button></div>`);tapOn($('kx'),closeModal);if(ok)tapOn($('bB'),()=>{closeModal();build(g)})}
+  const m=modal(`<div class="sheet"><h2>${B.n} · مقفل</h2><p>${B.d}.</p><p class="tick">${no||cost(B.r,cashB(B))}</p>${no?'':`<p>${ok?'كل شي عندك.':'الخشب والليف بضغطة. والحديد والحجر ثقال، يبالهن ضغطتين.'}</p>`}${ok?'<button class="go" id="bB">ابن</button>':''}<button class="go sec" id="kx">زين</button></div>`);tapOn($('kx'),closeModal);if(ok)tapOn($('bB'),()=>{closeModal();build(g)})}
 async function build(g){const B=BLD[g],f=S.fm;busy=true;joyEnd();for(const k in B.r)f.res[k]-=B.r[k];S.money-=cashB(B);gain('bd',12);hud();const[x,y]=AT(g);
   for(let i=0;i<4;i++){Snd.clank();Snd.hay();for(let k=0;k<9;k++)parts.push({k:'s',x:x+Math.random()*120-60,y:y-20-Math.random()*50,vx:Math.random()*60-30,vy:-20*Math.random(),l:.7,z:3+Math.floor(Math.random()*3)});await wait(300)}
   if(SLOW.includes(g)&&!S.brk&&!pk('bd',4,0)){(f.wip=f.wip||[]).push({g,w:per()});busy=false;Snd.ok(4);toast(`بدا الشغل في ${B.n}. ${S.kid?'يزهب باجر':'يزهب الأسبوع الياي'}`,2400);save();if(S.kid&&stp()[0]==='build'&&stp()[1]===g)step();return}
@@ -552,7 +560,7 @@ function unstick(){for(let r=0;r<90;r+=6)for(let a=0;a<12;a++){const x=S.x+Math.
 const nPos=id=>NP[id]?.m===S.map?[NP[id].x,NP[id].y]:id==='bean'?HOMEB:YAD();
 const mf=(m,f)=>S.sex==='m'?m:f,N_=()=>S.name;
 const LIFE=[null,
- [['say',()=>[['bean','وصلت؟ أنا حبّوب، كنت ويا جدّك. وهذي ماغص... أو اللي باجي منها.'],['bean','سنين محد دخلها. الشبوك طايحة، والتانكي ميّل، والرمل دافن كل شي.'],['bean','بس شوف منو وياك: السحابة، آخر ناقة من حلال جدّك. وبطنها فيها حوار.'],['bean','يلا نشمّر. كل خشبة وحديدة بنعمر فيها. بس امش عليها، وتنشال.']]],['clean',3],['build','tank'],['cow'],['say',()=>[['bean',`شربت! أول ماي في ماغص من سنين.`],['bean',`ارتاح شوي، ولا تمشى في العزبة. كل خشبة تمر عليها تنفعنا باجر.`]]],['sleep']],
+ [['say',()=>[['bean','وصلت؟ أنا حبّوب، كنت ويا جدّك. وهذي ماغص... أو اللي باجي منها.'],['bean','سنين محد دخلها. الشبوك طايحة، والتانكي ميّل، والرمل دافن كل شي.'],['bean','بس شوف منو وياك: السحابة، آخر ناقة من حلال جدّك. وبطنها فيها حوار.'],['bean','يلا نشمّر. الخشب والليف خفاف. والحديد ثقيل: ضغطتين، ولا وحدة إذا ضبطت الحلقة.']]],['clean',3],['build','tank'],['cow'],['say',()=>[['bean',`شربت! أول ماي في ماغص من سنين.`],['bean',`ارتاح شوي، ولا تمشى في العزبة. كل خشبة تمر عليها تنفعنا باجر.`]]],['sleep']],
  [['say',()=>[['bean',`السحابة تدور وترد مكانها. قربت، بس مب اليوم.`],['bean',`نزهّب لها شبك، ومعلم البناء بيكمله في الليل.`],['bean',`وفي سالفة ثانية... ثلاث ديايات فالتات في العزبة. منو يابهن؟ محد يدري!`]]],['build','mad'],['hens'],['sleep']],
  [['say',()=>[['bean',`قم قم! من الفير وهي ما وقفت على ريولها. اليوم!`],['bean',`الشبك زهب في وقته. روح لها بهدوء.`]]],['birth'],['say',()=>[['bean',mf(`شوف ${N_()}! يحاول يوقف... طاح... ووقف!`,`شوف ${N_()}! تحاول توقف... طاحت... ووقفت!`)],['bean',mf(`وده لأمه. أول حليب أهم شي في عمره.`,`ودها لأمها. أول حليب أهم شي في عمرها.`)]]],['need','milk'],['sleep']],
  [['say',()=>[['yaddoh','سمعت إن ماغص رد فيها صوت، ما قدرت أيلس في البيت.'],['yaddoh','سو لي ضو يا وليدي، وتعال أسولف لك.']]],['build','fire'],['yad'],['beat'],['sleep']],
@@ -581,7 +589,7 @@ let ld=0; // حالة اللعب والطلعة
 const NQ={name:()=>`علّم ${N_()} ${mf('اسمه','اسمها')} ${S.fm.n}/3 · ${Math.hypot(S.x-cam.x,S.y-cam.y)<150?'ابعد شوي':'ازقر!'}`,hide:()=>{const d=Math.hypot(S.x-cam.x,S.y-cam.y);return S.fm.n?`غميضة! وين ${N_()}؟ · ${d<120?'حار حار!':d<230?'دافي':d<360?'بارد':'ثلج'}`:`${N_()} ${mf('يبا يلعب غميضة','تبا تلعب غميضة')}`},milk:()=>S.fm.n?`${N_()} ${mf('يشرب. خله على راحته','تشرب. خلها على راحتها')}`:`ود ${N_()} لأمه`,play:()=>S.fm.n?`${mf('الحقه! مسكته','الحقها! مسكتها')} ${S.fm.n-1}/5`:`العب ويا ${N_()}`,clean:()=>`نظف ${mf('وبره','وبرها')} ${S.fm.n}/2`,eat:()=>S.carry==='f'?`عط ${N_()} الجت`:'خذ جت من عند الرف',water:()=>S.carry==='w'?`سق ${N_()}`:'عب ماي من التانكي',lead:()=>S.lead?`امش ويا ${N_()} على الأعلام ${S.flag}/${way().length}`:`حط الخطام على ${N_()}`,run:()=>S.lead?`اركضوا سوا! ${S.flag}/${way().length} · ${ev.t.toFixed(1)}`:S.fm.day>15?`اكسر وقتك ويا ${N_()}`:`أول ركضة ويا ${N_()}`};
 function lifeQ(){const s=stp(),f=S.fm,k=s[0],C=[cam.x,cam.y];let q='',at=nPos('bean'),h=62;
   if(k==='say'){q='سولف ويا حبّوب'}
-  if(k==='clean'){const d=nearDeb();q=`امش على الخردة وشلها ${f.n}/${s[1]}`;if(d)at=[d[2],d[3]];h=40}
+  if(k==='clean'){const d=nearDeb();q=`شل الخردة ${f.n}/${s[1]}`;if(d)at=[d[2],d[3]];h=40}
   if(k==='build'){const L=lack(s[1]);if(L.length){const d=nearDeb(L);q=`${BLD[s[1]].n}: ${L.map(x=>`${RES[x]} ${f.res[x]}/${BLD[s[1]].r[x]}`).join(' · ')}`;if(d)at=[d[2],d[3]];h=40}else{q=`ابن ${BLD[s[1]].n}`;at=AT(s[1])}}
   if(k==='cow'){q=S.carry==='w'?'سق السحابة':'عب ماي من التانكي';at=S.carry==='w'?MOM():AT('tank');h=S.carry==='w'?110:62}
   if(k==='birth'){q='السحابة بتولد! روح لها';at=MOM();h=110}
@@ -884,7 +892,7 @@ function stepAzba(dt){
     if(!busy&&S.lead&&quest()==='train'){const f=TRAIN[S.flag];if(f&&Math.hypot(S.x-f[0],S.y-f[1])<44){S.flag++;Snd.ok(S.flag-1);for(let i=0;i<8;i++)parts.push({k:'c',x:f[0],y:f[1]-40,vx:Math.random()*80-40,vy:-60*Math.random(),l:.7});hud();if(S.flag>=TRAIN.length)trained()}}}
   if(cam.state==='home')go(680,300,90);
   if(cam.state==='path'){const p=cam.path[0];if(!p||go(p[0],p[1],cam.pv))cam.path.shift();if(!cam.path.length){cam.state='idle';const f=cam.pcb;cam.pcb=null;f&&f()}}
-  if(busy||S.ride&&false)near=null;else{near=actions();stepExit()}const b=$('act');if(near){b.textContent=near[0];b.hidden=false;b.classList.add('on')}else b.hidden=true;
+  if(busy||S.ride&&false)near=null;else{near=!ev.tf&&debJob()&&debAct(26)||actions()||debAct(48);stepExit()}const b=$('act');if(near){b.textContent=near[0];b.hidden=false;b.classList.add('on')}else b.hidden=true;
 }
 function tint(){let a=TINT[0],b=TINT[1];for(let i=1;i<TINT.length;i++)if(S.clock<TINT[i][0]){a=TINT[i-1];b=TINT[i];break}const t=clamp((S.clock-a[0])/(b[0]-a[0]),0,1);return[1,2,3].map(i=>lerp(a[i],b[i],t))}
 function glow(x,y,r,c){for(let i=4;i>0;i--){g.fillStyle=c;g.globalAlpha=.085;g.beginPath();g.ellipse(Math.round(x),Math.round(y),r*i/4,r*.72*i/4,0,0,7);g.fill()}g.globalAlpha=1}
@@ -918,7 +926,7 @@ function drawAzba(){
   if(ED&&ED.sel){const b=boxOf(ED.sel);g.strokeStyle=ED.ok===false?'#c23f26':'#fff8ec';g.lineWidth=2;g.setLineDash([6,4]);g.strokeRect(Math.round(b[0])-4,Math.round(b[1])-4,b[2]+8,b[3]+8);g.setLineDash([])}else if(ED)for(const q of[...MOVE.filter(built).map(q=>({g:q})),...S.fm.dec.map(c=>({c}))]){const b=boxOf(q);g.strokeStyle='#fff8ec80';g.lineWidth=1;g.strokeRect(Math.round(b[0])-2.5,Math.round(b[1])-2.5,b[2]+5,b[3]+5)}
   const t=tint();g.globalCompositeOperation='multiply';g.fillStyle=`rgb(${t.map(v=>Math.round(v*255))})`;g.fillRect(X,Y,VW,VH);
   const dark=1-(t[0]+t[1]+t[2])/3;const fz=S.map==='maghas'&&built('fire'),fo=off('fire');if(dark>.12&&(here||fz||ev.lit)){g.globalCompositeOperation='lighter';const fl=1+Math.sin(T*9)*.03,p=clamp(dark*2.2,0,1);g.save();for(const[x,y,r]of ev.lit?[[...ev.lit,120*fl]]:fz?[[214+fo[0],296+fo[1],150*fl]]:[[250,244,150*fl],[64,258,74]]){for(let i=12;i>0;i--){g.globalAlpha=.046*p;g.fillStyle='#ff9a3c';g.beginPath();g.ellipse(x,y,r*i/12,r*.74*i/12,0,0,7);g.fill()}}g.restore()}
-  g.globalCompositeOperation='source-over';if(!ED){drawFx();drawSky(X,Y)}
+  g.globalCompositeOperation='source-over';if(!ED){drawHeavy();drawFx();drawSky(X,Y)}
   g.restore();
 }
 // السهم فوق كل القوائم: يوقف على الشغلة، وإذا بعيدة يوقف عند طرف الشاشة ويأشر صوبها
@@ -1295,7 +1303,7 @@ function stepLive(dt){if(LIV.m!==S.map)live();const W=WORLD[S.map];
   for(const a of LIV.A){if(Math.hypot(S.x-a.x,S.y-a.y)<44){a.mv=0;a.f=S.x<a.x?1:0;continue}if(!a.P.length){a.mv=0;if((a.w-=dt)<0){a.w=1+Math.random()*3;for(let t=0;t<8;t++){const x=a.x+Math.random()*520-260,y=a.y+Math.random()*360-180;if(x>40&&x<W.w-40&&y>W.top+40&&y<W.h-30&&!hit(x,y)){a.P=route([a.x,a.y],[x,y])||[];break}}}continue}const p=a.P[0],x=p[0]-a.x,y=p[1]-a.y,d=Math.hypot(x,y);if(d<3){a.P.shift();continue}a.mv=1;a.x+=x/d*46*dt;a.y+=y/d*46*dt;if(Math.abs(x)>2)a.f=x<0?1:0}
   if(LIV.C){const c=LIV.C;c.x+=26*dt;if(c.x>W.w+320)c.x=-700}
   if(S.map==='hara'){if(!LIV.V){if((LIV.vt-=dt)<0){const l=Math.random()<.5;LIV.V={x:l?-200:W.w+200,d:l?1:-1,c:pick(['truck','truck_soghan','truck_dhabyan'])}}}else{const v=LIV.V,n=Math.abs(v.x-S.x)<150&&Math.abs(S.y-516)<34&&(S.x-v.x)*v.d>0;v.s=lerp(v.s??150,n?0:150,.06);v.x+=v.d*v.s*dt;if(v.s>40&&Math.random()<.3)parts.push({k:'s',x:v.x-v.d*70,y:516,vx:-v.d*40,vy:-14*Math.random(),l:.8,z:3});if(n&&!v.h){v.h=1;Snd.horn?.()}if(v.x<-260||v.x>W.w+260){LIV.V=null;LIV.vt=9+Math.random()*12}}}
-  stepDash(dt);stepFlood(dt);if(!ev.tf&&!ev.hr)stepTale();stepTf(dt);stepHof(dt);stepPick();if(S.kid&&S.fm&&stp()[0]==='hens')stepHens(dt)}
+  stepDash(dt);stepFlood(dt);if(!ev.tf&&!ev.hr)stepTale();stepTf(dt);stepHof(dt);if(S.kid&&S.fm&&stp()[0]==='hens')stepHens(dt)}
 function drawLive(D,F,shad,X,Y){
   for(const h of LIV.H){if(h.x<X-90||h.x>X+VW+90)continue;const a=h.k==='k_',n=h.k==='b_'?4:h.k==='j_'?8:4,l=h.bad&&h.mv&&Math.floor(h.ph)%4<2?3:0,s=Math.sin(T*.9+h.s);shad(h.x,h.y,a?17:30);F(h.k+h.c+'_'+(h.mv?'w'+Math.floor(h.ph)%n:s>.1?'stand2':'stand'),h.x,h.y+l,h.f,h.y)}
   for(const a of LIV.A){shad(a.x,a.y,14);F(a.n,a.x,a.y+2-(a.mv?Math.abs(Math.round(Math.sin(T*9)*2)):0),a.f,a.y+2)}
