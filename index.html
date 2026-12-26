@@ -50,6 +50,7 @@ nav{position:absolute;z-index:6;top:0;inset-inline:0;padding:calc(var(--t) + 12p
 #links a{display:flex;align-items:center;min-height:48px;padding:0 16px;text-decoration:none;font-weight:600;border-radius:14px}
 #links a:active{background:rgba(59,37,24,.08)}
 
+.play.play{bottom:calc(var(--b) + 88px);background:var(--rust);color:var(--cream)}.play[hidden],#links a[hidden]{display:none}
 /* one scene behind the first two screens */
 #stage{position:relative;height:200vh;height:200svh;background:var(--sand)}
 .view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -102,7 +103,7 @@ footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
  nav{padding-inline:5vw}#burger{display:none}
  #links,#links.on{position:static;visibility:visible;opacity:1;transform:none;display:flex;padding:0;background:none;box-shadow:none}
  .hero{inset-inline:7vw auto;top:24vh;text-align:start}.hero h1{font-size:clamp(40px,6.4vw,104px);line-height:1.25}.hero h1 span{display:block}.hero p{font-size:20px}
- .go{inset-inline:7vw auto;top:calc(24vh + clamp(170px,20vw,330px));bottom:auto}
+ .go{inset-inline:7vw auto;top:calc(24vh + clamp(170px,20vw,330px));bottom:auto}.play.play{bottom:auto;margin-top:64px}
  #sheet{inset:auto 7vw auto auto;top:calc(50vh - 60px);width:min(400px,35vw);border-radius:28px;padding:26px;transform:translateY(40px);opacity:0;transition:transform .6s var(--ease),opacity .4s,visibility .6s}
  .m #sheet{opacity:1}
  #drink{left:auto;right:7vw;width:min(400px,35vw);top:calc(50vh - 134px);transform:translateY(40px);opacity:0;transition:transform .6s var(--ease),opacity .4s,visibility .6s}.m #drink{transform:none;opacity:1}
@@ -124,10 +125,11 @@ footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
   <nav aria-label="القائمة">
    <a class="logo" href="#stage">SADU<i aria-hidden="true"></i> DUNE</a>
    <button id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
-   <div id="links"><a href="#menu">المنيو</a><a href="#story">من الوقن</a><a href="#follow">تابعنا</a></div>
+   <div id="links"><a href="#menu">المنيو</a><a href="#story">من الوقن</a><a href="#follow">تابعنا</a><a id="playL" href="game/" hidden>لعبة راعي البوش</a></div>
   </nav>
   <div class="hero"><h1>قهوتك <span>زاهبة</span></h1><p>من الوقن، أبوظبي. بعدنا ما فتحنا.</p></div>
   <a class="btn go" href="#menu">شوف المنيو</a>
+  <a class="btn go play" id="play" href="game/" hidden>العب «راعي البوش»</a>
   <div class="seg" id="drink" data-i="0" role="group" aria-label="اختار قهوتك">
    <button type="button" aria-pressed="true"><span class="en">V60</span></button><button type="button" aria-pressed="false">قهوة اليوم</button>
   </div>
@@ -203,6 +205,12 @@ const boot=async()=>{for(const [rel,href] of[['modulepreload','https://cdn.jsdel
  new IntersectionObserver(([e])=>cup.play(e.isIntersecting)).observe($('stage'))}catch(e){console.warn('3D cup unavailable, keeping the picture',e);failed=true;$('c').remove();apply()}};
 const later=()=>('requestIdleCallback'in window?requestIdleCallback(boot,{timeout:1500}):setTimeout(boot,300));
 document.readyState==='complete'?later():addEventListener('load',later,{once:true});
+</script>
+<script>
+/* زر اللعبة: يطلع للي عندهم كود التجربة، وللكل يوم يصير game/on.json على open */
+(async()=>{try{const K='azbati.key',q=new URLSearchParams(location.search).get('k');if(q)localStorage.setItem(K,q.trim());
+const c=await(await fetch('game/on.json',{cache:'no-store'})).json();let a=2166136261;for(const x of localStorage.getItem(K)||'')a=Math.imul(a^x.codePointAt(0),16777619)>>>0;
+if(c.mode==='open'||c.mode==='friends'&&a===c.key)for(const i of['play','playL'])document.getElementById(i).hidden=false}catch(e){}})();
 </script>
 </body>
 </html>
