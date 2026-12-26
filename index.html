@@ -125,11 +125,11 @@ footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
   <nav aria-label="القائمة">
    <a class="logo" href="#stage">SADU<i aria-hidden="true"></i> DUNE</a>
    <button id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
-   <div id="links"><a href="#menu">المنيو</a><a href="#story">من الوقن</a><a href="#follow">تابعنا</a><a id="playL" href="/game/" hidden>لعبة راعي البوش</a></div>
+   <div id="links"><a href="#menu">المنيو</a><a href="#story">من الوقن</a><a href="#follow">تابعنا</a><a id="playL" href="game/" hidden>لعبة راعي البوش</a></div>
   </nav>
   <div class="hero"><h1>قهوتك <span>زاهبة</span></h1><p>من الوقن، أبوظبي. بعدنا ما فتحنا.</p></div>
   <a class="btn go" href="#menu">شوف المنيو</a>
-  <a class="btn go play" id="play" href="/game/" hidden>العب «راعي البوش»</a>
+  <a class="btn go play" id="play" href="game/" hidden>العب «راعي البوش»</a>
   <div class="seg" id="drink" data-i="0" role="group" aria-label="اختار قهوتك">
    <button type="button" aria-pressed="true"><span class="en">V60</span></button><button type="button" aria-pressed="false">قهوة اليوم</button>
   </div>
@@ -209,7 +209,7 @@ document.readyState==='complete'?later():addEventListener('load',later,{once:tru
 <script>
 /* زر اللعبة: يطلع للي عندهم كود التجربة، وللكل يوم يصير game/on.json على open */
 (async()=>{try{const K='azbati.key',q=new URLSearchParams(location.search).get('k');if(q)localStorage.setItem(K,q.trim());
-const c=await(await fetch('/game/on.json',{cache:'no-store'})).json();let a=2166136261;for(const x of localStorage.getItem(K)||'')a=Math.imul(a^x.codePointAt(0),16777619)>>>0;
+const c=await(await fetch('game/on.json',{cache:'no-store'})).json();let a=2166136261;for(const x of localStorage.getItem(K)||'')a=Math.imul(a^x.codePointAt(0),16777619)>>>0;
 if(c.mode==='open'||c.mode==='friends'&&a===c.key)for(const i of['play','playL'])document.getElementById(i).hidden=false}catch(e){}})();
 </script>
 </body>
