@@ -17,6 +17,7 @@ const Snd=(()=>{
     toggle(){on();mute=!mute;if(out)out.gain.value=mute?0:.7;try{localStorage.setItem('azbati.mute',mute?'1':'0')}catch(e){}return mute},
     stepS(sand=1){sand?noise(.09,.05+Math.random()*.025,1500+Math.random()*900,.8,0,'bandpass',600):noise(.035,.08,900+Math.random()*200,1.4)},
     slosh(){noise(.14,.045,500+Math.random()*250,5,0,'bandpass',950)},clank(){tone(1180,.16,.05,'triangle');tone(1730,.12,.03,'sine',.01)},coin(){tone(980,.07,.1);tone(1470,.18,.1,'square',.06)},
+    beat(k){k===0?doum(0,.7):k===1?tak(0,.5):(noise(.07,.4,1300,.9),noise(.05,.25,1900,1,.012))},
     tap(){tone(520,.05,.08)},ok(n=0){const s=[0,2,4,7,9,12][Math.min(n,5)];tone(440*2**(s/12),.1,.13);tone(660*2**(s/12),.14,.1,'square',.06)},
     bad(){tone(150,.18,.16,'sawtooth',0,90)},water(d=.5){noise(d,.09,2400,.7);for(let i=0;i<d*16;i++){const f=320+Math.random()*500+i*18;tone(f,.05,.045,'sine',i/16,f*1.7)}},
     hay(){for(let i=0;i<4;i++)noise(.08,.14,2200,1,i*.09)},pour(){for(let i=0;i<8;i++)tone(500+i*50+Math.random()*30,.06,.05,'sine',i*.07)},

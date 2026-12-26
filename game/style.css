@@ -187,3 +187,7 @@ button:focus-visible{outline:3px solid #fff8ec;outline-offset:3px}
 .mv{display:block;width:100%;height:76px;resize:none;font:400 16px/1.3 ui-monospace,monospace;color:#2b1810;background:#f0dfc2;border:2px solid var(--ink);border-radius:0;padding:6px;margin-bottom:8px;user-select:text;-webkit-user-select:text;touch-action:pan-y;word-break:break-all}.mv:focus{outline:3px solid #fff8ec;outline-offset:2px}#mvM:empty{display:none}
 
 .stg .card{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center;text-align:start;width:100%}.stg canvas{width:60px;height:60px;image-rendering:pixelated}.stg .lk{opacity:.75}.stg .lk canvas{filter:brightness(0) opacity(.55)}.stg small{display:block}
+
+.bt .card{min-height:92px;font-size:30px;touch-action:manipulation;text-align:center}.bt .card.sel{background:#a83c28;transform:translateY(3px)}
+.tr4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:330px;margin:0 auto 12px}.tr4.one{grid-template-columns:150px;justify-content:center}.tr4 .card{padding:8px}.tr4 canvas{image-rendering:pixelated;pointer-events:none}
+#bS{min-height:62px}
