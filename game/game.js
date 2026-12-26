@@ -899,7 +899,7 @@ function glow(x,y,r,c){for(let i=4;i>0;i--){g.fillStyle=c;g.globalAlpha=.085;g.b
 const animals=[['c_calm',640,196,0],['c_calm2',800,226,1]],pets=[{n:'hen1',x:220,y:392,h:220},{n:'hen2',x:250,y:404,h:250}];
 function drawAzba(){
   const Z=WORLD[S.map],here=S.map==='azba',X=Math.round(view.x)+Feel.x,Y=Math.round(view.y)+Feel.y;
-  g.fillStyle='#cf9a64';g.fillRect(0,0,VW,VH);g.drawImage(img['m_'+S.map]||img.azba,-X,-Y);g.save();g.translate(-X,-Y);drawWadi();
+  g.fillStyle='#cf9a64';g.fillRect(0,0,VW,VH);g.drawImage(img['m_'+S.map]||img.azba,-X,-Y);g.save();g.translate(-X,-Y);drawWadi();drawFeet(X,Y);drawPud(X,Y);
   const D=[],q=quest(),bob=Math.sin(T*2.2)>0?1:0;
   const At=Z.at||ATLAS,sheet=here?img.atlas:img['m_'+S.map+'_a'];
   for(const o of Z.objs)if(o.n!=='_'){const a=o.a?ATLAS[o.n]:At[o.n],sh=o.a?img.atlas:sheet;if(o.x+a[2]>X&&o.x<X+VW&&o.b>Y&&o.b-a[3]<Y+VH){const alive=!here&&a[3]>37&&a[3]<92&&a[2]>18&&a[2]<62&&!calm?(Math.sin(T*2+o.x)>.3?1:0):0;if(S.map==='maghas'&&o.s&&(o.g||o.a)&&o.n!=='rug'){g.fillStyle='#5a301c3a';g.fillRect(o.s[0]-5,o.b-5,o.s[2]+2,8)}D.push([o.z??o.b,()=>g.drawImage(sh,a[0],a[1],a[2],a[3],o.x,o.b-a[3]+alive,a[2],a[3]-alive)])}}
@@ -1093,10 +1093,44 @@ function placeBark(){const e=$('bark'),on=mode==='azba'&&BK.t>0&&!busy&&!ED,p=on
 const KSKY=[0,'sun','fog','sun','cloud','wind','rain','cloud','wind','sun','fog','rain','sun','cloud','sun','sun','fog','sun'],SKYN={sun:'صحو',fog:'ضباب',rain:'مطر',wind:'هوا',cloud:'غيم'};
 function sky_(){if(S.kid)return!S.fm.d0||S.fm.d0===cal()?KSKY[S.fm.day]||'sun':['sun','cloud','sun','rain','fog','sun'][cal()%6];const q=quest();if(q==='storm')return'wind';const r=rng(S.season*811+S.week*97+(S.brk?5:0))();const w=r<.42?'sun':r<.58?'fog':r<.72?'rain':r<.87?'cloud':'wind';return w}
 const isWet=()=>{const h=S.clock,w=sky_();return w==='rain'&&(h<560||h>700&&h<900||h>1010)};
+// ---------- أثر الريول على الرمل، يختفي شوي شوي، والمطر يمسحه أسرع
+const FEET=[];let ftM='',ftC=[0,0],ftN=0,brT=2,ftP=[0,0],ftQ=1;
+const sandy=(x,y)=>!['souq','vets','wagan'].includes(S.map)||y>400;
+function step1(x,y,k,a){if(!sandy(x,y)||inPud(x,y))return;FEET.push([Math.round(x),Math.round(y),k,T,Math.abs(Math.cos(a))>.7?1:0]);if(FEET.length>150)FEET.shift()}
+function stepFeet(dt){if(ftM!==S.map){ftM=S.map;FEET.length=0;ftC=[cam.x,cam.y];ftP=[S.x,S.y]}
+  if(!S.ride){const a=S.x-ftP[0],b=S.y-ftP[1],d=Math.hypot(a,b);if(d>60)ftP=[S.x,S.y];else if(d>11){const n=Math.atan2(b,a),o=(ftQ=-ftQ)*3;step1(S.x-Math.sin(n)*o,S.y+2+Math.cos(n)*o*.6,0,n);ftP=[S.x,S.y]}}
+  const a=cam.x-ftC[0],b=cam.y-ftC[1],d=Math.hypot(a,b);if(d>90)ftC=[cam.x,cam.y];else if(d>(S.kid?11:17)&&['azba','maghas','barr'].includes(S.map)){const n=Math.atan2(b,a),o=(++ftN%2?1:-1)*(S.kid?3:6);step1(cam.x-Math.sin(n)*o,cam.y+Math.cos(n)*o*.6,S.kid?1:2,n);ftC=[cam.x,cam.y]}
+  // نفَس المطية يبان في برد الفير
+  if(!calm&&(S.clock<400||S.clock>1290)&&S.map==='azba'&&!busy&&(brT-=dt)<0){brT=2.6+Math.random()*1.6;const f=cam.f?-1:1;for(let i=0;i<5;i++)parts.push({k:'c',c:'#e8edf2',x:cam.x+f*(56+i*2),y:cam.y-76+Math.random()*4,vx:f*(10+Math.random()*12),vy:-34-Math.random()*8,l:.5,z:2})}}
+function drawFeet(X,Y){const life=isWet()?3:11;for(const[x,y,k,t,h]of FEET){const q=1-(T-t)/life;if(q<=0||x<X||x>X+VW||y<Y||y>Y+VH)continue;g.globalAlpha=Math.min(1,q*1.6)*.6;g.fillStyle='#74452a';if(!k)h?g.fillRect(x-3,y,5,2):g.fillRect(x-1,y-2,3,4);else{const w=k+1;g.fillRect(x-w-1,y-1,w,k+2);g.fillRect(x+1,y-1,w,k+2)}}g.globalAlpha=1}
+// موجات رمل واطية يوم الهوا قوي
+function drawWind(X,Y){g.fillStyle='#e2b67c';g.globalAlpha=.12+Math.sin(T*.7)*.04;g.fillRect(X,Y,VW,VH);const n=calm?5:20;for(let i=0;i<n;i++){const L=70+i*37%90,v=calm?40:190+i*29%150,x=X+VW-((T*v+i*211)%(VW+L*2)),y0=Y+(i*61+Math.floor((T*v+i*211)/(VW+L*2))*83)%VH;g.fillStyle=i%3?'#fff3d6':'#a86c3c';for(let k=0;k<L;k+=6){const e=Math.sin(k/L*3.14);g.globalAlpha=(i%3?.85:.45)*e;g.fillRect(Math.round(x+k),Math.round(y0+Math.sin(k*.06+T*4+i)*4),6,i%3===1?2:i%3?1:2)}}g.globalAlpha=1}
+// الفير والمغرب: خيوط ضو مايلة، وضباب واطي على الرمل أول الصبح
+function drawDawn(X,Y,w){const h=S.clock;if(w==='rain'||w==='wind')return;const a=clamp(Math.min((h-296)/30,(430-h)/50),0,1),b=clamp(Math.min((h-985)/40,(1105-h)/40),0,1),k=Math.max(a,b);if(k&&w!=='fog'){g.fillStyle=a>b?'#ffe9c0':'#ffc98a';for(let i=0;i<4;i++){const x=X+i*VW*.34-VW*.15+Math.sin(T*.12+i*2)*14,W=26+i*17%30,s=a>b?-VH*.42:VH*.42;g.globalAlpha=(.075+Math.sin(T*.5+i*1.7)*.025)*k;g.beginPath();g.moveTo(x,Y);g.lineTo(x+W,Y);g.lineTo(x+W*1.7+s+VW*.2,Y+VH);g.lineTo(x+s+VW*.2-W*.5,Y+VH);g.fill()}}
+  const m=clamp(Math.min((h-250)/30,(400-h)/60),0,1);if(m&&w!=='fog'){g.fillStyle='#f4ead9';for(let i=0;i<6;i++){g.globalAlpha=.06*m;g.beginPath();g.ellipse(X+((i*173+T*(5+i))%(VW+240))-120,Y-(Y*.5%90)+i*VH/5,110+i*9,12+i%3*5,0,0,7);g.fill()}}g.globalAlpha=1}
+// ---------- المطر: برك مرسومة مرة وحدة وتنحط جاهزة، فما تثقل. مواضعها من سيد اليوم
+const RN={w:0,m:'',L:[],bolt:9,fl:-9,th:0,st:0},PUD=[[46,15],[34,11],[25,8]].map(([w,h],k)=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const x=c.getContext('2d'),r=rng(k*37+5),b=[...Array(4)].map(()=>[(r()-.5)*w*.7,(r()-.5)*h*.6,.5+r()*.28]);
+  const inP=(i,j,m)=>b.some(([a,d,q])=>((i-w-a)/(w*q*m))**2+((j-h-d)/(h*q*m))**2<1);
+  for(let j=0;j<h*2;j++)for(let i=0;i<w*2;i++){if(!inP(i,j,1))continue;const e=!inP(i,j-1,.9),up=!inP(i,j-3,.9);x.fillStyle=!inP(i,j,.9)?'#83583c':e||up?'#54596f':(i+j*3)%23<5&&j%4===1?'#b9c8d2':'#7c8ba0';x.fillRect(i,j,1,1)}return c});
+function puddles(){const k=S.map+(S.kid?S.fm.day:S.season*9+S.week);if(RN.m===k)return RN.L;RN.m=k;RN.L=[];const W=WORLD[S.map],r=rng(k.length*71+k.charCodeAt(1)*13+k.charCodeAt(k.length-1)*7);
+  for(let n=0;n<220&&RN.L.length<W.w*W.h/62000;n++){const z=Math.floor(r()*3),[w,h]=[[46,15],[34,11],[25,8]][z],x=60+r()*(W.w-120),y=150+r()*(W.h-220);if([[0,0],[-w,0],[w,0],[0,-h],[0,h]].some(([a,b])=>hit(x+a,y+b))||RN.L.some(q=>Math.hypot(q[0]-x,(q[1]-y)*2)<130))continue;RN.L.push([Math.round(x),Math.round(y),z,w,h])}return RN.L}
+const inPud=(x,y)=>RN.w>.45&&RN.L.find(q=>((x-q[0])/(q[3]*.62))**2+((y-q[1])/(q[4]*.62))**2<1);
+function stepRain(dt){const on=isWet();RN.w=clamp(RN.w+(on?dt/6:-dt/45),0,1);if(!RN.w)return;puddles();
+  if(pl.moving&&T-RN.st>.24&&inPud(S.x,S.y)){RN.st=T;Snd.slosh();if(!calm)for(let i=0;i<7;i++)parts.push({k:'c',x:S.x+Math.random()*16-8,y:S.y-1,vx:Math.random()*80-40,vy:-34-Math.random()*34,l:.36,z:2,c:i%2?'#c9d6df':'#8fa0b4'})}
+  if(!on)return;if((RN.bolt-=dt)<0){RN.bolt=16+Math.random()*16;RN.fl=T;RN.th=T+1.1+Math.random()*1.4}if(RN.th&&T>RN.th){RN.th=0;Snd.thunder()}}
+// على الأرض، تحت الكل: البرك ودواير القطرات فيها
+function drawPud(X,Y){if(RN.w<.05)return;const on=isWet();for(const[x,y,z,w,h]of puddles()){if(x+w<X||x-w>X+VW||y+h<Y||y-h>Y+VH)continue;g.globalAlpha=clamp(RN.w*1.1,0,1)*.82;g.drawImage(PUD[z],x-w,y-h);if(!on)continue;
+    g.strokeStyle='#dbe6ea';g.lineWidth=1;for(let i=0;i<3-z*.5;i++){const t=T*1.5+i*.41+x*.013,q=t%1,n=Math.floor(t)*7+i*3;g.globalAlpha=.75*(1-q);g.beginPath();g.ellipse(x+(n*17%w-w/2)*.7,y+(n*11%h-h/2)*.6,1+q*8,.6+q*3.2,0,0,7);g.stroke()}}g.globalAlpha=1}
+// فوق الكل: طبقتين مطر، ورشة وين تنزل القطرة، وبرق خفيف
+function drawRain(X,Y){if(!isWet())return;const k=clamp(RN.w*3,.35,1),A=VW*VH/170000;g.fillStyle='#4a4668';g.globalAlpha=.3*k;g.fillRect(X,Y,VW,VH);
+  for(const[n,len,sp,al,wd]of[[calm?20:70,7,390,.42,1],[calm?12:44,15,640,.75,1]]){g.globalAlpha=al*k;g.strokeStyle='#dbe6ea';g.lineWidth=wd;g.beginPath();for(let i=0;i<n*A;i++){const h=VH+30,t=T*sp*(1+i%5*.05)+i*71.3,y=t%h-15,x=((i*53.7+Math.floor(t/h)*97-y*.16)%VW+VW)%VW;g.moveTo(Math.round(X+x)+.5,Math.round(Y+y));g.lineTo(Math.round(X+x-len*.16)+.5,Math.round(Y+y+len))}g.stroke()}
+  g.fillStyle='#e6eef0';for(let i=0;i<(calm?8:34)*A;i++){const t=T*3.1+i*.37,q=t%1,n=Math.floor(t)*31+i*97,x=Math.round(X+n*53%VW),y=Math.round(Y+n*89%VH),f=q*3|0;g.globalAlpha=(.8-q*.5)*k;if(!f)g.fillRect(x,y-3,1,3);else if(f<2){g.fillRect(x-2,y-2,1,2);g.fillRect(x+2,y-2,1,2);g.fillRect(x-1,y,3,1)}else{g.fillRect(x-4,y-1,1,1);g.fillRect(x+4,y-1,1,1);g.fillRect(x-2,y,5,1)}}
+  const b=T-RN.fl;if(!calm&&b<.5){g.globalAlpha=.3*(b<.07?1:b<.13?.25:1-(b-.13)/.37)*(b<.13?1:.7);g.fillStyle='#e9eefc';g.fillRect(X,Y,VW,VH)}g.globalAlpha=1}
 function drawSky(X,Y){const w=sky_(),h=S.clock;
   if(w==='fog'&&h<660){const k=clamp((660-h)/160,0,1);for(let i=0;i<7;i++){g.globalAlpha=.075*k;g.fillStyle='#fff3df';const y=Y+((i*97+40)%VH),x=X-60+Math.sin(T*.09+i*1.9)*50;for(let j=0;j<3;j++){g.beginPath();g.ellipse(x+j*VW*.45+(i%2)*60,y,VW*.42,44+i*5,0,0,7);g.fill()}}g.globalAlpha=.13*k;g.fillRect(X,Y,VW,VH);g.globalAlpha=1}
   if(w==='cloud'||w==='rain'){g.fillStyle='#3a2a3c';for(let i=0;i<4;i++){g.globalAlpha=.09;const x=((T*9+i*330)%1500)-240,y=130+i*230;for(const[a,b,r]of[[0,0,110],[80,20,86],[-76,16,72]]){g.beginPath();g.ellipse(x+a,y+b,r,r*.5,0,0,7);g.fill()}}g.globalAlpha=1}
-  if(isWet()){g.fillStyle='#4a4668';g.globalAlpha=.17;g.fillRect(X,Y,VW,VH);g.globalAlpha=.55;g.fillStyle='#d9e4e4';const n=calm?26:64;for(let i=0;i<n;i++){const s=i*73.7,x=X+((s*3.1-T*70+9e5)%VW),y=Y+((s*7.7+T*(430+i%5*22))%VH);g.fillRect(Math.round(x),Math.round(y),1,7+i%4)}for(let i=0;i<n/4;i++){const q=(T*2.2+i*.37)%1,k=Math.floor(T*2.2+i*.37)*31+i*97,x=X+(k*53%VW),y=Y+(k*89%VH);g.fillRect(Math.round(x-q*4),Math.round(y),2,1);g.fillRect(Math.round(x+q*4),Math.round(y),2,1)}g.globalAlpha=1}
+  drawRain(X,Y);
+  drawDawn(X,Y,w);if(w==='wind')drawWind(X,Y);
   if(w==='wind'&&!calm&&Math.random()<.3)parts.push({k:'s',x:X+VW+8,y:Y+Math.random()*VH,vx:-230-Math.random()*130,vy:8,l:1.6,z:1+Math.floor(Math.random()*2)})}
 // ---------- طيور تطير يوم تقرب، وفراش عند الضو، ودياي يدوّر
 const BD=[];let bdT=0;
@@ -1777,7 +1811,7 @@ function frame(t){
   requestAnimationFrame(frame);if(paused)return;const dt=Math.min(.1,prev?(t-prev)/1000:.016);prev=t;const M=mode+S?.map;if(M!==feelM){feelM=M;if(mode!=='win')Feel.reset()}advance(Feel.step(dt));draw()}
 function advance(dt){
   acc+=dt;while(acc>=1/60){acc-=1/60;const h=1/60;T+=h;stepParts(h);stepFx();
-    if(mode==='azba'){stepAzba(h);stepEvent(h);stepKid(h);stepFolk(h);stepNP(h);stepLive(h);stepDog(h);stepBirds(h);stepBark(h)}if(mode==='drive')dr+=h;
+    if(mode==='azba'){stepAzba(h);stepEvent(h);stepKid(h);stepFolk(h);stepNP(h);stepLive(h);stepDog(h);stepBirds(h);stepRain(h);stepFeet(h);stepBark(h)}if(mode==='drive')dr+=h;
     if(mode==='race'&&rs.go){const left=RT.len-race.me.p,lead=rank(race)[0],close=left<30&&left>0&&race.run.some(q=>!q.mine&&Math.abs(q.p-race.me.p)<4);stepRace(race,h*(close&&!calm?.45:1),rs.ease);rs.sayT-=h;rx=lerp(rx,rs.ease?14:race.me.boost*-7,.04)}}
   if(mode==='azba'){hud();Snd.amb(S.clock,S.map==='azba'?Math.hypot(S.x-250,S.y-250):S.map==='maghas'&&built('fire')?Math.hypot(S.x-214-off('fire')[0],S.y-300-off('fire')[1]):999,isWet()?1:0)}else Snd.amb(-1,999);
   Snd.mus(mode==='race'||mode==='win'||mode==='load'||ev.tf||ev.hr?null:S.clock>1130||S.clock<300?'night':'day');
