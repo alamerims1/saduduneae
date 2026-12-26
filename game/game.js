@@ -300,10 +300,10 @@ function openMap(){
 async function travel(to,name,carry=''){
   busy=true;joyEnd();const rid=S.kid||S.map==='khal',need=rid?0:Math.max(1,LOC.find(l=>l[0]===(to==='azba'?S.map:to))?.[3]||1);let note='';S.ride=0;ev.wj=ev.lj=ev.ds=null;
   if(S.fuel<need){const c=Math.min(S.money,60);S.money-=c;S.fuel=need;note=`خلص البترول! حبّوب عبا لك بـ${c} د`}S.fuel-=need;
-  const d=await fade('',100);cargo=to==='race'?S.coat:carry;mode='drive';dr=0;parts=[];show('');Snd.engine(to==='race'?3:2.2);await d();toast(note||'الدرب ل'+name.replace(/^ال/,'ل'),2400);await Promise.race([wait(calm?900:to==='race'?2600:1700),new Promise(r=>addEventListener('pointerdown',r,{once:true}))]); // ضغطة تختصر الدرب
+  const d=await shut('',100);cargo=to==='race'?S.coat:carry;mode='drive';dr=0;parts=[];show('');Snd.engine(to==='race'?3:2.2);await d();toast(note||'الدرب ل'+name.replace(/^ال/,'ل'),2400);await Promise.race([wait(calm?900:to==='race'?2600:1700),new Promise(r=>addEventListener('pointerdown',r,{once:true}))]); // ضغطة تختصر الدرب
   
-  if(to==='race'){const e=await fade('ميدان الركض',800);setupRace();await e();gate();return}
-  const e=await fade(name,500);S.map=to;const lim=S.quest<QUESTS.findIndex(q=>q.id==='drive')?890:quest()==='drive'?930:1300;S.clock=Math.max(S.clock,Math.min(S.clock+need*15,lim));
+  if(to==='race'){const e=await shut('ميدان الركض',800);setupRace();await e();gate();return}
+  const e=await shut(name,500);S.map=to;const lim=S.quest<QUESTS.findIndex(q=>q.id==='drive')?890:quest()==='drive'?930:1300;S.clock=Math.max(S.clock,Math.min(S.clock+need*15,lim));
   ev.med=null;[S.x,S.y]={azba:[770,606],wagan:[925,376],souq:[176,362],vets:[232,446],maghas:[262,690]}[to];pl.vx=pl.vy=0;pl.dir='front';reach(to);unstick();snapCam();parts=[];mode='azba';show('azba');hud();save();await e();busy=false;
   if(!S.seen)S.seen=[];if(!S.seen.includes(to)&&HELLO[to]){S.seen.push(to);save();await say(HELLO[to])}
 }
@@ -895,7 +895,7 @@ function drawAzba(){
   const D=[],q=quest(),bob=Math.sin(T*2.2)>0?1:0;
   const At=Z.at||ATLAS,sheet=here?img.atlas:img['m_'+S.map+'_a'];
   for(const o of Z.objs)if(o.n!=='_'){const a=o.a?ATLAS[o.n]:At[o.n],sh=o.a?img.atlas:sheet;if(o.x+a[2]>X&&o.x<X+VW&&o.b>Y&&o.b-a[3]<Y+VH){const alive=!here&&a[3]>37&&a[3]<92&&a[2]>18&&a[2]<62&&!calm?(Math.sin(T*2+o.x)>.3?1:0):0;if(S.map==='maghas'&&o.s&&(o.g||o.a)&&o.n!=='rug'){g.fillStyle='#5a301c3a';g.fillRect(o.s[0]-5,o.b-5,o.s[2]+2,8)}D.push([o.z??o.b,()=>g.drawImage(sh,a[0],a[1],a[2],a[3],o.x,o.b-a[3]+alive,a[2],a[3]-alive)])}}
-  const F=(n,x,b,f,z)=>D.push([z??b,()=>{foot(n,x,b,f)}]),shad=(x,y,w)=>{g.fillStyle='#5a301c55';g.beginPath();g.ellipse(Math.round(x),Math.round(y-2),w,w*.26,0,0,7);g.fill()};
+  const F=(n,x,b,f,z)=>D.push([z??b,()=>{n==='fire'&&fxOk()?fxDraw('fire',calm?0:Math.floor(T*10)%30,x,b-5):foot(n,x,b,f)}]),shad=(x,y,w)=>{g.fillStyle='#5a301c55';g.beginPath();g.ellipse(Math.round(x),Math.round(y-2),w,w*.26,0,0,7);g.fill()};
   if(here){F('fire',250,258,Math.floor(T*7)%2);
   const mates=team().filter(c=>c.id!==S.act);for(const[i,[n,x,y,f]]of animals.entries())if(mates[i]){shad(x,y,30);F(`c_${mates[i].coat}_`+(Math.sin(T*.9+x)>.2?'stand2':'stand'),x,y,f)}else{shad(x,y,26);F(n+(Math.sin(T*.9+x)>.2?'_2':''),x,y,f)}
   for(const p of pets){p.x+=((p.h+Math.sin(T*.4+p.h)*26)-p.x)*.02;shad(p.x,p.y,9);F(p.n,p.x,p.y,Math.cos(T*.4+p.h)<0)}
@@ -918,7 +918,7 @@ function drawAzba(){
   if(ED&&ED.sel){const b=boxOf(ED.sel);g.strokeStyle=ED.ok===false?'#c23f26':'#fff8ec';g.lineWidth=2;g.setLineDash([6,4]);g.strokeRect(Math.round(b[0])-4,Math.round(b[1])-4,b[2]+8,b[3]+8);g.setLineDash([])}else if(ED)for(const q of[...MOVE.filter(built).map(q=>({g:q})),...S.fm.dec.map(c=>({c}))]){const b=boxOf(q);g.strokeStyle='#fff8ec80';g.lineWidth=1;g.strokeRect(Math.round(b[0])-2.5,Math.round(b[1])-2.5,b[2]+5,b[3]+5)}
   const t=tint();g.globalCompositeOperation='multiply';g.fillStyle=`rgb(${t.map(v=>Math.round(v*255))})`;g.fillRect(X,Y,VW,VH);
   const dark=1-(t[0]+t[1]+t[2])/3;const fz=S.map==='maghas'&&built('fire'),fo=off('fire');if(dark>.12&&(here||fz||ev.lit)){g.globalCompositeOperation='lighter';const fl=1+Math.sin(T*9)*.03,p=clamp(dark*2.2,0,1);g.save();for(const[x,y,r]of ev.lit?[[...ev.lit,120*fl]]:fz?[[214+fo[0],296+fo[1],150*fl]]:[[250,244,150*fl],[64,258,74]]){for(let i=12;i>0;i--){g.globalAlpha=.046*p;g.fillStyle='#ff9a3c';g.beginPath();g.ellipse(x,y,r*i/12,r*.74*i/12,0,0,7);g.fill()}}g.restore()}
-  g.globalCompositeOperation='source-over';if(!ED)drawSky(X,Y);
+  g.globalCompositeOperation='source-over';if(!ED){drawFx();drawSky(X,Y)}
   g.restore();
 }
 // السهم فوق كل القوائم: يوقف على الشغلة، وإذا بعيدة يوقف عند طرف الشاشة ويأشر صوبها
@@ -932,6 +932,25 @@ function placeArrow(){
 }
 function drawParts(){for(const p of parts){g.globalAlpha=clamp(p.l*3,0,1);g.fillStyle={d:'#f0cd9b',w:'#9cc7c4',h:'#cc5c40',c:p.c||'#fbeccd',s:'#f1d3a2'}[p.k];const x=Math.round(p.x),y=Math.round(p.y);if(p.k==='h'){g.fillRect(x,y,3,3);g.fillRect(x+4,y,3,3);g.fillRect(x,y+3,7,2);g.fillRect(x+2,y+5,3,2)}else{const s=p.z||2;g.fillRect(x,y,s,s)}}g.globalAlpha=1}
 function stepParts(dt){for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.k==='w'||p.k==='c')p.vy+=130*dt;p.l-=dt}if(parts.length>260)parts.splice(0,parts.length-260);parts=parts.filter(p=>p.l>0)}
+// ---------- مؤثرات البيكسل: من مكتبة pixelfx (MIT, © 2026 Patch, © 2026 Hugo Duprez)، مرسومة جاهزة في fx.png
+// إذا الصورة ما وصلت، اللعبة تمشي بدونها
+const FX={"fire":{"w":71,"h":88,"ox":37,"oy":83,"fps":10,"loop":1,"c":[0,0,72,0,144,0,216,0,288,0,360,0,432,0,504,0,576,0,648,0,720,0,792,0,864,0,936,0,0,89,72,89,144,89,216,89,288,89,360,89,432,89,504,89,576,89,648,89,720,89,792,89,864,89,936,89,0,178,72,178]},"hof":{"w":43,"h":89,"ox":22,"oy":85,"fps":12,"loop":1,"c":[144,178,188,178,232,178,276,178,320,178,364,178,408,178,452,178,496,178,540,178,584,178,628,178,672,178,716,178,760,178,804,178,848,178,892,178,936,178,980,178,0,268,44,268,88,268,132,268,176,268,220,268,264,268,308,268,352,268]},"poof":{"w":81,"h":70,"ox":36,"oy":61,"fps":15,"loop":0,"c":[396,268,478,268,560,268,642,268,724,268,806,268,888,268,0,358,82,358,164,358,246,358,328,358,410,358,492,358,574,358,656,358,738,358,820,358,902,358,0,429,82,429,164,429,246,429,328,429,410,429]},"conf":{"w":141,"h":82,"ox":70,"oy":81,"fps":12,"loop":0,"c":[492,429,634,429,776,429,0,512,142,512,284,512,426,512,568,512,710,512,852,512,0,595,142,595,284,595,426,595,568,595,710,595,852,595,0,678,142,678,284,678,426,678,568,678,710,678,852,678,0,761,142,761,284,761,426,761,568,761,710,761,852,761,0,844,142,844,284,844,426,844,568,844,710,844,852,844,0,927,142,927,284,927,426,927]},"ex":{"w":50,"h":38,"ox":25,"oy":80,"fps":15,"loop":0,"c":[568,927,619,927,670,927,721,927,772,927,823,927,874,927,925,927,0,1010,51,1010,102,1010,153,1010,204,1010,255,1010,306,1010,357,1010,408,1010,459,1010,510,1010,561,1010,612,1010,663,1010]},"hit":{"w":92,"h":57,"ox":8,"oy":55,"fps":15,"loop":0,"c":[714,1010,807,1010,900,1010,0,1068,93,1068,186,1068,279,1068,372,1068,465,1068]},"coin":{"w":70,"h":77,"ox":32,"oy":76,"fps":15,"loop":0,"c":[558,1068,629,1068,700,1068,771,1068,842,1068,913,1068,0,1146,71,1146,142,1146,213,1146,284,1146,355,1146,426,1146,497,1146,568,1146,639,1146,710,1146,781,1146,852,1146,923,1146,0,1224]},"spin":{"w":28,"h":29,"ox":13,"oy":27,"fps":10,"loop":1,"c":[71,1224,100,1224,129,1224,158,1224,187,1224,216,1224,245,1224,274,1224,303,1224,332,1224,361,1224,390,1224,419,1224,448,1224,477,1224,506,1224]}},fxI=new Image();let fxs=[],fxS=null,fxM=0;const hz={s:0,t:0};fxI.src='fx.png';
+const fxOk=()=>fxI.complete&&fxI.naturalWidth>0;
+function fxDraw(k,i,x,y){const a=FX[k];g.drawImage(fxI,a.c[i*2],a.c[i*2+1],a.w,a.h,Math.round(x)-a.ox,Math.round(y)-a.oy,a.w,a.h)}
+// o: d تأخير، l مدة المؤثر اللي يعيد، f يلحق حد، r يرتفع
+function fxAdd(k,x,y,o={}){if(calm||!fxOk())return;if(fxs.length>11)fxs.shift();fxs.push({k,x,y,...o,t:T+(o.d||0),m:S.map})}
+function drawFx(){fxs=fxs.filter(e=>{const a=FX[e.k],n=a.c.length/2,t=T-e.t,L=e.l||n/a.fps;return e.m===S.map&&t<L&&!(e.f&&(e.f.out||e.f.m==='flee'))});
+  for(const e of fxs){const a=FX[e.k],n=a.c.length/2,t=T-e.t;if(t<0)continue;if(e.l)g.globalAlpha=clamp(Math.min(t*4,(e.l-t)*3),0,1);fxDraw(e.k,Math.floor(t*a.fps)%n,e.f?e.f.x:e.x,(e.f?e.f.y:0)+e.y-(e.r?e.r*(1-Math.pow(1-t/e.l,2)):0));g.globalAlpha=1}}
+// لمعة الفلوس: تترياك لين تسكر القايمة والكلام
+function stepFx(){if(!S)return;if(S!==fxS){fxS=S;fxM=S.money}else if(S.money<fxM)fxM=S.money;else if(S.money>fxM&&mode==='azba'&&!busy&&$('modal').hidden&&$('dlg').hidden){fxM=S.money;fxAdd('coin',S.x,S.y-66);fxAdd('spin',S.x,S.y-62,{l:1.1,r:26})}}
+// دايرة تسكر وتفتح بين الأماكن
+const irC=document.createElement('canvas');irC.setAttribute('aria-hidden','true');irC.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:29;pointer-events:none;image-rendering:pixelated';irC.hidden=true;$('fade').before(irC);
+function iris(open,ms){const w=irC.width=Math.ceil(GW()/4),h=irC.height=Math.ceil(GH()/4),x=irC.getContext('2d'),u=scale/dpr,on=mode==='azba',cx=on?clamp(((S.x-view.x)*u+(GW()-VW*u)/2)/4,0,w):w/2,cy=on?clamp(((S.y-34-view.y)*u+(GH()-VH*u)/2)/4,0,h):h/2,M=Math.hypot(Math.max(cx,w-cx),Math.max(cy,h-cy))+2,t0=performance.now();
+  irC.hidden=false;let end=0;const put=k=>{const r=M*k;x.fillStyle='#2b1810';x.fillRect(0,0,w,h);for(let y=0;y<h;y++){const d=r*r-(y+.5-cy)**2;if(d>0){const q=Math.round(Math.sqrt(d));x.clearRect(Math.round(cx)-q,y,q*2,1)}}};
+  const go=()=>{if(end)return;const k=clamp((performance.now()-t0)/ms,0,1);put(open?k*k:1-k*k);if(k<1)requestAnimationFrame(go)};go();
+  return wait(ms+30).then(()=>{end=1;if(open)irC.hidden=true;else put(0)})}
+const fadeNow=v=>{const f=$('fade');f.style.transition='none';f.style.opacity=v;f.offsetWidth;f.style.transition=''};
+async function shut(txt='',hold=500){if(calm)return fade(txt,hold);await iris(0,300);$('fade').textContent=txt;fadeNow(1);await wait(hold*.7);return async()=>{iris(1,340);fadeNow(0);await wait(300)}}
 // ---------- رسم الميدان والدرب
 const tile=(im,off,y)=>{const w=im.width;let x=-((off%w)+w)%w;for(x=Math.round(x);x<VW;x+=w)g.drawImage(im,x,Math.round(y))};
 function sky(h){for(let x=0;x<VW;x+=640)g.drawImage(img.sky,x,h-220);if(h>220){g.fillStyle='#7fb0b4';g.fillRect(0,0,VW,h-219)}g.fillStyle='#fff3d2';g.beginPath();g.arc(Math.round(VW*.2),Math.round(h*.52),15,0,7);g.fill()}
@@ -969,6 +988,7 @@ function drawWin(){
   foot('man_front_0',VW/2-104,hy+92-Math.round(k*2));foot('bean',VW/2-62,hy+100-Math.round(k*3));foot('dallah',VW/2+66,hy+98-Math.round(Math.abs(Math.sin(t*4+1))*7*(calm?0:1)));foot('yaddoh',VW/2+104,hy+100);
   if(rs.sword){const a=ATLAS.sword,b=calm?0:Math.round(Math.sin(t*2)*3);g.globalAlpha=.3;g.fillStyle='#ffe6b0';g.beginPath();g.arc(VW/2,hy-150+b,46,0,7);g.fill();g.globalAlpha=1;spr('sword',VW/2-a[2]/2,hy-150-a[3]/2+b)}
   if(!calm&&Math.random()<.8)parts.push({k:'c',x:Math.random()*VW,y:-6,vx:Math.random()*30-15,vy:20,l:3,z:3,c:['#a83c28','#fbeccd','#44706c','#cda257'][Math.floor(Math.random()*4)]});drawParts();
+  if(!calm&&fxOk())for(const[x,d]of[[.28,.2],[.74,1.5]]){const a=FX.conf,i=Math.floor(((t-d)%3.6)*a.fps);if(t>d&&i<34)g.drawImage(fxI,a.c[i*2],a.c[i*2+1],a.w,a.h,Math.round(VW*x)-a.ox*2,hy+98-a.oy*2,a.w*2,a.h*2)}
 }
 function drawTitle(){const top=Math.round(VH*.46);sky(top);tile(img.dune1,T*5,top-74);tile(img.dune2,T*11,top-42);g.fillStyle='#d5a36c';g.fillRect(0,top,VW,VH);for(let x=0,o=(T*34)%640;x<VW+640;x+=640)g.drawImage(img.track,Math.round(x-o),top);
   FIRST.forEach((c,i)=>{const x=VW*.5-60+(i-1)*84,y=top+40+i*22;g.fillStyle='#5a301c55';g.beginPath();g.ellipse(x+62,y-3,38,7,0,0,7);g.fill();spr(`c_${c}_w${Math.floor(T*8+i*2)%8}`,x,y-ATLAS[`c_${c}_w0`][3]+4)});g.fillStyle='#2b181066';g.fillRect(0,0,VW,VH)}
@@ -1183,7 +1203,7 @@ let xT=0;
 function stepExit(){if(busy||T<xT||ED)return;const W=WORLD[S.map];for(const x of EX[S.map]||[]){const a=x[0]==='e'||x[0]==='w'?S.y:S.x,o={e:S.x>W.w-18&&pl.vx>8,w:S.x<18&&pl.vx<-8,n:S.y<W.top+5&&pl.vy<-8,s:S.y>W.h-12&&pl.vy>8}[x[0]];if(!o||a<x[1]||a>x[2])continue;xT=T+1.6;
     const no=S.lead?`${S.name} وياك. ${S.kid?mf('رده مكانه أول','ردها مكانها أول'):'ردها الشبك أول'}`:ev.tf?'الحرامية في العزبة!':ev.hr?'كمل السباق أول!':ev.fl?'الحيران في الوادي!':S.kid&&S.map==='maghas'&&stp()[0]==='storm'?'الغبار ياي! مب وقت الطلعة':x[3]==='azba'&&S.kid?mf('بوابة حمران مقفلة. بتفتحها يوم يكبر حوارك','بوابة حمران مقفلة. بتفتحها يوم تكبر حوارتك'):x[3]==='azba'&&S.brk?'فترة راحة. حمران تفتح الموسم الياي':quest()==='storm'&&S.map==='azba'?'لم أغراضك قبل الغبار!':'';
     if(no){Snd.bad();toast(no,1900);S.x+=x[0]==='e'?-16:x[0]==='w'?16:0;S.y+=x[0]==='s'?-16:x[0]==='n'?16:0;pl.vx=pl.vy=0;return}goMap(x[3],x[4]);return}}
-async function goMap(to,p){busy=true;const j=joy;const f=$('fade');f.textContent='';f.style.transition='opacity .16s';f.style.opacity=1;await wait(190);S.map=to;S.carry='';ev.ds=ev.lj=ev.wj=null;[S.x,S.y]=p;if(!wild())S.ride=0;reach(to);unstick();snapCam();parts=[];show('azba');hud();save();f.style.opacity=0;await wait(170);f.style.transition='';busy=false;joy=j&&joy===j?j:joy;
+async function goMap(to,p){busy=true;const j=joy;const f=$('fade');f.textContent='';if(calm){f.style.opacity=1;await wait(190)}else await iris(0,200);S.map=to;S.carry='';ev.ds=ev.lj=ev.wj=null;[S.x,S.y]=p;if(!wild())S.ride=0;reach(to);unstick();snapCam();parts=[];show('azba');hud();save();if(calm){f.style.opacity=0;await wait(170)}else await iris(1,220);busy=false;joy=j&&joy===j?j:joy;
   toast(PLACE[to].n,1300);if(!S.seen)S.seen=[];if(!S.seen.includes(to)&&HELLO[to]){S.seen.push(to);save();await wait(250);if(!busy)await say(HELLO[to])}}
 function reach(to){if(to==='old')oldFix();if(to==='maghas'){setFm();refarm();const D=finishWip();if(D)setTimeout(()=>{flash();Snd.win();toast(`زهب: ${D}`,2600)},1500);if(!S.kid&&S.fm.w!==abs()){S.fm.w=abs();if(ALLB.some(g=>!built(g)))litter(12)}if(pend().includes('farm'))focusQ('farm')}LIV.m='';forage()}
 Object.assign(HELLO,{hara:[['me','حارة العزب. سهيل يسار، والصواريخ في النص، وعزبة الأرباب آخر الدرب.'],['me','كل باب هني وراه سالفة. خلني أسلم عليهم.']],barr:[['me','البر. من هني تروح وين ما تبا: ماغص شرق، الواحة غرب، وشبك الجيران جنوب.'],['me','في شي يلمع في الرمل... يبا له حفر.']],waha:[['me','ماي وظل وسط الرمل كله. وفي شيبة يالس عند العريش.']],old:[['me','شبك الجيران. فاضي من قبل ما أنولد.']],khal:[['me','عزبة خلفان. زرع أخضر وبوش شبعانة. وسيارته توصل أي مكان.']]});
@@ -1284,7 +1304,7 @@ function drawLive(D,F,shad,X,Y){
   for(const o of FR){const x=Math.round(o.x),y=Math.round(o.y);D.push([y,()=>{const R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)};R(-9,-1,18,2,'#5a301c40');if(o.k==='hatab'){R(-9,-6,18,4,'#2b1810');R(-8,-5,16,2,'#8a5a34');R(-6,-10,14,4,'#2b1810');R(-5,-9,12,2,'#a87246')}else if(o.k==='hash'){for(const[a,h]of[[-6,8],[-3,11],[0,9],[3,12],[6,7]]){R(a-1,-h,3,h,'#4d4a22');R(a,-h+1,1,h-1,'#b9b26a')}}else if(o.k==='rutab'){for(const[a,b]of[[-6,-4],[-1,-5],[4,-4],[-3,-9],[2,-9]]){R(a-1,b-1,6,6,'#2b1810');R(a,b,4,4,'#b5562e');R(a,b,2,1,'#f0b483')}}else if(o.k==='asal'){R(-6,-13,12,13,'#2b1810');R(-5,-12,10,11,'#d98a32');R(-5,-12,10,3,'#fbeccd');R(-3,-7,3,4,'#f5c06a')}else{R(-7,-7,14,8,'#2b1810');R(-6,-6,12,6,'#d9b48c');R(-4,-6,4,2,'#f1dcbc');R(-10,1,20,1,'#a87246')}const s=(T*1.4+x*.1)%3;if(s<.5){R(5,-15,1,5,'#fff8ec');R(3,-13,5,1,'#fff8ec')}}])}
   for(const r of RELICS)if(r[2]===S.map&&!(S.rl||[]).includes(r[0])&&!(r[2]==='maghas'&&S.kid&&S.fm.day<3)){const[x,y]=r[3],d=Math.hypot(S.x-x,S.y-y);if(d<230){g.fillStyle='#8a5830';g.fillRect(x-8,y-2,16,2);g.fillRect(x-5,y-5,3,2);g.fillRect(x+3,y-4,4,2);const s=(T*1.2+x)%1.6;if(s<.7)D.push([1998,()=>{const h=Math.round(Math.sin(s/.7*3.14)*5);g.fillStyle='#fff8ec';g.fillRect(x-h,y-10,h*2+1,1);g.fillRect(x,y-10-h,1,h*2+1)}]);if(S.dog&&d<170)F('bang',DG.x+4,DG.y-34+Math.round(Math.sin(T*6)*2),0,DG.y+2)}}
   if(S.map==='old'){const lit=S.clock>1100&&(syOpen()&&tl()===TALE[1]||S.sy?.i>1);if(lit){F('lantern',470,300);ev.lit=[470,290]}else ev.lit=null}else ev.lit=null;
-  drawSide(D,F,shad);drawNew(F,shad);drawTf(F,shad);drawHof(F,shad);drawShan(F,shad);drawKsk(F,shad);drawStg(F,shad);
+  drawSide(D,F,shad);drawNew(F,shad);drawTf(F,shad);drawHof(F,shad,(z,f)=>D.push([z,f]));drawShan(F,shad);drawKsk(F,shad);drawStg(F,shad);
   if(ev.gh){F('p_dheif',140,276-Math.round((T-ev.gh)*4));}
   const t=syOpen()&&tl();if(t&&t.map===S.map&&t.at){const ok=(!t.night||S.clock>=1110)&&(!t.day||S.clock<1110);if(t.sp&&ok){shad(t.at[0],t.at[1],14);F(t.sp,...t.at)}if(ok&&!ev.sy)F('bang',t.at[0]+4,t.at[1]-(t.sp?82:44)+Math.round(Math.sin(T*4)*2),0,t.at[1]+1)}
   if(ev.br){shad(410,386,14);F('p_dheif',410,386)}
@@ -1671,7 +1691,7 @@ function stepTf(dt){const e=ev.tf;if(!e||busy)return;e.t+=dt;e.call=Math.max(0,e
     else{const d=Math.hypot(q.x-S.x,q.y-S.y);if(e.t<4)continue;q.P=q.P||route([q.x,q.y],e.o)||[e.o];const p=q.P[0];if(S.dog&&!q.dg&&d>120&&e.t>5){q.dg=1;q.slow=3;DG.x=q.x+18;DG.y=q.y+4;Snd.bark();toast(`${S.dog} مسك طرف ثوبه!`,1300)}q.slow=Math.max(0,(q.slow||0)-dt);if(q.slow>0)continue;if(!p||mv(q,p[0],p[1],d<150?108:44))q.P.shift();if(!q.P.length){q.out=1;e.gone=(e.gone||0)+1}}}
   if(!live&&!e.fin){e.fin=1;const r=e.res;setTimeout(()=>r(e),700)}}
 function tfAct(){const e=ev.tf;if(!e)return null;const q=e.L.filter(q=>!q.out&&q.m!=='flee'&&near2(q.x,q.y,50)).sort((a,b)=>(a.m==='loot')-(b.m==='loot'))[0];
-  if(q)return['امسكه',()=>{const l=q.m==='lead';q.m='flee';q.P=null;q.s0=1;Snd.hay();Snd.ok(3);for(let i=0;i<14;i++)parts.push({k:'s',x:q.x,y:q.y-6,vx:Math.random()*90-45,vy:-30*Math.random(),l:.7,z:3});if(l){e.saved=1;hearts(8);Snd.grunt();toast(mf(`${N_()} ${S.kid?'فلت منه ورد لك':'رد لك'}!`,`${N_()} ${S.kid?'فلتت منه وردت لك':'ردت لك'}!`),1300)}else{e.got++;toast('طاح الكيس من إيده!',1200)}hud()}];
+  if(q)return['امسكه',()=>{const l=q.m==='lead';fxAdd('hit',q.x-8,q.y-14);fxAdd('poof',q.x,q.y+2);q.m='flee';q.P=null;q.s0=1;Snd.hay();Snd.ok(3);for(let i=0;i<14;i++)parts.push({k:'s',x:q.x,y:q.y-6,vx:Math.random()*90-45,vy:-30*Math.random(),l:.7,z:3});if(l){e.saved=1;hearts(8);Snd.grunt();toast(mf(`${N_()} ${S.kid?'فلت منه ورد لك':'رد لك'}!`,`${N_()} ${S.kid?'فلتت منه وردت لك':'ردت لك'}!`),1300)}else{e.got++;toast('طاح الكيس من إيده!',1200)}hud()}];
   if(!e.saved&&!e.lost&&e.t>2&&e.call<=0)return['ازقر',()=>{Snd.call(1);e.cw=5.5-(S.trust>3?.9:0)-(S.trust>6?.6:0);e.call=8;hearts(2);Snd.grunt();toast(mf(`${N_()} سمعك، ووقف!`,`${N_()} سمعتك، ووقفت!`),1000)}];return null}
 function tfQ(){const e=ev.tf,q=e.L.find(q=>q.m==='lead'&&!q.out)||e.L.find(q=>q.m==='loot'&&!q.out);return{id:'tf',any:1,h:84,hide:!q,m:S.map,q:!q?'شردوا!':q.m==='lead'?`الحرامي ساحب ${N_()}! الحقه، ولا ازقر`:'باجي راعي الكيس! الحقه',at:()=>[q?.x??S.x,q?.y??S.y]}}
 async function tfEnd(e){const t=TH(),n=e.L.filter(q=>q.s==='thief2').length,f=S.fm;busy=true;
@@ -1684,7 +1704,7 @@ async function tfEnd(e){const t=TH(),n=e.L.filter(q=>q.s==='thief2').length,f=S.
     const c=await choice('th1','سو فيني اللي تباه.',[mf('اشتغل عندي، واحرسه','اشتغل عندي، واحرسها'),'روح، ولا ترد']);if(!c){t.g=1;like('khalfan',4);await say([['th1','...تعطي الحرامي المفتاح؟'],['me','محد يعرف دروب الحرامية أحسن منك.'],['bean','أنا بحرس اللي يحرس. بس من بعيد.']]);toast('صار عندك حارس ليل. ما بترد الحرامية',2800)}else{S.money+=400;Snd.coin();await say([['th1','ما بنساها لك. وهذي 400 د، أول شي خذته، وآخر شي برده.']])}}
   busy=false;hud();save()}
 function drawTf(F,shad){const e=ev.tf;if(TH().g&&!e&&S.clock>1140&&(S.map==='maghas'||S.map==='azba')&&!S.brk){const p=S.map==='maghas'?[300,694]:[880,600];shad(p[0],p[1],14);F('worker',p[0],p[1]);F('lantern',p[0]+22,p[1]+2)}if(!e)return;
-  for(const q of e.L){if(q.out)continue;shad(q.x,q.y,14);const s=q.v&&Math.sin(T*16)>0;F(q.s+(s?'_r':''),q.x,q.y+2-(q.v?Math.abs(Math.round(Math.sin(T*13)*2)):0),q.f,q.y+2);if(q.m!=='flee')F('bang',q.x+4,q.y-80+Math.round(Math.sin(T*7)*2),0,q.y+3)}
+  for(const q of e.L){if(q.out)continue;shad(q.x,q.y,14);const s=q.v&&Math.sin(T*16)>0;F(q.s+(s?'_r':''),q.x,q.y+2-(q.v?Math.abs(Math.round(Math.sin(T*13)*2)):0),q.f,q.y+2);if(!q.sp&&!busy&&q.m!=='flee'&&fxOk()&&!calm&&near2(q.x,q.y,200)){q.sp=T;fxAdd('ex',0,-40,{f:q});Snd.tap()}if(q.m!=='flee'&&!(T-q.sp<1.4))F('bang',q.x+4,q.y-80+Math.round(Math.sin(T*7)*2),0,q.y+3)}
   const q=e.L.find(q=>q.m==='lead'&&!q.out);if(q){const K=S.kid?[.52,.55,.6,.68,.73][stage()]:1,x=cam.x+(cam.f?-50:50)*K,y=cam.y-78*K;D_line(x,y,q.x,q.y-30)}
   F('lantern',S.x+(pl.flip?-18:18),S.y+2);ev.lit=[S.x,S.y-24]}
 const D_line=(x,y,a,b)=>{g.strokeStyle='#7d4c2d';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo((x+a)/2,Math.max(y,b)+10,a,b);g.stroke()};
@@ -1726,15 +1746,18 @@ function hofRace(){return new Promise(async res=>{S.ride=0;S.en=100;[S.x,S.y]=[3
 function stepHof(dt){const e=ev.hr;if(!e||busy)return;S.en=100;const p=HR[e.i];if(p&&Math.hypot(S.x-p[0],S.y-p[1])<46){e.i++;Snd.ok(e.i);for(let i=0;i<8;i++)parts.push({k:'c',x:p[0],y:p[1]-40,vx:Math.random()*80-40,vy:-60*Math.random(),l:.7})}
   const q=HR[e.k];if(q){e.P=e.P||route([e.x,e.y],q)||[q];const w=e.P[0],a=w[0]-e.x,b=w[1]-e.y,d=Math.hypot(a,b);if(d<4){e.P.shift();if(!e.P.length){e.k++;e.P=null}}else{const v=Math.min(d,126*dt)/d;e.x+=a*v;e.y+=b*v;if(Math.abs(a)>2)e.f=a<0?1:0}}
   if(e.i>=HR.length||e.k>=HR.length){const w=e.i>=HR.length;ev.hr=null;w?Snd.win():Snd.cheer(1,.12);e.res(w)}}
-function drawHof(F,shad){const e=ev.hr,r=Math.sin(T*2)>0?'2':'';if(e){HR.forEach((p,i)=>{if(i>=e.i)F(i===e.i?'flag0':'flag1',p[0],p[1])});shad(e.x,e.y,11);F('hofk_stand'+(Math.sin(T*15)>0?'2':''),e.x,e.y+2-Math.abs(Math.round(Math.sin(T*15)*4)),e.f,e.y+2)}
-  if(!hofOn())return;const[x,y]=HC;F('fire',x,y-14,Math.floor(T*7)%2);ev.lit=[x,y-24];shad(x-46,y-10,14);F('hof_stand'+r,x-46,y-8);if(!e){shad(x+44,y-4,11);F('hofk_stand'+(r?'':'2'),x+44,y-2,1)}}
+function drawHof(F,shad,D_push){const e=ev.hr,r=Math.sin(T*2)>0?'2':'';if(e){HR.forEach((p,i)=>{if(i>=e.i)F(i===e.i?'flag0':'flag1',p[0],p[1])});shad(e.x,e.y,11);F('hofk_stand'+(Math.sin(T*15)>0?'2':''),e.x,e.y+2-Math.abs(Math.round(Math.sin(T*15)*4)),e.f,e.y+2)}
+  const[x,y]=HC;if(!hofOn()){if(hz.s&&S.map==='barr'&&S.clock>=1110){fxAdd('poof',x-46,y-6);fxAdd('poof',x+44,y,{d:.18})}hz.s=0;return}
+  F('fire',x,y-14,Math.floor(T*7)%2);ev.lit=[x,y-24];if(!hz.s){if(!near2(x,y,250)||y-70<view.y)return;hz.s=1;hz.t=T;fxAdd('hof',x-46,y-6,{l:1.7});fxAdd('hof',x+44,y,{l:1.7,d:.25})}
+  const a=calm||!fxOk()?1:clamp((T-hz.t-.7)*2,0,1);if(!a)return;const G=(n,x,b,f)=>D_push(b,()=>{g.globalAlpha=a;foot(n,x,b,f);g.globalAlpha=1});
+  shad(x-46,y-10,14*a);G('hof_stand'+r,x-46,y-8);if(!e){shad(x+44,y-4,11*a);G('hofk_stand'+(r?'':'2'),x+44,y-2,1)}}
 const HOFT=['ها، راعي الريح. الفنيان مكانه.','حوار خلفان كان ضايع أمس. دليناه. لا تقول له.','البر الليلة ساكت. هذا أحسن خبر.','ياهلنا يقلد مشيتك. يثقل على اليمين.'];
 function hofAct(){if(!hofDone()||!hofOn()||ev.hr||ev.sy||!near2(...HC,64))return null;return['قهوة',async()=>{Snd.pour();S.en=100;await say([['hof',HOFT[dayN()%HOFT.length]]]);hud()}]}
 TALK.yaddoh.l.push([()=>hofDone(),'سمعت ضحك ياهل صوب البر أمس. سكرت عيني، ونمت أحسن نومة.']);TALK.bean.l.push([()=>hofDone(),'أنا ما أخاف من بني حوف. أنا بس... أسلم عليهم من بعيد. من بعيد وايد.']);
 function frame(t){
   requestAnimationFrame(frame);if(paused)return;const dt=Math.min(.1,prev?(t-prev)/1000:.016);prev=t;advance(dt);draw()}
 function advance(dt){
-  acc+=dt;while(acc>=1/60){acc-=1/60;const h=1/60;T+=h;stepParts(h);
+  acc+=dt;while(acc>=1/60){acc-=1/60;const h=1/60;T+=h;stepParts(h);stepFx();
     if(mode==='azba'){stepAzba(h);stepEvent(h);stepKid(h);stepFolk(h);stepNP(h);stepLive(h);stepDog(h);stepBirds(h);stepBark(h)}if(mode==='drive')dr+=h;
     if(mode==='race'&&rs.go){const left=RT.len-race.me.p,lead=rank(race)[0],close=left<30&&left>0&&race.run.some(q=>!q.mine&&Math.abs(q.p-race.me.p)<4);stepRace(race,h*(close&&!calm?.45:1),rs.ease);rs.sayT-=h;rx=lerp(rx,rs.ease?14:race.me.boost*-7,.04)}}
   if(mode==='azba'){hud();Snd.amb(S.clock,S.map==='azba'?Math.hypot(S.x-250,S.y-250):S.map==='maghas'&&built('fire')?Math.hypot(S.x-214-off('fire')[0],S.y-300-off('fire')[1]):999,isWet()?1:0)}else Snd.amb(-1,999);
