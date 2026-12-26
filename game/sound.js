@@ -1,19 +1,34 @@
-// كل الأصوات من الكود، ما فيها ملفات
+// المؤثرات كلها من الكود، والموسيقى ملفين من تأليفنا: mus_day وmus_night
 const Snd=(()=>{
   let ac,out,mute=false,nb,drumOn=0,drumT=0,step=0;
-  try{mute=localStorage.getItem('azbati.mute')==='1'}catch(e){}
+  // الموسيقى: لحن للنهار ولحن لليل. كل لحن ينعاد مرتين وبعدها هدوء، عشان ما يمل
+  const MUS={day:{len:58.53659375,v:.17},night:{len:42.85715625,v:.13}},PAD=.5,REST=30;
+  let musOff=false,cur=null,want=null,restT=0;
+  try{mute=localStorage.getItem('azbati.mute')==='1';musOff=localStorage.getItem('azbati.nomusic')==='1'}catch(e){}
+  function load(k){const m=MUS[k];if(m.buf||m.busy||m.fail>2)return;m.busy=true;
+    fetch('mus_'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,n)=>ac.decodeAudioData(a,y,n))).then(b=>{m.buf=b}).catch(()=>{m.fail=(m.fail||0)+1}).then(()=>{m.busy=false})}
+  function stopMus(f){if(!cur)return;const t=ac.currentTime,g=cur.g.gain;g.cancelScheduledValues(t);g.setTargetAtTime(0,t,f/4);cur.s.stop(t+f*1.5);cur=null}
+  function mus(k){if(!ac||ac.state!=='running')return;if(mute||musOff)k=null;const t=ac.currentTime;
+    if(k!==want){want=k;restT=0;stopMus(k?2.5:.8)}
+    if(!k)return;
+    if(cur){if(t>cur.end){stopMus(3);restT=t+REST}return}
+    if(t<restT)return;const m=MUS[k];if(!m.buf)return load(k);
+    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=m.buf;s.loop=true;s.loopStart=PAD;s.loopEnd=PAD+m.len;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(m.v,t+1.2);s.connect(g);g.connect(out);s.start(t,PAD);cur={s,g,end:t+m.len*2-1}}
   function on(){
     if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();out=ac.createGain();out.gain.value=mute?0:.7;
       const c=ac.createDynamicsCompressor();out.connect(c);c.connect(ac.destination);
       nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;wind()}
-    if(ac.state==='suspended')ac.resume().catch(()=>{});
+    if(ac.state!=='running')ac.resume().catch(()=>{});
   }
   const env=(g,t,a,v,d)=>{g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
   function tone(f,d=.12,v=.2,type='square',when=0,to){if(!ac)return;const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);env(g,t,.005,v,d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)}
   function noise(d=.1,v=.2,f=1200,q=1,when=0,type='bandpass',to){if(!ac)return;const t=ac.currentTime+when,s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;s.loop=true;b.type=type;b.frequency.setValueAtTime(f,t);if(to)b.frequency.exponentialRampToValueAtTime(to,t+d);b.Q.value=q;env(g,t,.008,v,d);s.connect(b);b.connect(g);g.connect(out);s.start(t,Math.random());s.stop(t+d+.05)}
   function wind(){const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();s.buffer=nb;s.loop=true;b.type='lowpass';b.frequency.value=320;g.gain.value=.05;l.frequency.value=.11;lg.gain.value=.025;l.connect(lg);lg.connect(g.gain);s.connect(b);b.connect(g);g.connect(out);s.start();l.start()}
   const doum=(w=0,v=.5)=>{tone(120,.24,v,'sine',w,48);noise(.03,v*.3,400,1,w)},tak=(w=0,v=.16)=>noise(.05,v,2600,2.5,w);
-  return{on,get muted(){return mute},
+  return{on,mus,get muted(){return mute},get musicOff(){return musOff},
+    toggleMusic(){on();musOff=!musOff;try{localStorage.setItem('azbati.nomusic',musOff?'1':'0')}catch(e){}return musOff},
+    // الموسيقى ما تكمل والشاشة مسكرة
+    sleep(v){if(ac)(v?ac.suspend():ac.resume()).catch(()=>{})},
     toggle(){on();mute=!mute;if(out)out.gain.value=mute?0:.7;try{localStorage.setItem('azbati.mute',mute?'1':'0')}catch(e){}return mute},
     stepS(sand=1){sand?noise(.09,.05+Math.random()*.025,1500+Math.random()*900,.8,0,'bandpass',600):noise(.035,.08,900+Math.random()*200,1.4)},
     slosh(){noise(.14,.045,500+Math.random()*250,5,0,'bandpass',950)},clank(){tone(1180,.16,.05,'triangle');tone(1730,.12,.03,'sine',.01)},coin(){tone(980,.07,.1);tone(1470,.18,.1,'square',.06)},
