@@ -1,4 +1,4 @@
-// المؤثرات كلها من الكود، والموسيقى ملفين من تأليفنا: mus_day وmus_night
+// المؤثرات من الكود، والموسيقى من تأليفنا (mus_day وmus_night)، وصوت المعلق ويدّوه من ElevenLabs (vo وtale)
 const Snd=(()=>{
   let ac,out,mute=false,nb,drumOn=0,drumT=0,step=0;
   // الموسيقى: لحن للنهار ولحن لليل. كل لحن ينعاد مرتين وبعدها هدوء، عشان ما يمل
@@ -14,6 +14,12 @@ const Snd=(()=>{
     if(cur){if(t>cur.end){stopMus(3);restT=t+REST}return}
     if(t<restT)return;const m=MUS[k];if(!m.buf)return load(k);
     const s=ac.createBufferSource(),g=ac.createGain();s.buffer=m.buf;s.loop=true;s.loopStart=PAD;s.loopEnd=PAD+m.len;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(m.v,t+1.2);s.connect(g);g.connect(out);s.start(t,PAD);cur={s,g,end:t+m.len*2-1}}
+  // المعلق ويدّوه ومؤثرات مسجلة (ElevenLabs). كل ملف فيه مقاطع ورا بعض، وما ينزل إلا يوم نحتاجه
+  const CLIP={vo:{go:[0.05,2.404],lead:[2.604,3.256],come:[6.01,2.167],pass:[8.327,1.816],neck:[10.293,1.972],half:[12.416,1.166],m300:[13.731,1.693],last:[15.528,3.095],tired:[18.773,2.269],watch:[21.192,2.133],beat:[23.475,1.741],stick:[25.366,1.75],sword:[27.266,2.231],quaa:[29.648,2.195],win:[31.963,3.832],swordw:[35.946,2.834],fest:[38.93,2.743],final:[41.823,2.367],good:[44.34,2.052],end:[46.542,3.347],scream:[50.01,8.9],roar:[59.06,12.0],hooves:[71.21,6.0],camel:[77.36,3.6],crowd:[81.11,9.8]},
+    tale:{duwais:[0.05,7.49],qayla:[7.69,6.917],rijl:[14.757,5.496],ghoul:[20.403,4.913],hailan:[25.466,5.006],darya:[30.622,5.148],drag:[35.893,8],hit:[44.043,3.6],night:[47.793,24.5]}},BK={};let vEnd=0,vSrc=null,lp=null,rl=null;
+  function bank(f){const b=BK[f]=BK[f]||{};if(!ac||b.buf||b.busy||b.fail>2)return b;b.busy=true;
+    fetch(f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,n)=>ac.decodeAudioData(a,y,n))).then(x=>{b.buf=x}).catch(()=>{b.fail=(b.fail||0)+1}).then(()=>{b.busy=false});return b}
+  function clip(f,k,v=1,loop){const c=CLIP[f][k],b=bank(f);if(!c||!b.buf||mute||ac.state!=='running')return null;const t=ac.currentTime,s=ac.createBufferSource(),g=ac.createGain();s.buffer=b.buf;g.gain.setValueAtTime(loop?0.0001:v,t);if(loop){s.loop=true;s.loopStart=c[0]+.1;s.loopEnd=c[0]+c[1]-.1;g.gain.linearRampToValueAtTime(v,t+2)}s.connect(g);g.connect(out);loop?s.start(t,c[0]+.1):s.start(t,c[0],c[1]);return{s,g,d:c[1]}}
   function on(){
     if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();out=ac.createGain();out.gain.value=mute?0:.7;
       const c=ac.createDynamicsCompressor();out.connect(c);c.connect(ac.destination);
@@ -25,7 +31,19 @@ const Snd=(()=>{
   function noise(d=.1,v=.2,f=1200,q=1,when=0,type='bandpass',to){if(!ac)return;const t=ac.currentTime+when,s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;s.loop=true;b.type=type;b.frequency.setValueAtTime(f,t);if(to)b.frequency.exponentialRampToValueAtTime(to,t+d);b.Q.value=q;env(g,t,.008,v,d);s.connect(b);b.connect(g);g.connect(out);s.start(t,Math.random());s.stop(t+d+.05)}
   function wind(){const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();s.buffer=nb;s.loop=true;b.type='lowpass';b.frequency.value=320;g.gain.value=.05;l.frequency.value=.11;lg.gain.value=.025;l.connect(lg);lg.connect(g.gain);s.connect(b);b.connect(g);g.connect(out);s.start();l.start()}
   const doum=(w=0,v=.5)=>{tone(120,.24,v,'sine',w,48);noise(.03,v*.3,400,1,w)},tak=(w=0,v=.16)=>noise(.05,v,2600,2.5,w);
-  return{on,mus,get muted(){return mute},get musicOff(){return musOff},
+  return{on,mus,
+    load(f){on();bank(f)},
+    // المعلق ما يقطع كلامه إلا للشي الكبير
+    say(k,big,f='vo'){if(!ac)return 0;const t=ac.currentTime;if(!big&&t<vEnd+.25)return 0;const c=clip(f,k,1.35);if(!c)return 0;if(vSrc)try{vSrc.g.gain.setTargetAtTime(0,t,.03);vSrc.s.stop(t+.15)}catch(e){}vSrc=c;vEnd=t+c.d;return c.d},
+    hush(){if(vSrc)try{vSrc.g.gain.setTargetAtTime(0,ac.currentTime,.08);vSrc.s.stop(ac.currentTime+.4)}catch(e){}vSrc=null;vEnd=0},
+    fx(k,v=1){return!!clip('tale',k,v)},
+    loop(k,v=.8){this.unloop();lp=clip('tale',k,v,true)},unloop(){if(!lp)return;try{lp.g.gain.cancelScheduledValues(ac.currentTime);lp.g.gain.setTargetAtTime(0,ac.currentTime,.5);lp.s.stop(ac.currentTime+2)}catch(e){}lp=null},
+    // جو الميدان: المنصة والخفاف، يعلون كل ما قرب الخط
+    crowd(k,h=0){if(!ac)return;if(k<0){for(const q of rl||[])try{q.g.gain.cancelScheduledValues(ac.currentTime);q.g.gain.setTargetAtTime(0,ac.currentTime,.7);q.s.stop(ac.currentTime+3)}catch(e){}rl=null;return}
+      if(!rl){const a=clip('vo','roar',.0001,true),b=clip('vo','hooves',.0001,true);if(!a||!b)return;rl=[a,b];for(const q of rl)q.g.gain.cancelScheduledValues(ac.currentTime)}
+      const t=ac.currentTime,D=vEnd>t?.7:1;rl[0].g.gain.setTargetAtTime((.1+.6*k)*D,t,.25);rl[1].g.gain.setTargetAtTime(h,t,.2)},
+    scream(v=.75){return!!clip('vo','scream',v)},
+    get muted(){return mute},get musicOff(){return musOff},
     toggleMusic(){on();musOff=!musOff;try{localStorage.setItem('azbati.nomusic',musOff?'1':'0')}catch(e){}return musOff},
     // الموسيقى ما تكمل والشاشة مسكرة
     wake(){if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},
@@ -39,10 +57,10 @@ const Snd=(()=>{
     bad(){tone(150,.18,.16,'sawtooth',0,90)},water(d=.5){noise(d,.09,2400,.7);for(let i=0;i<d*16;i++){const f=320+Math.random()*500+i*18;tone(f,.05,.045,'sine',i/16,f*1.7)}},
     hay(){for(let i=0;i<4;i++)noise(.08,.14,2200,1,i*.09)},pour(){for(let i=0;i<8;i++)tone(500+i*50+Math.random()*30,.06,.05,'sine',i*.07)},
     stamp(){tone(90,.2,.6,'sine',0,40);noise(.08,.4,300,1)},engine(d=4){if(!ac)return;for(let i=0;i<d*9;i++)tone(52+Math.random()*5,.12,.13,'sawtooth',i/9)},
-    grunt(){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(92,t);o.frequency.linearRampToValueAtTime(128,t+.25);o.frequency.linearRampToValueAtTime(74,t+.95);l.frequency.value=23;lg.gain.value=16;l.connect(lg);lg.connect(o.frequency);
+    grunt(){if(!ac)return;if(BK.vo?.buf&&Math.random()<.6&&clip('vo','camel',.7))return;const t=ac.currentTime,o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(92,t);o.frequency.linearRampToValueAtTime(128,t+.25);o.frequency.linearRampToValueAtTime(74,t+.95);l.frequency.value=23;lg.gain.value=16;l.connect(lg);lg.connect(o.frequency);
       g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.34,t+.12);g.gain.setValueAtTime(.3,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+1);for(const[f,q,v]of[[430,5,.7],[880,7,.4],[2100,6,.12]]){const b=ac.createBiquadFilter(),x=ac.createGain();b.type='bandpass';b.frequency.value=f;b.Q.value=q;x.gain.value=v;o.connect(b);b.connect(x);x.connect(g)}g.connect(out);o.start(t);l.start(t);o.stop(t+1.05);l.stop(t+1.05)},
     call(ok){noise(.16,.24,ok?1500:800,3,0,'bandpass',ok?2600:500);tone(ok?620:260,.13,.12,'triangle',0,ok?900:180)},whip(){noise(.12,.4,3200,1,0,'highpass')},
-    cheer(d=2,v=.2){noise(d,v,1000,.6);noise(d,v*.6,2200,1,.1)},horn(){tone(392,.5,.2,'sawtooth');tone(587,.6,.16,'sawtooth',.05)},
+    cheer(d=2,v=.2){if(d>2.5&&clip('vo','crowd',.9))return;noise(d,v,1000,.6);noise(d,v*.6,2200,1,.1)},horn(){tone(392,.5,.2,'sawtooth');tone(587,.6,.16,'sawtooth',.05)},
     win(){const m=[0,0,7,5,4,5,7,12];m.forEach((n,i)=>{tone(330*2**(n/12),.2,.17,'square',i*.15);tone(165*2**(n/12),.2,.14,'triangle',i*.15)});for(let i=0;i<8;i++){doum(i*.3,.45);tak(i*.3+.15,.2);tak(i*.3+.22,.14)}for(let i=0;i<22;i++)tone(i%2?1250:1050,.05,.04,'sine',1.3+i*.05)},
     lose(){[7,5,4,0].forEach((n,i)=>tone(262*2**(n/12),.26,.13,'triangle',i*.22))},
     // صوت كل شخصية: همهمة قصيرة بطبقته

@@ -230,3 +230,9 @@ button:focus-visible{outline:3px solid #fff8ec;outline-offset:3px}
 .stm{padding:8px 2px}.stm b{font-size:21px}#modal:not([hidden])~#toast{top:6px}.sheet .prize,.sheet .rarew{border-radius:8px}
 .cards+.hrow{margin-top:10px}.sheet .card.paper+.card.paper{margin-top:8px}
 body:has(#modal:not([hidden])) :is(#hud,#tools,#mini,#stick,#act),body:has(#mnu:not([hidden])) :is(#hud,#tools,#mini,#stick,#act){opacity:0}#hud,#tools,#mini,#act{transition:opacity .2s}
+
+/* الشعار والمنافسين وآخر الأمتار */
+.emw{display:flex;gap:14px;align-items:flex-start}.emw>div:last-child{flex:1;min-width:0}.emw p{margin:6px 0 4px;font-size:14px}.emp{position:sticky;top:0;display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}#emB{width:96px;height:96px;image-rendering:pixelated}#emR{width:165px;height:126px;image-rendering:pixelated}.emr{display:flex;flex-wrap:wrap;gap:6px}.card.em{width:46px;height:46px;min-height:0;padding:4px;display:grid;place-items:center}.card.em canvas{width:34px;height:34px;image-rendering:pixelated}.card.em i{width:28px;height:28px;border-radius:50%;border:1px solid #fff8ec80}
+.lu{grid-template-columns:repeat(6,1fr)!important}.lu .card{position:relative;padding:6px 4px;text-align:center;min-width:0}.lu canvas{width:100%;max-width:110px;height:auto;image-rendering:pixelated;display:block;margin:auto}.lu b{display:block;font-size:16px}.lu small{display:block;font-size:12px;line-height:1.35}.lu em{font-style:normal;font-size:12px;background:#a83c28;border-radius:8px;padding:0 7px;display:inline-block;margin-top:3px}
+#rTags{position:absolute;inset:0;pointer-events:none;overflow:hidden}#rTags span{position:absolute;left:0;top:0;font-size:12px;line-height:1;padding:3px 7px 4px;border-radius:8px;background:#24130ba8;white-space:nowrap}#rTags .ld{background:#a83c28d0}
+#rEm{width:34px;height:34px;image-rendering:pixelated;float:right;margin-left:6px}
