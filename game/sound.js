@@ -28,6 +28,7 @@ const Snd=(()=>{
   return{on,mus,get muted(){return mute},get musicOff(){return musOff},
     toggleMusic(){on();musOff=!musOff;try{localStorage.setItem('azbati.nomusic',musOff?'1':'0')}catch(e){}return musOff},
     // الموسيقى ما تكمل والشاشة مسكرة
+    wake(){if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},
     sleep(v){if(ac)(v?ac.suspend():ac.resume()).catch(()=>{})},
     toggle(){on();mute=!mute;if(out)out.gain.value=mute?0:.7;try{localStorage.setItem('azbati.mute',mute?'1':'0')}catch(e){}return mute},
     stepS(sand=1){sand?noise(.09,.05+Math.random()*.025,1500+Math.random()*900,.8,0,'bandpass',600):noise(.035,.08,900+Math.random()*200,1.4)},
