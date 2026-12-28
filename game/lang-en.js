@@ -4223,5 +4223,10 @@ window.LANG_D={
 "هلا بك! ذلولك تستاهل الزين.": "Hello! Your camel deserves the best.",
 "جربها عليها قبل ما تشتري. ما نستعيل.": "Try it on her before you buy. No rush.",
 "شفت سباقك! الفايزة ما تمشي بدون كشخة.": "I saw your race! A winner doesn't walk around undressed.",
-"لون يديد يغيّر المزاج.": "A new colour lifts the mood."
+"لون يديد يغيّر المزاج.": "A new colour lifts the mood.",
+"الشاشة": "Screen",
+"بالعرض": "Landscape",
+"بالطول": "Portrait",
+"بالعرض أوسع وأحلى للسباق. بالطول تلعبها بإيد وحدة.": "Landscape is wider and better for racing. Portrait lets you play one-handed.",
+"ملء الشاشة": "Full screen"
 };
