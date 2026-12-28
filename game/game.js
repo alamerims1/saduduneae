@@ -378,8 +378,12 @@ function onCall(e){e.preventDefault();if(!rs.go||race.me.fin)return;Snd.on();con
   if(ok&&race.combo>=3)$('hint').textContent='على الإيقاع ×'+race.combo;else if(!ok)$('hint').textContent=race.good<4?'ترياها لين توصل الحلقة':''}
 $('bCall').addEventListener('pointerdown',onCall);
 $('bStick').addEventListener('pointerdown',e=>{e.preventDefault();if(!rs.go||!stick(race))return;Snd.whip();$('hint').textContent=race.sticks===1?'راح بونس البطان':'خف عليها!';S.trust=Math.max(0,S.trust-1);line(`العصا! ${S.name} تحركت!`,1.5)});
+// الآيفون يرد الصوت بعد مكالمة أو قفل الشاشة يوم يرتفع الصبع، مب يوم ينزل
+addEventListener('pointerup',()=>Snd.wake(),true);
 const ez=v=>e=>{e.preventDefault();rs.ease=v;$('bEase').classList.toggle('on',v)};
 $('bEase').addEventListener('pointerdown',ez(true));for(const k of['pointerup','pointercancel','pointerleave'])$('bEase').addEventListener(k,ez(false));
+// النتيجة انحسبت: لو تسكرت اللعبة قبل ما ياخذ الجايزة، يرد العزبة وما ينعاد السباق
+function raceHome(){S.quest=QI('home');S.clock=1160;S.x=700;S.y=600;S.carry='';S.map='azba'}
 async function finish(){
   rs.over=true;rs.go=false;rs.ease=false;Snd.drums(false);const pos=rank(race).indexOf(race.me)+1,clean=race.sticks===0;$('rBtns').hidden=true;$('hint').textContent='';if(await dopeTest(pos))return;
   const K=race.kind,PT=[0,100,60,40,20,20,5],ord=rank(race),mul=K==='week'?1:2;ord.forEach((q,i)=>{if(q.mine)S.pts+=PT[i+1]*mul;else S.table[q.name]=(S.table[q.name]||0)+PT[i+1]*mul});
@@ -389,7 +393,7 @@ async function finish(){
   if(pos===1){S.wins++;line(K==='final'?`السيف! السيف لراعي ${S.name}! رد السيف لعزبته!`:`${S.name}! ${S.name}! الناموس! الناموس لراعي ${S.name}!`,9);Snd.cheer(4,.3);flash();await wait(900);const d=await fade('',50);mode='win';show('');rs.t0=T;rs.sword=K==='final';parts=[];Snd.win();await d();flash();Feel.hit('large');
     await wait(900);if(clean){toast('العصا في البطان! دبل ناموس',2000);Snd.ok(5);await wait(1400);if(!S.pages.includes('batan'))S.pages.push('batan')}learn('saffron');await wait(900)}
   else{line(pos<4?`المركز ${pos}! ${S.name} ما قصرت!`:`خلص المركاض! ${rank(race)[0].name} الأولى!`,5);pos<4?Snd.cheer(2,.2):Snd.lose();await wait(1300)}
-  S.rep+=base;S.money+=cash;if(K==='final')await finale(pos);save();reward(pos,base,cash,clean);
+  S.rep+=base;S.money+=cash;if(K==='final')await finale(pos);raceHome();save();reward(pos,base,cash,clean);
 }
 function why(pos){const r=race,acc=r.calls?r.good/r.calls:0,w=[];if(r.calls<12)w.push('ما زقرت عليها وايد. ازقر أكثر على الإيقاع.');else if(acc<.55)w.push('الزقر كان برا الإيقاع. ترياها لين الحلقة توصل الزر.');if(r.me.st<5)w.push('خلص نفَسها قبل الخط. هدّها شوي في النص.');if(S.dg<-1.4)w.push('العلف ثقّلها. زيد الجت المرة الياية.');if(r.me.st>45)w.push('تم عندها نفَس وايد. كان تقدر تدفعها أكثر.');return w[0]||'قريبة وايد! المرة الياية لك.'}
 // كل مركز له جايزته الثابتة. المهرجان دبل، والختامي له رموزه
@@ -410,7 +414,7 @@ function reward(pos,base,cash,clean){
   const R=[['فلوس','500 د زيادة',()=>S.money+=500],['عدة','نفَسها أطول',()=>S.gear=Math.min(4,S.gear+1)],['خبرة','الإيقاع أسهل عليك',()=>S.exp=Math.min(5,S.exp+1)]],one=pos===1;
   const m=modal(`<div class="sheet"><h2>${race.kind==='final'&&one?'السيف لك!':one?'الناموس لك!':'المركز '+ORD[pos]}</h2><p>${one?(clean?'فازت والعصا في البطان. السمعة دبل.':'فازت، بس العصا تحركت. المرة الياية خلها في البطان.'):why(pos)}</p>${prizeTable(race.kind,pos)}${race.cat?`<p class="tick">شوط ${catT()}، ومطيتك منهم: +${race.cat} د</p>`:''}${race.won?'<p class="tick">والتحدي عليك: +200 د</p>':''}${one&&cur()?.dam?'<p class="tick">وهذا إنتاج عزبتك! ربيته حوار، واليوم فاز.</p>':''}${race.newCard?'<p class="tick">بطاقة الختامي انكتبت باسم '+S.name+'!</p>':''}${one?`<p>هدية الأول، اختار وحدة:</p><div class="cards three">${R.map((r,i)=>`<button class="card" data-i="${i}">${r[0]}<small>${r[1]}</small></button>`).join('')}</div>`:'<button class="go" data-i="0">خذتها</button>'}</div>`);
   m.querySelectorAll('[data-i]').forEach(b=>tapOn(b,async()=>{if(m.dataset.done)return;m.dataset.done=1;b.classList.add('sel');if(one)R[b.dataset.i][2]();Snd.ok(5);await wait(250);delete m.dataset.done;closeModal();busy=true;
-    S.quest=QUESTS.findIndex(q=>q.id==='home');S.clock=1160;S.x=700;S.y=600;cam.x=680;cam.y=300;cam.state='idle';S.carry='';S.map='azba';snapCam();save();const d=await fade('رديتوا العزبة',500);mode='azba';race=null;parts=[];show('azba');hud();await d();busy=false}));
+    raceHome();cam.x=680;cam.y=300;cam.state='idle';snapCam();save();const d=await fade('رديتوا العزبة',500);mode='azba';race=null;parts=[];show('azba');hud();await d();busy=false}));
 }
 async function finale(pos){
   if(S.season>1){if(pos===1)await say([['arbab','مرة ثانية؟ بديت أشك إن الريح ما راحت من هني.']]);return}
@@ -456,7 +460,7 @@ async function sleep(){
   else modal(`<div class="sheet"><h2>خلص الأسبوع ${S.week}</h2><p>المركاض: ${!S.last?'ما ركضنا، وارتاحت المطية':S.last===1?'الناموس':'المركز '+S.last} · نقاطك: ${S.pts}<br>فلوسك: ${S.money} د · الدين: ${S.debt} د</p><p>${S.week===3?(S.pts>=100?'باجر المهرجان، ونقاطك تدخلك!':`يبالك 100 نقطة للمهرجان وعندك ${S.pts}.`):S.week===6?(S.pts>=200?'المهرجان الثاني باجر، ونقاطك تدخلك!':`المهرجان الثاني يبا 200 نقطة وعندك ${S.pts}.`):S.week===7?(S.card?'الأسبوع الياي الختامي.':'بدون بطاقة، بس الموسم الياي ياي.'):S.week<3?`باجي ${4-S.week} أسابيع على المهرجان.`:'كل نقطة تقربك من الختامي.'}</p>${tease()}<button class="go" id="nx">الأسبوع الياي</button></div>`);
   await d();
   tapOn($('nx'),()=>{if(end){closeModal();S.quest=QUESTS.length;startBreak();return}nextWeek()})}
-function nextWeek(end=false){const k={};for(const f of['coat','name','money','rep','exp','gear','trust','pages','best','wins','last','inv','own','fuel','seen','debt','pts','table','card','season','swords','sym','log','letters','help','refused','gift','herd','act','nid','sex','farm','lg','bred','bredN','mix','sold','worker','wAsk','album','albumP','fSeen','elder','fm','rel','thx','mem','hd','tp','xp','pk','dog','dgd','dgn','nw','nwn','fol','sy','rl','jb','oldB','ds','k0','rdn','rd','ss','well3','fine','dq','dpn','shn','kc','kw','kv','th','we','kl','dl','cf','sl','sat','hz','kn','knD','krt','lns','nks','myl','br','aw','bsh','krS'])k[f]=S[f];
+function nextWeek(end=false){const k={};for(const f of['coat','name','money','rep','exp','gear','trust','pages','best','wins','last','inv','own','fuel','seen','debt','pts','table','card','season','swords','sym','log','letters','help','refused','gift','herd','act','nid','sex','farm','lg','bred','bredN','mix','sold','worker','wAsk','album','albumP','fSeen','elder','fm','rel','thx','mem','hd','tp','xp','pk','dog','dgd','dgn','nw','nwn','fol','sy','rl','jb','oldB','ds','k0','rdn','rd','ss','well3','fine','dq','dpn','shn','kc','kw','kv','th','we','kl','dl','cf','sl','sat','hz','kn','knD','krt','lns','nks','myl','br','aw','bsh','krS','sh','shz'])k[f]=S[f];
     if(end)Object.assign(k,{season:S.season+1,pts:0,table:{},card:false,lg:null});const esc=!!S.iss.fence;S=Object.assign(fresh(),k,{week:end?1:S.week+1,esc});unlock();newIssues();newGuest();for(const[k,a]of tasks())if(!ready(a)&&abs()-a.s>=3){const q=RL(k);q.a=null;q.i++;q.fail=1;q.p=Math.max(0,q.p-8)}cam.x=680;cam.y=300;cam.state='idle';closeModal();save();hud();toast(end?`الموسم ${S.season}`:S.esc?'الشبك المكسور انفتح! المطية طلعت':'صباح الخير');
 }
 function book(){if(busy)return;saw();const L=Object.keys(LINEAGE),full=L.every(k=>S.album.includes(k));if(full&&!S.albumP){S.albumP=true;S.money+=3000;Snd.win();hud();save()}
@@ -857,7 +861,7 @@ async function choose(){
   const coat=pick(FIRST),sire=pick(FIRST.filter(k=>k!==coat));S=fresh();Object.assign(S,{t0:CL.st==='slow'||CL.st==='wait'?1:0,coat,kid:1,fm:newFm(),map:'maghas',clock:385,en:100,farm:true,fSeen:true});refarm();for(const[k,n]of[['wood',15],['bush',10],['rock',6],['iron',9]])for(let i=0;i<n;i++)spawn(k);
   addCam({coat,name:'السحابة',cow:true,keep:true,sp:6.4,st:6.6,preg:{coat:sire,name:'بعير جدّك',sp:6.5,st:6.5,due:0}});await scenes(INTRO2());save();start(true);
 }
-async function start(first){firstCam();unlock();if(S.kid){[S.x,S.y]=first?[262,560]:[262,430];cam.path=[]}else if(S.brk){[S.x,S.y]=[262,690]}else S.map='azba';closeModal();busy=true;const d=await fade(first?'ماغص · الصبح':'',first?900:200);[cam.x,cam.y]=S.kid?HOME():[680,300];cam.state='idle';parts=[];snapCam();mode='azba';show('azba');hud();await d();busy=false;if(S.kid){if(first)await say([['bean','صباح الخير! حرك إبهامك على يسار الشاشة عشان تمشي.']]);stepping=true;await settleStep();stepping=false}}
+async function start(first){firstCam();unlock();if(S.kid){[S.x,S.y]=first?[262,560]:[262,430];cam.path=[]}else if(S.brk){[S.x,S.y]=[262,690]}else S.map='azba';navigator.storage?.persist?.().catch(()=>{});closeModal();busy=true;const d=await fade(first?'ماغص · الصبح':'',first?900:200);[cam.x,cam.y]=S.kid?HOME():[680,300];cam.state='idle';parts=[];snapCam();mode='azba';show('azba');hud();await d();busy=false;if(S.kid){if(first)await say([['bean','صباح الخير! حرك إبهامك على يسار الشاشة عشان تمشي.']]);stepping=true;await settleStep();stepping=false}}
 // ---------- التحكم
 const keys={};
 function joyEnd(){joy=null;const k=$('stick');k.style.cssText='';k.firstElementChild.style.transform='';}
@@ -1826,7 +1830,7 @@ function advance(dt){
 }
 function draw(){placeArrow();placeBark();({azba:drawAzba,race:drawRace,drive:drawDrive,win(){g.save();g.translate(Feel.x,Feel.y);drawWin();g.restore()},scene:drawScene,title:drawTitle})[mode]?.()}
 async function boot(){
-  size();await Promise.all([...['atlas','azba','m_wagan','m_wagan_a','m_souq','m_souq_a','m_vets','m_vets_a','m_maghas','m_maghas_a',...['hara','barr','waha','old','khal','karin'].flatMap(k=>['m_'+k,'m_'+k+'_a']),'signs','icons','sky','dune1','dune2','track','rail'].map(n=>new Promise((r,j)=>{const i=new Image();i.onload=()=>{img[n]=i;r()};i.onerror=j;i.src=n+'.png'})),document.fonts?.load('22px Handjet').catch(()=>{})]);
+  size();await Promise.all([...['atlas','azba','m_wagan','m_wagan_a','m_souq','m_souq_a','m_vets','m_vets_a','m_maghas','m_maghas_a',...['hara','barr','waha','old','khal','karin'].flatMap(k=>['m_'+k,'m_'+k+'_a']),'signs','icons','sky','dune1','dune2','track','rail'].map(n=>new Promise((r,j)=>{let k=0;const go=()=>{const i=new Image();i.onload=()=>{img[n]=i;r()};i.onerror=()=>++k>3?j():setTimeout(go,700*k);i.src=n+'.png'+(k?'?'+k:'')};go()})),document.fonts?.load('22px Handjet').catch(()=>{})]);
   // إذا الجهاز ما وصل حروف خط البكسل، نرجع لخط الجهاز بدل الحروف المقطعة
   g.font='40px Handjet';if(g.measureText('بب').width>g.measureText('ب').width*1.9)document.documentElement.classList.add('plain');
   mkShan();mkKiosk();mkStage();cloudStart();title();if(window.RSTAGE)shwMenu(1);if(cheat)toast('حد غير حفظ اللعبة من برا. ردينا لآخر حفظ سليم',3600);requestAnimationFrame(frame);
@@ -1970,5 +1974,5 @@ function drawKarin(F,shad){if(S.map!=='karin')return;const k=KWK()+'.'+(S.sold||
   if(!calm&&Math.random()<.05)parts.push({k:'s',x:236,y:318,vx:4,vy:-12,l:1.6,z:3})}
 // أشواط المحليات والمهجنات: جايزة زيادة إذا مطيتك من نوع الشوط
 const catW=()=>({2:'محلية',3:'مهجنة',5:'محلية',6:'مهجنة'})[S.week]||'',catT=()=>catW()==='محلية'?'المحليات':'المهجنات',catHit=()=>{const c=cur();return catW()&&c&&(bloodN(c)===catW()||catW()==='مهجنة'&&bloodN(c)==='سودانية')};
-boot().catch(()=>{$('fade').textContent='ما انفتحت الرسومات. حدث الصفحة.';$('fade').style.opacity=1});
+boot().catch(()=>{const f=$('fade'),b=document.createElement('button');f.textContent='ما انفتحت الرسومات. شيك على النت.';b.className='go';b.textContent='جرب مرة ثانية';b.onclick=()=>location.reload();f.append(b);f.style.opacity=1;f.style.pointerEvents='auto'});
 }
