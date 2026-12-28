@@ -782,7 +782,7 @@ function open(){const W=60,H=62,ok=new Uint8Array(W*H),f=(i,j)=>!hit(i*16+8,j*16
 function edDown(e){Snd.on();const[x,y]=wpt(e),s=edHit(x,y);ED.id=e.pointerId;ED.sel=s;if(s){Snd.tap();ED.drag={p0:pos(s),x,y}}else ED.pan={x:EXX(e),y:EY(e),vx:view.x,vy:view.y};edBar()}
 function edMove(e){if(e.pointerId!==ED.id)return;const u=scale/dpr;if(ED.drag){const[x,y]=wpt(e),d=ED.drag,q=v=>Math.round(v/4)*4;ED.cx=EXX(e);ED.cy=EY(e);put(ED.sel,[d.p0[0]+q(x-d.x),d.p0[1]+q(y-d.y)]);ED.ok=fits(ED.sel)}else if(ED.pan){const W=WORLD.maghas;view.x=clamp(ED.pan.vx-(EXX(e)-ED.pan.x)/u,Math.min(0,W.w-VW),Math.max(0,W.w-VW));view.y=clamp(ED.pan.vy-(EY(e)-ED.pan.y)/u,Math.min(0,W.h-VH),Math.max(0,W.h-VH)+70)}}
 function edUp(e){if(e.pointerId!==ED.id)return;if(ED.drag){if(fits(ED.sel)){Snd.ok(1);save()}else{Snd.bad();put(ED.sel,ED.drag.p0);toast('ما يصير هني، يسد الدرب ولا فوق غرض',1300)}}ED.drag=ED.pan=null;ED.ok=true}
-function edAdd(){const R=S.fm.res,m=modal(`<div class="sheet"><h2>زيّن عزبتك</h2><p>عندك: ${RK.map(k=>`${RES[k]} ${R[k]}`).join(' · ')}</p><div class="goods">${Object.keys(DECOR).map(k=>`<button class="card" data-d="${k}" ${!S.fm.free?.[k]&&Object.keys(DECOR[k][1]).some(r=>R[r]<DECOR[k][1][r])?'disabled style="opacity:.45"':''}><canvas></canvas>${DECOR[k][0]}<small>${S.fm.free?.[k]?`<span class="tick">هدية ×${S.fm.free[k]}</span>`:Object.keys(DECOR[k][1]).map(r=>`${RES[r]} ${DECOR[k][1][r]}`).join(' ')}</small></button>`).join('')}</div><button class="go sec" id="kx">ارجع</button></div>`);
+function edAdd(){const R=S.fm.res,m=modal(`<div class="sheet"><h2>زيّن عزبتك</h2><p>عندك: ${RK.map(k=>`${RES[k]} ${R[k]}`).join(' · ')}</p><div class="goods">${Object.keys(DECOR).filter(k=>!DECOR[k][3]||S.fm.free?.[k]).map(k=>`<button class="card" data-d="${k}" ${!S.fm.free?.[k]&&Object.keys(DECOR[k][1]).some(r=>R[r]<DECOR[k][1][r])?'disabled style="opacity:.45"':''}><canvas></canvas>${DECOR[k][0]}<small>${S.fm.free?.[k]?`<span class="tick">هدية ×${S.fm.free[k]}</span>`:Object.keys(DECOR[k][1]).map(r=>`${RES[r]} ${DECOR[k][1][r]}`).join(' ')}</small></button>`).join('')}</div><button class="go sec" id="kx">ارجع</button></div>`);
   m.querySelectorAll('[data-d]').forEach(b=>{const k=b.dataset.d,a=ATLAS[k],c=b.querySelector('canvas'),x=c.getContext('2d'),z=Math.max(a[2],a[3]*1.03);c.width=z;c.height=Math.round(z/1.03);x.imageSmoothingEnabled=false;x.drawImage(img.atlas,...a,(z-a[2])/2,c.height-a[3],a[2],a[3]);tapOn(b,()=>{if(S.fm.dec.length>=40){toast('يكفي زينة!');return}
     const it={n:k,x:0,y:0},s={c:it};S.fm.dec.push(it);let ok=false;const cx=view.x+VW/2,cy=view.y+VH/2;for(let r=0;r<620&&!ok;r+=20)for(let i=0;i<14&&!ok;i++){it.x=Math.round((cx+Math.cos(i/14*6.283)*r)/4)*4;it.y=Math.round((cy+Math.sin(i/14*6.283)*r)/4)*4;refarm();ok=fits(s)}
     if(!ok){S.fm.dec.pop();refarm();toast('ما في مكان');return}if(S.fm.free?.[k]){S.fm.free[k]--;it.g=1}else for(const r in DECOR[k][1])R[r]-=DECOR[k][1][r];closeModal();busy=true;ED.sel=s;view.x=clamp(it.x-VW/2,0,Math.max(0,960-VW));view.y=clamp(it.y-VH/2,0,Math.max(0,980-VH));edBar();Snd.ok(3);save();hud();toast('اسحبها وين ما تبا')})});tapOn($('kx'),()=>{closeModal();busy=true})}
@@ -868,7 +868,7 @@ function drawScene(){
   if(rs.scene==='win'){drawWin();g.globalCompositeOperation='color';g.fillStyle='#b98a5a';g.fillRect(0,0,VW,VH);g.globalCompositeOperation='source-over';g.fillStyle='#2b181040';g.fillRect(0,0,VW,VH);return}
   const top=Math.round(VH*.52);sky(top);tile(img.dune1,T*2,top-74);tile(img.dune2,T*4,top-42);g.fillStyle='#d5a36c';g.fillRect(0,top,VW,VH);
   if(rs.scene==='night'){spr('tent',VW/2-120,top-70);spr('tank',VW/2+96,top-20);for(let x=0;x<VW;x+=ATLAS.rail[2]-4)spr('rail',x,top+70);spr('stone1',60,top+130);spr('tuft1',VW-90,top+120)}
-  else{const n=`c_${S.coat}_`+(Math.sin(T*1.1)>.3?'stand2':'stand');g.fillStyle='#5a301c55';g.beginPath();g.ellipse(VW/2,top+66,44,9,0,0,7);g.fill();foot(n,VW/2,top+70);foot('man_side_s'+(Math.sin(T*2)>0?1:0),VW/2+78,top+80,true)}
+  else{const n=`c_${S.coat}_`+(Math.sin(T*1.1)>.3?'stand2':'stand');g.fillStyle='#5a301c55';g.beginPath();g.ellipse(VW/2,top+66,44,9,0,0,7);g.fill();myFoot(n,VW/2,top+70);foot('man_side_s'+(Math.sin(T*2)>0?1:0),VW/2+78,top+80,true)}
   g.globalCompositeOperation='multiply';g.fillStyle=rs.scene==='night'?'#53548a':'#e0a08a';g.fillRect(0,0,VW,VH);g.globalCompositeOperation='source-over';
 }
 // ما فيه اختيار في البداية: ناقة جدّك وحدة، والباجي حظك
@@ -942,14 +942,14 @@ function drawAzba(){
   for(const p of pets){p.x+=((p.h+Math.sin(T*.4+p.h)*26)-p.x)*.02;shad(p.x,p.y,9);F(p.n,p.x,p.y,Math.cos(T*.4+p.h)<0)}
   F(S.water>0||S.watered?'trough_w':'trough_e',553,262);F(S.fed?'trough_f':'trough_fe',846,262);
   if(S.lead&&q==='train')TRAIN.forEach((f,i)=>{if(i>=S.flag)F(i===S.flag?'flag0':'flag1',f[0],f[1])});
-  if(q!=='fetch'){shad(cam.x,cam.y,38);const cn=`c_${S.coat}_`+(cam.mv?'w'+Math.floor(cam.wk)%8:cam.state==='eat'?(Math.sin(T*5)>0?'eat':'eat2'):Math.sin(T*1.1)>.35?'stand2':'stand');F(cn,cam.x,cam.y,cam.f)}}
+  if(q!=='fetch'){shad(cam.x,cam.y,38);const cn=`c_${S.coat}_`+(cam.mv?'w'+Math.floor(cam.wk)%8:cam.state==='eat'?(Math.sin(T*5)>0?'eat':'eat2'):Math.sin(T*1.1)>.35?'stand2':'stand');D.push([cam.y,()=>myFoot(cn,cam.x,cam.y,cam.f)])}}
   if(here)for(const[k,x,y]of troubles())F('bang',x+(k==='ail'?26:0),y-(k==='ail'?104:62)+Math.round(Math.sin(T*4+x)*2),0,790);
   if(S.worker&&here){shad(560,250,14);F('worker',560,250+0)}
   if(S.map==='maghas')drawFarm(F,shad);drawFolk(F,shad);drawNP(F,shad);drawDog(F,shad);drawBirds(D);drawLive(D,F,shad,X,Y);drawEm(D,F,shad);drawPlaces(D,F,shad,X);drawNat(D);
   if(here&&q==='lost'&&!S.lead){g.fillStyle='#9a6638';for(let i=0;i<4;i++){const[a,b]=LOST[i],[c,d]=LOST[i+1],L=Math.hypot(c-a,d-b);for(let k=0;k<L;k+=17){const t=k/L,o=(k/17)%2?4:-4;g.fillRect(Math.round(a+(c-a)*t+o*.6),Math.round(b+(d-b)*t+o),4,2);g.fillRect(Math.round(a+(c-a)*t+o*.6+1),Math.round(b+(d-b)*t+o-1),2,1)}}}
   if(here&&q==='storm')for(const o of ev.items)if(!o.got){shad(o.x,o.y,11);F(o.n,o.x+Math.sin(T*9+o.y)*1.4,o.y)}
   if(here&&q==='guests')for(const o of GUESTS){shad(o[1],o[2],14);F(o[0],o[1],o[2])}
-  if(S.map==='wagan'&&q==='fetch'){shad(555,318,38);F(`c_${S.coat}_`+(Math.sin(T*3)>0?'eat':'eat2'),555,318,1)}
+  if(S.map==='wagan'&&q==='fetch'){shad(555,318,38);D.push([318,()=>myFoot(`c_${S.coat}_`+(Math.sin(T*3)>0?'eat':'eat2'),555,318,1)])}
   if(S.map==='souq')[['r_coat1_',452,0],['r_usaifer_',470,150],['r_wari_',440,330]].forEach(([n,b,o])=>{const x=((T*215+o)%1500)-170;if(x>X-140&&x<X+VW+20){F(n+Math.floor(T*13+o)%6,x+60,b);if(Math.random()<.4)parts.push({k:'s',x:x+20,y:b-4,vx:-60,vy:-10*Math.random(),l:.45,z:3})}});
   if(S.map==='wagan'){const x=((T*120)%2300)-200;F('truck',x,43,0,43)}
   shad(S.x,S.y,S.ride?36:13);const tg='man'+(S.carry||''),pn=pl.act?'man'+(S.carry||'w')+'_'+pl.act:pl.moving?`${tg}_${pl.dir}_${Math.floor(pl.ph)%8}`:pl.dir!=='back'&&T%3.7<.13?`${tg}_${pl.dir}_b`:`${tg}_${pl.dir}_s${Math.sin(T*2.4)>.2?1:0}`;
@@ -1011,7 +1011,7 @@ function drawRace(){
   for(let d=100;d<RT.len;d+=100){const x=sx(d)+40;if(x>-20&&x<VW+20){g.fillStyle='#fff8ec';g.fillRect(Math.round(x),top-14,3,16)}}
   [...race.run].sort((a,b)=>a.lane-b.lane).forEach(q=>{const x=sx(q.p),y=top+46+q.lane*lane;if(x<-140||x>VW+90)return;const f=rs.go||q.v>1?Math.floor(q.p*.62+q.lane*1.7)%6:0,b=(f%3===1)?-2:0,x0=Math.round(x-60);
     g.fillStyle='#5a301c55';g.beginPath();g.ellipse(x0+50,y-5,38,7,0,0,7);g.fill();
-    if(q.ghost)g.globalAlpha=.5;if(q.mine&&S.em)mineR(q.coat,f,x0,y-ATLAS[`r_${q.coat}_0`][3]+7+b);else spr(`r_${q.coat}_${f}`,x0,y-ATLAS[`r_${q.coat}_0`][3]+7+b);
+    if(q.ghost)g.globalAlpha=.5;if(q.mine&&(S.em||kOn()))mineR(q.coat,f,x0,y-ATLAS[`r_${q.coat}_0`][3]+7+b);else spr(`r_${q.coat}_${f}`,x0,y-ATLAS[`r_${q.coat}_0`][3]+7+b);
     g.globalAlpha=1;if(q.v>5&&Math.random()<.55)parts.push({k:'s',x:x0+20,y:y-3-Math.random()*6,vx:-60-Math.random()*60,vy:-14*Math.random(),l:.45,z:2+Math.floor(Math.random()*4)});
     if(q.mine)spr('arrow',x0+38,y-96+Math.round(Math.sin(T*6)*2))});
   drawParts();raceFx(top,sx,lane);
@@ -1872,7 +1872,7 @@ async function boot(){
   size();await Promise.all([...['atlas','azba','m_wagan','m_wagan_a','m_souq','m_souq_a','m_vets','m_vets_a','m_maghas','m_maghas_a',...['hara','barr','waha','old','khal','karin','quaa','ain'].flatMap(k=>['m_'+k,'m_'+k+'_a']),'signs','rider','icons','sky','dune1','dune2','track','rail'].map(n=>new Promise((r,j)=>{let k=0;const go=()=>{const i=new Image();i.onload=()=>{img[n]=i;r()};i.onerror=()=>++k>3?j():setTimeout(go,700*k);i.src=n+'.png'+(k?'?'+k:'')};go()})),document.fonts?.load('22px Handjet').catch(()=>{})]);
   // إذا الجهاز ما وصل حروف خط البكسل، نرجع لخط الجهاز بدل الحروف المقطعة
   g.font='40px Handjet';if(g.measureText('بب').width>g.measureText('ب').width*1.9)document.documentElement.classList.add('plain');
-  mkShan();dye('p_dheif','p_quaa',[112,44,48]);dye('p_mesbah','p_wqn',[150,120,84]);dye('p_mubarak','p_hisn',[70,84,58]);dye('p_tajer','p_dlal',[52,74,108]);graft('p_fkid',img.m_wagan_a,MAPD.wagan.at.wgx2);{const c=document.createElement('canvas');c.width=c.height=46;const x=c.getContext('2d');x.fillStyle='#0b0709';x.fillRect(0,0,46,46);x.fillStyle='#e9b949';x.fillRect(12,20,8,5);x.fillRect(27,20,8,5);x.fillStyle='#0b0709';x.fillRect(15,20,2,5);x.fillRect(30,20,2,5);graft('p_hzr',c,[0,0,46,46])}mkKiosk();mkStage();cloudStart();title();if(window.RSTAGE)shwMenu(1);if(cheat)toast('حد غير حفظ اللعبة من برا. ردينا لآخر حفظ سليم',3600);requestAnimationFrame(frame);
+  mkShan();mkKash();dye('p_nadheer','p_kash',[186,120,52]);dye('p_dheif','p_quaa',[112,44,48]);dye('p_mesbah','p_wqn',[150,120,84]);dye('p_mubarak','p_hisn',[70,84,58]);dye('p_tajer','p_dlal',[52,74,108]);graft('p_fkid',img.m_wagan_a,MAPD.wagan.at.wgx2);{const c=document.createElement('canvas');c.width=c.height=46;const x=c.getContext('2d');x.fillStyle='#0b0709';x.fillRect(0,0,46,46);x.fillStyle='#e9b949';x.fillRect(12,20,8,5);x.fillRect(27,20,8,5);x.fillStyle='#0b0709';x.fillRect(15,20,2,5);x.fillRect(30,20,2,5);graft('p_hzr',c,[0,0,46,46])}mkKiosk();mkStage();cloudStart();title();if(window.RSTAGE)shwMenu(1);if(cheat)toast('حد غير حفظ اللعبة من برا. ردينا لآخر حفظ سليم',3600);requestAnimationFrame(frame);
 }
 // ---------- الأنساب قدام اللاعب: علامات، وشجرة، وتأسيس خط باسمك
 const PCT=v=>Math.round(v*100)+'%',R50=v=>Math.max(50,Math.round(v/50)*50),lnLab=c=>`${c.sex==='m'||c.bull?'ولد':'بنت'} ${LN_(lnOf(c)).n}`;
@@ -2136,11 +2136,11 @@ function emb(x,X,Y,e=emOf(),z=1){const M=EMS_[e.s]||EMS_['درع'],I=EMI[e.i];X=
 function emHud(){const c=$('rEm'),x=c.getContext('2d');x.clearRect(0,0,17,17);emb(x,3,3)}
 // شداد مطيتك بلون شعارك: نلون القماش بس، ونحط الشعار عليه
 const mR={k:'',c:{}};
-function mineR(coat,f,X,Y,to=g){const e=emOf(),K=coat+JSON.stringify(e);if(mR.k!==K){mR.k=K;mR.c={}}
+function mineR(coat,f,X,Y,to=g){const e=emOf(),K=coat+JSON.stringify([e,S.kit?.h,S.kit?.c,S.kit?.b]);if(mR.k!==K){mR.k=K;mR.c={}}
   let c=mR.c[f];if(!c){const a=ATLAS[`r_${coat}_${f}`];c=mR.c[f]=document.createElement('canvas');c.width=a[2];c.height=a[3];const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img.atlas,a[0],a[1],a[2],a[3],0,0,a[2],a[3]);const I=x.getImageData(0,0,a[2],a[3]),d=I.data,C=[1,3,5].map(i=>parseInt(e.c.slice(i,i+2),16));let tl=0;
     const teal=i=>d[i+3]&&d[i+1]>d[i]*1.1&&d[i+2]>d[i]*1.05,red=i=>d[i+3]&&d[i]>d[i+1]*2.05&&d[i]>90;for(let i=0;i<d.length;i+=4)if(teal(i))tl++;const T_=tl>60;
     for(let i=0;i<d.length;i+=4){const px=i/4%a[2],py=Math.floor(i/4/a[2]);if(!(T_?teal(i):red(i)&&px>26&&px<62&&py<a[3]*.62))continue;const l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;for(let j=0;j<3;j++)d[i+j]=Math.min(255,C[j]*(.42+l*(T_?1.7:1.75)))}
-    x.putImageData(I,0,0);emb(x,38,22,e)}
+    x.putImageData(I,0,0);if(kOn())kPaint(x,`r_${coat}_${f}`,S.kit);if(S.em||!kOn())emb(x,38,22,e)}
   to.drawImage(c,Math.round(X),Math.round(Y))}
 function emblem(){const e={...emOf()},R=(k,L,f)=>`<div class="emr">${L.map(v=>`<button class="card em ${e[k]===f(v)?'sel':''}" data-k="${k}" data-v="${f(v)}">${k==='c'||k==='k'?`<i style="background:${f(v)}"></i>`:'<canvas width="15" height="15"></canvas>'}</button>`).join('')}</div>`;
   const D=()=>{const m=modal(`<div class="sheet emS"><h2>شعار عزبتك</h2><div class="emw"><div class="emp"><canvas id="emB" width="60" height="60"></canvas><canvas id="emR" width="110" height="84"></canvas></div><div><p>الشكل</p>${R('s',Object.keys(EMS_),v=>v)}<p>الرمز</p>${R('i',Object.keys(EMI),v=>v)}<p>لون الشعار والشداد</p>${R('c',EMC,v=>v[0])}<p>لون الرمز</p>${R('k',EMK,v=>v)}</div></div><button class="go" id="emY">اعتمده</button></div>`);
@@ -2153,7 +2153,7 @@ const FLAGP={azba:[384,250],maghas:[330,320]};
 function drawEm(D,F,shad){const p=S.em&&FLAGP[S.map];if(!p||S.map==='maghas'&&!S.farm)return;const[x,y]=p;shad(x,y,6);D.push([y,()=>{g.fillStyle='#5a3a24';g.fillRect(x-1,y-78,3,78);const w=calm?0:T*4;for(let i=0;i<30;i++){const o=Math.round(Math.sin(w-i*.28)*i*.07);g.fillStyle=emOf().c;g.fillRect(x+2+i,y-77+o,1,20);g.fillStyle='#0002';if(Math.sin(w-i*.28)<-.3)g.fillRect(x+2+i,y-77+o,1,20)}emb(g,x+11,y-73+Math.round(Math.sin(w-4.5)))}])}
 // ---------- المنافسين: منو جدامك اليوم وشو طبعه
 const STH={rocket:['يطير من البداية','وعقب النص يخف'],closer:['يخليك تتقدم','ويلحقك في الأخير'],steady:['خطوته وحدة','ما يتعب ولا يستعجل'],burst:['يهجم في النص','مرة وحدة وبقوة'],stubborn:['عنيد','يقوى إذا حد عداله']};
-const runPic=(c,coat,mine)=>{const a=ATLAS[`r_${coat}_0`],x=c.getContext('2d');c.width=a[2];c.height=a[3];if(mine&&S.em)mineR(coat,0,0,0,x);else x.drawImage(img.atlas,a[0],a[1],a[2],a[3],0,0,a[2],a[3])};
+const runPic=(c,coat,mine)=>{const a=ATLAS[`r_${coat}_0`],x=c.getContext('2d');c.width=a[2];c.height=a[3];if(mine&&(S.em||kOn()))mineR(coat,0,0,0,x);else x.drawImage(img.atlas,a[0],a[1],a[2],a[3],0,0,a[2],a[3])};
 async function lineup(){if(!race||S.season===1&&S.week===1)return;const L=[...race.run].sort((a,b)=>a.lane-b.lane),fav=[...race.run.slice(1)].sort((a,b)=>b.base-a.base)[0],du=S.du||{w:0,l:0};
   await new Promise(r=>{const m=modal(`<div class="sheet"><h2>منافسينك اليوم</h2><div class="cards lu">${L.map(q=>{const i=race.run.indexOf(q),o=q.mine?'عزبتك':OWNERS[i-1];return`<div class="card ${q.mine?'sel':q===fav?'hot':''}"><canvas data-q="${i}"></canvas><b>${q.name}</b><small>${o}</small><small>${q.mine?'مطيتك':STH[q.style].join('، ')}</small>${q===fav?'<em>المرشح</em>':i===4&&du.w+du.l?`<em>${du.w} لك · ${du.l} له</em>`:''}</div>`}).join('')}</div><button class="go" id="luG">للخط</button></div>`);
     m.querySelectorAll('[data-q]').forEach(c=>{const q=race.run[c.dataset.q];runPic(c,q.coat,q.mine)});tapOn($('luG'),()=>{closeModal();r()})})}
@@ -2399,9 +2399,9 @@ function khPic(x,k){const P=(c,L)=>{x.fillStyle=c;for(const q of L)x.fillRect(..
 tapOn($('bKh'),()=>{menuOpen(false);khBook()});
 // راكب مطيتك: قاعد على الشداد، والرسن في إيده لين راسها
 function rideDraw(x,y,f,mv,k){const n=`c_${S.coat}_`+(mv?'w'+k:Math.sin(T*1.1)>.35?'stand2':'stand'),X=Math.round(x-70.5),Y=Math.round(y-108),b=mv?[0,1,0,-1][k%4]:0,bl=T%3.7<.13;
-  g.save();if(f){g.translate(X+141,0);g.scale(-1,1)}else g.translate(X,0);spr(n,0,Y);
+  g.save();if(f){g.translate(X+141,0);g.scale(-1,1)}else g.translate(X,0);mySpr(n,0,Y);
   const h=Y+(mv?[21,23,21,19][k%4]:19),hx=113,rx=73,ry=Y+16+b;g.fillStyle='#5a3320';for(let i=0;i<=20;i++){const t=i/20;g.fillRect(Math.round(rx+(hx-rx)*t),Math.round(ry+(h-ry)*t+Math.sin(t*3.14)*7),2,1)}
-  g.drawImage(img.rider,bl?141:0,0,141,160,0,Y-48+b,141,160);g.restore()}
+  g.drawImage(kRid(),bl?141:0,0,141,160,0,Y-48+b,141,160);g.restore()}
 
 TALK.wkr={bark:[[0,'السلام عليكم!'],[0,'شحالك يا راعي البوش؟'],[0,'الجو اليوم زين حق الركض.'],[c=>c.l===1,'مبروك الفوز!'],[0,'منو بيفوز هالدورة؟ أنا أقول إنت.'],[c=>c.h>1080,'تأخر الوقت، اقلط عندنا.']]};
 // ---------- حياة المكان: فراش في الواحة، وداب يمر في الرمل، وأضواء الليل، ونافورة السوق
@@ -2415,6 +2415,7 @@ function stepNat(dt){if(NAT.m!==S.map){NAT.length=0;NAT.m=S.map;natT=.5}if(calm)
   for(let i=NAT.length;i--;){const n=NAT[i];n.t+=dt;const d=Math.hypot(n.x-S.x,n.y-S.y);if(n.k==='snake')n.x+=(n.f?-1:1)*(d<110?92:34)*dt;else if(n.k==='fly'){n.x+=Math.sin(n.t*.7+n.o)*16*dt;n.y+=Math.cos(n.t*.5+n.o)*10*dt}else if(d<120){n.l=Math.min(n.l,n.t+.5)}
     if(n.t>n.l||n.x<view.x-160||n.x>view.x+VW+160)NAT.splice(i,1)}}
 function drawNat(D){if(!fxS2())return;const at=FNT[S.map];if(at)D.push([at[1],()=>fxDraw('fount',calm?0:fr_('fount'),at[0],at[1])]);
+  if(S.map==='maghas'&&isNt())for(const c of S.fm?.dec||[])if(c.n==='lites'||c.n==='rfan')D.push([2000,()=>{g.save();g.globalCompositeOperation='lighter';const f=c.n==='rfan';for(let i=f?15:6;i<120;i+=f?30:12){const x=c.x-60+i,y=c.y-(f?52:66)+Math.sin(i/120*3.14)*16,r=(f?17:11)+Math.sin(T*2+i)*1.5;g.fillStyle='#ffb8501c';for(const k of[1,.65,.35]){g.beginPath();g.arc(x,y,r*k,0,7);g.fill()}}g.restore()}]);
   if(S.map==='wagan'&&isNt()&&!calm&&!ev.sc)D.push([2000,()=>{fxDraw('bat',fr_('bat'),1010+Math.sin(T*.6)*120,1010+Math.sin(T*.9)*24);fxDraw('bat',fr_('bat',1.3),1040+Math.cos(T*.5)*150,1040+Math.sin(T*.7)*30)}]);
   if(ev.sc?.g==='jinn'&&ev.sc.to)for(let i=0;i<4;i++){const a=i*1.57+.8,[x,y]=ev.sc.to;D.push([y+Math.sin(a)*50,()=>fxDraw('ghost',calm?0:fr_('ghost',i),x+Math.cos(a)*104,y+Math.sin(a)*50)])}
   for(const n of NAT)D.push([n.k==='snake'?n.y:2000,()=>{g.globalAlpha=clamp(Math.min(n.t*2,(n.l-n.t)*2),0,1);if(n.f&&n.k==='snake'){g.save();g.translate(Math.round(n.x)*2,0);g.scale(-1,1);fxDraw('snake',fr_('snake',n.o),n.x,n.y);g.restore()}else fxDraw(n.k,fr_(n.k,n.o),n.x,n.y);g.globalAlpha=1}])}
@@ -2422,6 +2423,82 @@ function drawNat(D){if(!fxS2())return;const at=FNT[S.map];if(at)D.push([at[1],()
 function raceFx(top,sx,lane){if(calm||!fxS2())return;const q=race.me,x=sx(q.p),y=top+46+q.lane*lane,i=Math.floor((T-(rs.pk??-9))*FX.pick.fps*1.5);if(i>=0&&i<FX.pick.c.length/2)fxDraw('pick',i,x-18,y+2);
   if(rs.go&&rs.g0==null)rs.g0=T;const j=Math.floor((T-(rs.g0??1e9))*FX.land.fps);if(j>=0&&j<FX.land.c.length/2)for(const o of race.run)fxDraw('land',j,sx(o.p)-24,top+46+o.lane*lane);
   if(RT.len-race.run.reduce((a,b)=>Math.max(a,b.p),0)<70&&(race.kind!=='week'||race.duel)){for(const[a,o]of[[.3,0],[.62,.9],[.84,1.7]]){const k=Math.floor(((T+o)%2.6)*FX.fwork.fps);if(k<FX.fwork.c.length/2)fxDraw('fwork',k,VW*a,Math.max(70,top*.45))}}}
+
+// ---------- دكان الكشخة: خطام وشداد وجلال لذلولك، وزينة لعزبتك. زينة بس: لا سرعة ولا فوز
+// كل غرض له مفتاح وسعر بفلوس اللعبة. النوع: h خطام، c شداد، b جلال، d زينة للعزبة
+const KIT={
+  h0:['h','الخطام الأحمر',0],h1:['h','خطام فيروزي',120,'#3fa39a'],h2:['h','خطام أبيض',120,'#f3ead8'],h3:['h','خطام ذهبي',250,'#e9b43c'],
+  c0:['c','شداد الشعار',0],c1:['c','شداد مخطط',300,'st','#b3402c','#f0dfc2'],c2:['c','شداد الموج',450,'zz','#2f7f79','#f3e6cd'],c3:['c','شداد النجوم',600,'dt','#27365f','#f0c65a'],
+  b0:['b','بدون جلال',0],b1:['b','جلال صوف',400,'pl','#efe4cf','#a83c28'],b2:['b','جلال المعينات',750,'di','#33211a','#f0dfc2'],b3:['b','جلال مخمل',950,'pl','#6d1f33','#e9b43c'],
+  lites:['d','ليتات',200],bdal:['d','دلة كبيرة',350],bsh:['d','بيت شعر صغير',600],
+  cN:['c','شداد اليوم الوطني',350,'uae','#1f7a45','#f6f1e6','nat'],rfan:['d','فوانيس رمضان',300,0,0,0,'ram'],bE:['b','جلال العيد',500,'di','#1f5a52','#f0c65a','eid'],
+  hS:['h','خطام سدو دون',0,'#a4502c',0,0,'sd'],cS:['c','شداد سدو دون',0,'di','#5a3422','#f0dfc2','sd'],sdal:['d','دلة سدو دون',0,0,0,0,'sd'],sdkiosk:['d','كشك سدو دون',0,0,0,0,'sd']},
+ KTAB=[['c','شداد',['c0','c1','c2','c3']],['h','خطام',['h0','h1','h2','h3']],['b','جلال',['b0','b1','b2','b3']],['d','العزبة',['lites','bdal','bsh']],['s','الموسم',['cN','rfan','bE']],['g','سدو دون',['cS','hS','sdal','sdkiosk']]];
+Object.assign(DECOR,{lites:['ليتات',{},0,1],bdal:['دلة كبيرة',{},30,1],bsh:['بيت شعر صغير',{},84,1],rfan:['فوانيس رمضان',{},0,1],sdal:['دلة سدو دون',{},30,1],sdkiosk:['كشك سدو دون',{},88,1]});
+Object.assign(WHO,{kash:['راعي الكشخة','p_kash']});
+const kitS=()=>S.kit||(S.kit={own:[],h:'h0',c:'c0',b:'b0'}),kOwn=k=>!KIT[k][2]&&KIT[k][6]!=='sd'||kitS().own.includes(k);
+// المواسم بالتاريخ الصدقي: اليوم الوطني، ورمضان، والعيد
+const hijM=d=>{try{return+new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{month:'numeric'}).format(d)}catch(e){return 0}};
+const SEAS={nat:['يفتح في نوفمبر',d=>d.getMonth()===10&&d.getDate()>14||d.getMonth()===11&&d.getDate()<11],ram:['يفتح في رمضان',d=>[8,9].includes(hijM(d))],eid:['يفتح في العيد',d=>[10,12].includes(hijM(d))]};
+const kOpen=k=>{const s=SEAS[KIT[k][6]];return!s||s[1](new Date)};
+// قالب القماش من مطية وحدة، عشان المطية الحمرا ما ينصبغ جسمها
+const kMk={};
+function kMask(n){const r=n.replace(/^([cr])_[a-z0-9]+_/,'$1_soghan_');if(kMk[r])return kMk[r];const a=ATLAS[r],W=a[2],H=a[3],c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img.atlas,...a,0,0,W,H);const d=x.getImageData(0,0,W,H).data,M=new Uint8Array(W*H),L=new Uint8Array(W*H);let l=W,q=0,t=H,b=0;
+  for(let i=0;i<M.length;i++){const j=i*4,R=d[j],G=d[j+1],B=d[j+2],px=i%W,py=i/W|0;L[i]=R*.3+G*.59+B*.11;if(d[j+3]&&R>90&&R>G*2.05){if(px>W*.62)M[i]=2;else if(px>W*.22&&py<H*.62){M[i]=1;l=Math.min(l,px);q=Math.max(q,px);t=Math.min(t,py);b=Math.max(b,py)}}}
+  for(let i=0;i<M.length;i++)if(!M[i]&&d[i*4+3]){const j=i*4,px=i%W,py=i/W|0;if(px>=l-11&&px<=q+15&&py>=t&&py<=b+5&&d[j]>120&&d[j]>d[j+2]*1.5&&d[j]<d[j+1]*2)M[i]=3}
+  return kMk[r]={M,L,W,H,l,q,t,b}}
+const hx3=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const kPat=(k,u,v,h)=>{const[, , ,t,a,b]=KIT[k],m=Math.abs((u&7)-4)+Math.abs((v&7)-4);
+  return t==='st'?(u>>2)%2?a:b:t==='zz'?(v+Math.abs((u&7)-4))%7<2?b:a:t==='dt'?(u%7===2&&v%8===3||u%7===5&&v%8===7)?b:a:t==='di'?m<2?b:m===4?b:a:t==='uae'?v<h*.36?a:v<h*.7?b:'#2b2320':a};
+function kPaint(x,n,K,cloth=1){const{M,L,W,H,l,t,b}=kMask(n),I=x.getImageData(0,0,W,H),d=I.data,set=(i,c,s)=>{const C=hx3(c);for(let j=0;j<3;j++)d[i*4+j]=Math.min(255,C[j]*s)};
+  for(let i=0;i<M.length;i++){const m=M[i];if(!m)continue;const px=i%W,py=i/W|0;
+    if(m===2){if(K.h!=='h0')set(i,KIT[K.h][3],.75+L[i]/255*.6)}
+    else if(m===1){if(cloth&&K.c!=='c0')set(i,kPat(K.c,px-l,py-t,b-t),.55+L[i]/255*1.25)}
+    else if(K.b!=='b0'){const e=M[i+W]!==3&&M[i+W]!==1||M[i+2*W]!==3&&M[i+2*W]!==1;set(i,e&&py>t+14?KIT[K.b][5]:kPat(K.b,px,py-t,b-t),.5+L[i]/255*.78)}}
+  x.putImageData(I,0,0)}
+const kC={k:'',c:{}},kPl=K=>K.h==='h0'&&K.c==='c0'&&K.b==='b0',kOn=()=>!!S.kit&&!kPl(S.kit);
+// الشداد تحت الراكب مرسوم وياه، فنلونه بنفس القطعة
+const kR={k:'',c:null};
+function kRid(){const k=S.kit?.c;if(!k||k==='c0')return img.rider;if(kR.k===k)return kR.c;const A=img.rider,W=A.width,H=A.height,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(A,0,0);const I=x.getImageData(0,0,W,H),d=I.data,red=i=>d[i+3]&&d[i]>90&&d[i]>d[i+1]*2.05&&i>W*248;let t=H,b=0;for(let i=0;i<d.length;i+=4)if(red(i)){const y=i/4/W|0;t=Math.min(t,y);b=Math.max(b,y)}
+  for(let i=0;i<d.length;i+=4){const px=i/4%W%141,py=i/4/W|0;if(!red(i))continue;const C=hx3(kPat(k,px,py-t,b-t)),l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;for(let j=0;j<3;j++)d[i+j]=Math.min(255,C[j]*(.55+l*1.25))}
+  x.putImageData(I,0,0);kR.k=k;return kR.c=c}
+function kPic(n,K=kitS()){const q=JSON.stringify([K.h,K.c,K.b]);if(kC.k!==q){kC.k=q;kC.c={}}
+  return kC.c[n]||(kC.c[n]=(()=>{const a=ATLAS[n],c=document.createElement('canvas');c.width=a[2];c.height=a[3];const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img.atlas,...a,0,0,a[2],a[3]);kPaint(x,n,K);return c})())}
+// ذلولك بكشختها: نفس spr و foot، بس تلبس اللي اخترته
+function mySpr(n,x,y,f){if(!kOn()||!ATLAS[n])return spr(n,x,y,f);const c=kPic(n);x=Math.round(x);y=Math.round(y);if(f){g.save();g.translate(x+c.width,y);g.scale(-1,1);g.drawImage(c,0,0);g.restore()}else g.drawImage(c,x,y)}
+const myFoot=(n,x,b,f)=>mySpr(n,x-ATLAS[n][2]/2,b-ATLAS[n][3],f);
+// رسم زينة الدكان: ليتات على عمودين، ودلة كبيرة، وبيت شعر صغير، وفوانيس رمضان
+function mkKash(){const A=img.atlas,T0=ATLAS.tent,DL=ATLAS.dallah,tw=Math.round(T0[2]*.62),th=Math.round(T0[3]*.62),dw=DL[2]*2,dh=DL[3]*2,H=Math.max(th,dh+14,84)+2,c=document.createElement('canvas');c.width=A.width;c.height=A.height+H+2;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(A,0,0);const Y=A.height+1;let X=0;
+  const r=(q,a,b,w,h)=>{x.fillStyle=q;x.fillRect(X+a,Y+b,w,h)},ink='#2b1810',put=(n,w,h)=>{ATLAS[n]=[X,Y,w,h];X+=w+2};
+  const line=(fan)=>{const w=132,h=80;for(const a of[2,w-7]){r(ink,a,6,5,h-6);r('#8a5a36',a+1,7,3,h-8);r('#b98452',a+1,7,1,h-8);r(ink,a-2,h-3,9,3)}
+    for(let i=0;i<=w-12;i++){const t=i/(w-12),y=8+Math.sin(t*3.1416)*16|0;r(ink,5+i,y,1,2);if(!fan&&i%12===6){const q=['#ffd873','#f3ead8','#e58a4a'][(i/12|0)%3];r(ink,3+i,y+2,6,7);r(q,4+i,y+3,4,5);r('#fffbe8',4+i,y+3,2,2)}
+      if(fan&&i%30===15){const q=['#2f8f8a','#b3402c','#e0a63a','#2f8f8a'][(i/30|0)%4],a=i-1;r(ink,a+4,y+2,4,3);r(ink,a,y+5,12,16);r('#e9b43c',a+1,y+6,10,2);r(q,a+1,y+8,10,9);r('#ffe9a8',a+4,y+9,4,7);r('#fffbe8',a+5,y+11,2,3);r('#e9b43c',a+1,y+17,10,3);r(ink,a+4,y+21,4,2)}}
+    return[w,h]};
+  put('lites',...line());put('rfan',...line(1));
+  const pot=(sd)=>{const h=dh+12;x.drawImage(A,...DL,X+4,Y,dw,dh);r(ink,0,dh-2,dw+8,14);r(sd?'#5a3422':'#d8c3a0',1,dh-1,dw+6,12);r(sd?'#7a4a2e':'#efe0c2',1,dh-1,dw+6,2);for(let i=0;i<(dw+2)/8-1;i++){const a=4+i*8;r(sd?'#f0dfc2':'#a83c28',a+1,dh+3,3,1);r(sd?'#f0dfc2':'#a83c28',a,dh+4,5,2);r(sd?'#f0dfc2':'#a83c28',a+1,dh+6,3,1)}return[dw+8,h]};
+  put('bdal',...pot());put('sdal',...pot(1));
+  x.drawImage(A,...T0,X,Y,tw,th);put('bsh',tw,th);img.atlas=c}
+const dPic=(c,k)=>{const a=ATLAS[k],x=c.getContext('2d'),z=Math.max(a[2],a[3]);c.width=c.height=z;x.imageSmoothingEnabled=false;x.drawImage(img.atlas,...a,(z-a[2])/2|0,z-a[3],a[2],a[3])};
+// صورة القطعة: قص من ذلولك وهي ملبوسة
+function kIcon(c,k){const s=KIT[k][0];if(s==='d')return dPic(c,k);const K={h:'h0',c:'c0',b:'b0',[s]:k},n=`c_${S.coat||'soghan'}_stand`,a=ATLAS[n],t=document.createElement('canvas');t.width=a[2];t.height=a[3];const x=t.getContext('2d',{willReadFrequently:true});x.drawImage(img.atlas,...a,0,0,a[2],a[3]);kPaint(x,n,K);const[X,Y,w]=s==='h'?[92,2,36]:[26,14,50],q=c.getContext('2d');c.width=c.height=w;q.drawImage(t,X,Y,w,w,0,0,w,w)}
+function kashSh(tab='c'){const K=kitS(),try_={h:K.h,c:K.c,b:K.b};let sel='';
+  const m=modal(`<div class="sheet kaS"><h2>دكان الكشخة</h2><div class="emw"><div class="emp"><canvas id="kP" width="141" height="112"></canvas><p class="cash">فلوسك: <b id="kM"></b></p><button class="go" id="kB"></button><button class="go sec" id="kx">ارجع</button></div><div><div class="kt">${KTAB.map(t=>`<button class="card" data-t="${t[0]}">${t[1]}</button>`).join('')}</div><p id="kI"></p><div class="goods" id="kG"></div></div></div></div>`);
+  const slot=k=>KIT[k][0],on=k=>slot(k)!=='d'&&K[slot(k)]===k,set=(id,t)=>{const e=$(id);e.textContent=LNG.code==='ar'?gxA(t):LNG.g(t,gxA(t))};
+  const btn=()=>{const b=$('kB'),k=sel;b.disabled=!k||on(k)||!kOwn(k)&&!kOpen(k);set('kB',!k?'اختار قطعة':!kOwn(k)?!kOpen(k)?SEAS[KIT[k][6]][0]:KIT[k][2]?`اشترها بـ${KIT[k][2]} د`:'خذها هدية':slot(k)==='d'?KIT[k][2]?`اشتر بعد وحدة بـ${KIT[k][2]} د`:'عندك':on(k)?'ملبوسة':'لبّس القطعة');if(k&&slot(k)==='d'&&!KIT[k][2]&&kOwn(k))b.disabled=true;$('kM').textContent=S.money+' د'};
+  const pic=()=>{const c=$('kP');if(!c)return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle='#d8a970';x.fillRect(0,0,141,112);x.fillStyle='#c08f58';x.fillRect(0,96,141,16);if(sel&&slot(sel)==='d'){const a=ATLAS[sel],z=Math.min(1,134/a[2],104/a[3]);x.drawImage(img.atlas,...a,(141-a[2]*z)/2|0,108-a[3]*z|0,a[2]*z|0,a[3]*z|0);return}
+    const n=`c_${S.coat||'soghan'}_stand`,t=document.createElement('canvas'),a=ATLAS[n];t.width=141;t.height=108;const q=t.getContext('2d',{willReadFrequently:true});q.drawImage(img.atlas,...a,0,0,141,108);kPaint(q,n,try_);x.drawImage(t,0,3)};
+  const NOTE={d:'تشتريها وتحطها في عزبتك من «زيّن عزبتك».',s:'أغراض تفتح في وقتها، واللي تاخذه يتم عندك.',g:'هدية من سدو دون لكل راعي بوش.'};
+  const draw=()=>{m.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('sel',b.dataset.t===tab));set('kI',NOTE[tab]||'جربها على ذلولك قبل ما تشتري. كشخة بس، ما تزيد السرعة.');
+    const L=KTAB.find(t=>t[0]===tab)[2],G=$('kG');G.innerHTML=LNG.html(L.map(k=>`<button class="card ${sel===k?'sel':''}" data-k="${k}"><canvas></canvas>${KIT[k][1]}<small>${on(k)?'<span class="tick">ملبوسة</span>':kOwn(k)&&(slot(k)!=='d'||!KIT[k][2])?'<span class="tick">عندك</span>':!kOpen(k)?SEAS[KIT[k][6]][0]:KIT[k][2]?KIT[k][2]+' د':'هدية'}</small></button>`).join(''));
+    G.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;kIcon(b.querySelector('canvas'),k);tapOn(b,()=>{sel=k;if(slot(k)!=='d')try_[slot(k)]=k;Snd.tap();draw()})});btn();pic()};
+  m.querySelectorAll('[data-t]').forEach(b=>tapOn(b,()=>{tab=b.dataset.t;sel='';Object.assign(try_,{h:K.h,c:K.c,b:K.b});draw()}));
+  tapOn($('kB'),()=>{const k=sel,d=slot(k)==='d';if(!k)return;const has=kOwn(k);if(!has||d&&KIT[k][2]){if(!kOpen(k))return;if(S.money<KIT[k][2]){Snd.bad();toast('فلوسك ما تكفي',1000);return}
+      S.money-=KIT[k][2];if(!has&&!(d&&KIT[k][2]))K.own.push(k);if(d)free(k,1);KIT[k][2]?Snd.coin():Snd.ok(4);toast(d?'صارت عندك. حطها من «زيّن عزبتك»':'مبروك الكشخة!',1500)}
+    if(!d){K[slot(k)]=k;if(has)Snd.ok(3)}hud();save();draw()});
+  tapOn($('kx'),closeModal);draw()}
+async function kash(){const K=kitS();if(!K.met){K.met=1;save();await say([['kash','حياك في دكان الكشخة! هني نلبّس الذلول ونزيّن العزبة.'],['kash','الكشخة ما تسبق عنك. بس يوم تدخل الميدان، الكل يلتفت.'],['kash','وأول طقم علينا، هدية من سدو دون. شوفه في الرف.']]);kashSh('g');return}
+  await say([['kash',pick(['هلا بك! ذلولك تستاهل الزين.','جربها عليها قبل ما تشتري. ما نستعيل.',S.last===1?'شفت سباقك! الفايزة ما تمشي بدون كشخة.':'لون يديد يغيّر المزاج.'])]]);kashSh()}
+PLACE.wagan.spots.push([890,742,44,'الكشخة',kash]);
 
 boot().catch(()=>{const f=$('fade'),b=document.createElement('button');f.textContent='ما انفتحت الرسومات. شيك على النت.';b.className='go';b.textContent='جرب مرة ثانية';b.onclick=()=>location.reload();f.append(b);f.style.opacity=1;f.style.pointerEvents='auto'});
 }
