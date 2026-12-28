@@ -12,11 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   simulator:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-15, macos-26]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-26
     timeout-minutes: 40
     defaults:
       run:
@@ -48,8 +44,9 @@ jobs:
           mkdir -p shots
           xcrun simctl io "$UDID" screenshot shots/title.png
           xcrun simctl spawn "$UDID" launchctl list | grep ae.sadudune.alboosh
+          swift ios/ocr.swift shots/title.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots-${{ matrix.os }}
+          name: screenshots
           path: app/shots
