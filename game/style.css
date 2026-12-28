@@ -236,3 +236,7 @@ body:has(#modal:not([hidden])) :is(#hud,#tools,#mini,#stick,#act),body:has(#mnu:
 .lu{grid-template-columns:repeat(6,1fr)!important}.lu .card{position:relative;padding:6px 4px;text-align:center;min-width:0}.lu canvas{width:100%;max-width:110px;height:auto;image-rendering:pixelated;display:block;margin:auto}.lu b{display:block;font-size:16px}.lu small{display:block;font-size:12px;line-height:1.35}.lu em{font-style:normal;font-size:12px;background:#a83c28;border-radius:8px;padding:0 7px;display:inline-block;margin-top:3px}
 #rTags{position:absolute;inset:0;pointer-events:none;overflow:hidden}#rTags span{position:absolute;left:0;top:0;font-size:12px;line-height:1;padding:3px 7px 4px;border-radius:8px;background:#24130ba8;white-space:nowrap}#rTags .ld{background:#a83c28d0}
 #rEm{width:34px;height:34px;image-rendering:pixelated;float:right;margin-left:6px}
+.ql{grid-template-columns:repeat(5,1fr)!important}.ql .card{padding:6px 4px;text-align:center;min-width:0}.ql canvas{width:100%;max-width:110px;height:auto;image-rendering:pixelated}.ql b,.ql small{display:block}.ql small{font-size:12px;line-height:1.35}.card.done{opacity:.75;border-color:#9fd8d0}
+#fbC{width:100%;max-width:480px;display:block;margin:8px auto;image-rendering:pixelated;border-radius:10px}.mzP{font-size:22px}.mzP b{font-size:30px}
+.cards.two{grid-template-columns:1fr 1fr!important}.cards.two .card{text-align:center;font-size:20px}
+@media(max-height:480px){#fbC{width:auto;height:44vh;max-width:100%}}
