@@ -16,7 +16,7 @@ const Snd=(()=>{
     const s=ac.createBufferSource(),g=ac.createGain();s.buffer=m.buf;s.loop=true;s.loopStart=PAD;s.loopEnd=PAD+m.len;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(m.v,t+1.2);s.connect(g);g.connect(out);s.start(t,PAD);cur={s,g,end:t+m.len*2-1}}
   // المعلق ويدّوه ومؤثرات مسجلة (ElevenLabs). كل ملف فيه مقاطع ورا بعض، وما ينزل إلا يوم نحتاجه
   const CLIP={vo:{go:[0.05,2.404],lead:[2.604,3.256],come:[6.01,2.167],pass:[8.327,1.816],neck:[10.293,1.972],half:[12.416,1.166],m300:[13.731,1.693],last:[15.528,3.095],tired:[18.773,2.269],watch:[21.192,2.133],beat:[23.475,1.741],stick:[25.366,1.75],sword:[27.266,2.231],quaa:[29.648,2.195],win:[31.963,3.832],swordw:[35.946,2.834],fest:[38.93,2.743],final:[41.823,2.367],good:[44.34,2.052],end:[46.542,3.347],scream:[50.01,8.9],roar:[59.06,12.0],hooves:[71.21,6.0],camel:[77.36,3.6],crowd:[81.11,9.8]},
-    tale:{duwais:[0.05,7.49],qayla:[7.69,6.917],rijl:[14.757,5.496],ghoul:[20.403,4.913],hailan:[25.466,5.006],darya:[30.622,5.148],drag:[35.893,8],hit:[44.043,3.6],night:[47.793,24.5]}},BK={};let vEnd=0,vSrc=null,lp=null,rl=null;
+    tale:{duwais:[0.05,7.49],qayla:[7.69,6.917],rijl:[14.757,5.496],ghoul:[20.403,4.913],hailan:[25.466,5.006],darya:[30.622,5.148],drag:[35.893,8],hit:[44.043,3.6],night:[47.793,24.5],jinn:[72.443,7.36],drums:[79.953,13.9],bray:[94.003,4],hum:[98.153,7.9],knock:[106.203,3.9]}},BK={};let vEnd=0,vSrc=null,lp=null,rl=null;
   function bank(f){const b=BK[f]=BK[f]||{};if(!ac||b.buf||b.busy||b.fail>2)return b;b.busy=true;
     fetch(f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,n)=>ac.decodeAudioData(a,y,n))).then(x=>{b.buf=x}).catch(()=>{b.fail=(b.fail||0)+1}).then(()=>{b.busy=false});return b}
   function clip(f,k,v=1,loop){const c=CLIP[f][k],b=bank(f);if(!c||!b.buf||mute||ac.state!=='running')return null;const t=ac.currentTime,s=ac.createBufferSource(),g=ac.createGain();s.buffer=b.buf;g.gain.setValueAtTime(loop?0.0001:v,t);if(loop){s.loop=true;s.loopStart=c[0]+.1;s.loopEnd=c[0]+c[1]-.1;g.gain.linearRampToValueAtTime(v,t+2)}s.connect(g);g.connect(out);loop?s.start(t,c[0]+.1):s.start(t,c[0],c[1]);return{s,g,d:c[1]}}
@@ -42,6 +42,7 @@ const Snd=(()=>{
     crowd(k,h=0){if(!ac)return;if(k<0){for(const q of rl||[])try{q.g.gain.cancelScheduledValues(ac.currentTime);q.g.gain.setTargetAtTime(0,ac.currentTime,.7);q.s.stop(ac.currentTime+3)}catch(e){}rl=null;return}
       if(!rl){const a=clip('vo','roar',.0001,true),b=clip('vo','hooves',.0001,true);if(!a||!b)return;rl=[a,b];for(const q of rl)q.g.gain.cancelScheduledValues(ac.currentTime)}
       const t=ac.currentTime,D=vEnd>t?.7:1;rl[0].g.gain.setTargetAtTime((.1+.6*k)*D,t,.25);rl[1].g.gain.setTargetAtTime(h,t,.2)},
+    heart(v=.7){tone(58,.16,.5*v,'sine',0,38);tone(50,.2,.38*v,'sine',.19,34)},eye(){tone(190,.5,.12,'sawtooth',0,70);noise(.4,.12,900,3,0,'bandpass',300)},
     scream(v=.75){return!!clip('vo','scream',v)},
     get muted(){return mute},get musicOff(){return musOff},
     toggleMusic(){on();musOff=!musOff;try{localStorage.setItem('azbati.nomusic',musOff?'1':'0')}catch(e){}return musOff},
