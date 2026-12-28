@@ -205,3 +205,28 @@ button:focus-visible{outline:3px solid #fff8ec;outline-offset:3px}
 .hrow.rr{box-shadow:inset 0 0 0 2px #a83c28;background:#a83c2830}.hb .card small{display:block;font-size:17px}
 .pr2{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0;font-size:24px}.pr2 b{font-weight:500;font-size:36px}.pat{letter-spacing:2px;color:#f5c9a0}.pat i{opacity:.25;font-style:normal}
 .stp{display:grid;grid-template-columns:72px 1fr 72px;gap:8px;align-items:center;text-align:center;margin-bottom:8px}.stp b{display:block;font-weight:500;font-size:30px}.stp .card{text-align:center;font-size:34px;min-height:60px}
+.stms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:10px 0 14px}.stm{border:3px dashed #8f6239;padding:10px 4px;text-align:center;opacity:.6}.stm b{display:block;font-size:24px}.stm.on{opacity:1;border:3px solid #c23f26;color:#fbeccd;background:#a83c2855;transform:rotate(-3deg)}.stm.on:nth-child(even){transform:rotate(2deg)}
+.mlk{height:26px;margin-bottom:12px}.mlk i{background:#fff8ec}.card:disabled{opacity:.5}
+
+/* قوائم مائية: زجاج خفيف، والدنيا تبان من وراها */
+:root{--glass:#24130b70;--glass2:#fbeccd14;--line:#fbeccd59;--sh:0 1px 2px #1d0f08d9}
+.box,#tools button,#mini{background:var(--glass);border:1px solid var(--line);box-shadow:none;border-radius:10px;-webkit-backdrop-filter:blur(5px) saturate(1.25);backdrop-filter:blur(5px) saturate(1.25);text-shadow:var(--sh)}
+#hud small,#tools button{color:#fbeccd}#quest{background:#7c2f2099;border-color:#fbd2aa80}
+#bRide{background:#2f5f6399!important}#mini{padding:0;overflow:hidden}#mmN{border-top:1px solid var(--line)}
+#modal,#mnu{background:#1d0f0855}
+.sheet{background:#2a160d94;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 40px #1d0f0880;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);text-shadow:var(--sh)}
+.card,.goal,.hrow,.anc,.fore,.klad{background:var(--glass2);border:1px solid var(--line);box-shadow:none;border-radius:10px}
+.card small,.goal small,.hrow small,.sheet small{color:#f3d5a4}
+.card.sel{background:#a83c28c4;border-color:#fbeccd}.hot{background:#44706cb0!important}.hrow.rr{background:#a83c2850;box-shadow:none;border-color:#e58a6f}
+.go{border:1px solid #fbd2aaa0;box-shadow:none;border-radius:12px;background:#a83c28e0}.go.sec{background:var(--glass2);border-color:var(--line)}
+.bar{border-radius:7px;overflow:hidden}.road i{border-radius:7px}.sheet canvas,#wm,#dPic{border-radius:8px}
+#dlg{background:#2a160da6;border:1px solid var(--line);box-shadow:none;border-radius:16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:var(--sh)}
+#toast{background:#24130bd0;border:1px solid var(--line);box-shadow:none;border-radius:12px}#say{background:#a83c28c4!important;border:1px solid #fbeccd80;box-shadow:none;border-radius:12px}
+#bark{border-radius:10px}.round{background:#a83c28c4;border:2px solid #fbd2aac0;box-shadow:none;text-shadow:var(--sh)}#bStick{background:#6e4229b8}#bEase{background:#44706cc0}
+.paper,.sheet.paper,.sheet .spk{text-shadow:none!important}.sheet.paper{box-shadow:0 10px 40px #1d0f0880}.sheet .spk{border-radius:10px;border-width:1px}
+:where(.land) .sheet{max-width:740px}
+:where(.land) #modal,:where(.land) #mnu{padding:10px calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left))}
+.card:active,#tools button:active{background:#fbeccd38}
+.stm{padding:8px 2px}.stm b{font-size:21px}#modal:not([hidden])~#toast{top:6px}.sheet .prize,.sheet .rarew{border-radius:8px}
+.cards+.hrow{margin-top:10px}.sheet .card.paper+.card.paper{margin-top:8px}
+body:has(#modal:not([hidden])) :is(#hud,#tools,#mini,#stick,#act),body:has(#mnu:not([hidden])) :is(#hud,#tools,#mini,#stick,#act){opacity:0}#hud,#tools,#mini,#act{transition:opacity .2s}
