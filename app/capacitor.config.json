@@ -1,0 +1,7 @@
+{
+  "appId": "ae.sadudune.alboosh",
+  "appName": "راعي البوش",
+  "webDir": "www",
+  "backgroundColor": "#6e4229",
+  "ios": { "contentInset": "never", "scrollEnabled": false, "allowsLinkPreview": false }
+}

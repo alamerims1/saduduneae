@@ -1210,7 +1210,7 @@ function langs(){const m=modal(`<div class="sheet"><h2>لغة الكتابة</h2
 // اختيار وضع الشاشة، وملء الشاشة إذا الجهاز يسمح
 const fullOk=()=>document.fullscreenEnabled&&!!document.documentElement.requestFullscreen,
  scrRow=()=>`<div class="lng two_"><button class="card ${scrM==='l'?'on':''}" data-sc="l">بالعرض</button><button class="card ${scrM==='p'?'on':''}" data-sc="p">بالطول</button></div>`;
-function scrOn(m){m.querySelectorAll('[data-sc]').forEach(b=>tapOn(b,()=>{scrM=b.dataset.sc;put_(LK,scrM);m.querySelectorAll('[data-sc]').forEach(q=>q.classList.toggle('on',q===b));Snd.tap();size();if(mode==='azba')snapCam()}))}
+function scrOn(m){m.querySelectorAll('[data-sc]').forEach(b=>tapOn(b,()=>{scrM=b.dataset.sc;put_(LK,scrM);window.APP?.orient(scrM);m.querySelectorAll('[data-sc]').forEach(q=>q.classList.toggle('on',q===b));Snd.tap();size();if(mode==='azba')snapCam()}))}
 async function fullS(){try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen({navigationUI:'hide'});if(scrM==='l')await screen.orientation?.lock?.('landscape')}}catch(e){}size()}
 function screenS(){const m=modal(`<div class="sheet"><h2>الشاشة</h2>${scrRow()}<p>بالعرض أوسع وأحلى للسباق. بالطول تلعبها بإيد وحدة.</p>${fullOk()?'<button class="go sec" id="kf">ملء الشاشة</button>':''}<button class="go" id="kx">ارجع</button></div>`);scrOn(m);if($('kf'))tapOn($('kf'),fullS);tapOn($('kx'),closeModal)}
 function volume(){
