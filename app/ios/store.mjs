@@ -18,12 +18,13 @@ const ver = (await api(`apps/${app.id}/appStoreVersions?filter[platform]=IOS`)).
 if (!info || !ver) fail('no editable version');
 console.log('version', ver.attributes.versionString, ver.attributes.appStoreState);
 
-const infoLocs = await api(`appInfos/${info.id}/appInfoLocalizations`), verLocs = await api(`appStoreVersions/${ver.id}/appStoreVersionLocalizations`);
+const infoLocs = await api(`appInfos/${info.id}/appInfoLocalizations`);
 for (const [locale, t] of Object.entries(L.locales)) {
   const a = { name: t.name, subtitle: t.subtitle, ...(L.pageUrl && { privacyPolicyUrl: L.pageUrl }) }, il = infoLocs.find(x => x.attributes.locale === locale);
   step(`${locale} name`, il ? await patch('appInfoLocalizations', il.id, a) : await post('appInfoLocalizations', { locale, ...a }, { appInfo: rel('appInfos', info.id) }));
   const b = { description: t.description, keywords: t.keywords, promotionalText: t.promotionalText, ...(L.pageUrl && { supportUrl: L.pageUrl }) };
-  let vl = verLocs.find(x => x.attributes.locale === locale);
+  // آبل تسوي اللغة في النسخة بروحها يوم نضيفها في الاسم، فنقراها عقبها
+  let vl = (await api(`appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).find(x => x.attributes.locale === locale);
   const saved = step(`${locale} text`, vl ? await patch('appStoreVersionLocalizations', vl.id, b) : await post('appStoreVersionLocalizations', { locale, ...b }, { appStoreVersion: rel('appStoreVersions', ver.id) }));
   vl ??= saved;
   if (vl) await shots(locale, vl.id, t.shots);
@@ -56,7 +57,7 @@ step('category', await patch('appInfos', info.id, undefined, { primaryCategory: 
 
 const age = await api(`appInfos/${info.id}/ageRatingDeclaration`), none = {}, no = {};
 for (const k of ['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulated', 'gunsOrOtherWeapons', 'medicalOrTreatmentInformation', 'profanityOrCrudeHumor', 'sexualContentGraphicAndNudity', 'sexualContentOrNudity', 'matureOrSuggestiveThemes', 'violenceCartoonOrFantasy', 'violenceRealisticProlongedGraphicOrSadistic', 'violenceRealistic']) none[k] = 'NONE';
-for (const k of ['advertising', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat', 'parentalControls', 'ageAssurance', 'unrestrictedWebAccess', 'userGeneratedContent']) no[k] = false;
+for (const k of ['advertising', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat', 'parentalControls', 'ageAssurance', 'unrestrictedWebAccess', 'userGeneratedContent', 'socialMedia', 'socialMediaAgeRestricted', 'datingAndRelationships', 'sharedLocation']) no[k] = false;
 console.log('age rating fields not answered here:', Object.keys(age.attributes).filter(k => !(k in none) && !(k in no) && k !== 'horrorOrFearThemes').join(' '));
 step('age rating', await patch('ageRatingDeclarations', age.id, { ...none, ...no, horrorOrFearThemes: 'INFREQUENT_OR_MILD' }));
 
@@ -75,7 +76,10 @@ else step('price free', await ask('POST', 'appPriceSchedules', { data: { type: '
 
 const av = await ask('GET', `apps/${app.id}/appAvailabilityV2`);
 if (av.data) console.log('OK   countries were set before, left as they are');
-else step('countries', await ask('POST', 'v2/appAvailabilities', { data: { type: 'appAvailabilities', attributes: { availableInNewTerritories: false }, relationships: { app: rel('apps', app.id), territoryAvailabilities: { data: L.territories.map(t => ({ type: 'territoryAvailabilities', id: '${' + t + '}' })) } } }, included: L.territories.map(t => ({ type: 'territoryAvailabilities', id: '${' + t + '}', attributes: { available: true }, relationships: { territory: rel('territories', t) } })) }));
+else {
+  const all = (await api('territories?limit=200')).map(t => t.id);
+  step(`countries ${L.territories.join(' ')} of ${all.length}`, await ask('POST', 'v2/appAvailabilities', { data: { type: 'appAvailabilities', attributes: { availableInNewTerritories: false }, relationships: { app: rel('apps', app.id), territoryAvailabilities: { data: all.map(t => ({ type: 'territoryAvailabilities', id: '${' + t + '}' })) } } }, included: all.map(t => ({ type: 'territoryAvailabilities', id: '${' + t + '}', attributes: { available: L.territories.includes(t) }, relationships: { territory: rel('territories', t) } })) }));
+}
 
 const now = (await api(`apps/${app.id}/appInfos`)).find(i => i.id === info.id).attributes;
 console.log('age rating now:', now.appStoreAgeRating);
