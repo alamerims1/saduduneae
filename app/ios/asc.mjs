@@ -20,6 +20,16 @@ async function api(path, body) {
   return j.data;
 }
 
+// معرفات ما اعتمدها صاحب اللعبة: تنشال من آبل إذا هالملف هو اللي سجلها، وما نبني عليها
+const REJECTED = ['ae.sadudune.alboosh'];
+for (const r of REJECTED) {
+  const b = (await api(`bundleIds?filter[identifier]=${r}`)).find(b => b.attributes.identifier === r && b.attributes.name === 'Raee Alboosh');
+  if (!b) { console.log(r, 'is not registered'); continue; }
+  const d = await fetch('https://api.appstoreconnect.apple.com/v1/bundleIds/' + b.id, { method: 'DELETE', headers: { authorization: 'Bearer ' + token } });
+  console.log(r, d.ok ? 'removed from Apple' : `could not be removed (${d.status})`);
+}
+if (REJECTED.includes(appId)) { console.log('waiting for the new bundle id'); process.exit(0); }
+
 let id = (await api(`bundleIds?filter[identifier]=${appId}`)).find(b => b.attributes.identifier === appId);
 console.log('key works; bundle id', id ? 'already registered' : 'not registered yet');
 if (!id) {
