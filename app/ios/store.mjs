@@ -55,6 +55,9 @@ async function shots(locale, id, folder) {
 const cat = id => rel('appCategories', id);
 step('category', await patch('appInfos', info.id, undefined, { primaryCategory: cat('GAMES'), primarySubcategoryOne: cat('GAMES_SIMULATION'), primarySubcategoryTwo: cat('GAMES_RACING') }));
 
+// خط Handjet ومؤثرات pixelfx والأصوات مب من رسمنا، ورخصها تسمح
+step('content rights', await patch('apps', app.id, { contentRightsDeclaration: 'USES_THIRD_PARTY_CONTENT' }));
+
 const age = await api(`appInfos/${info.id}/ageRatingDeclaration`), none = {}, no = {};
 for (const k of ['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulated', 'gunsOrOtherWeapons', 'medicalOrTreatmentInformation', 'profanityOrCrudeHumor', 'sexualContentGraphicAndNudity', 'sexualContentOrNudity', 'matureOrSuggestiveThemes', 'violenceCartoonOrFantasy', 'violenceRealisticProlongedGraphicOrSadistic', 'violenceRealistic']) none[k] = 'NONE';
 for (const k of ['advertising', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat', 'parentalControls', 'ageAssurance', 'unrestrictedWebAccess', 'userGeneratedContent', 'socialMedia', 'socialMediaAgeRestricted', 'datingAndRelationships', 'sharedLocation']) no[k] = false;
@@ -66,9 +69,10 @@ step('version settings', await patch('appStoreVersions', ver.id, { copyright: `2
 const [build] = await api(`builds?filter[app]=${app.id}&filter[processingState]=VALID&sort=-uploadedDate&limit=1`);
 step(`build ${build?.attributes.version}`, await patch('appStoreVersions', ver.id, undefined, { build: rel('builds', build.id) }));
 
+// آبل ما تقبل الملاحظة بدون رقم تلفون صاحب الحساب، وهو اللي يكتبه بنفسه في حسابه
 const rd = (await ask('GET', `appStoreVersions/${ver.id}/appStoreReviewDetail`)).data;
-const notes = { notes: L.reviewNotes, demoAccountRequired: false };
-step('review notes', rd ? await patch('appStoreReviewDetails', rd.id, notes) : await post('appStoreReviewDetails', notes, { appStoreVersion: rel('appStoreVersions', ver.id) }));
+if (rd?.attributes.contactPhone) step('review notes', await patch('appStoreReviewDetails', rd.id, { notes: L.reviewNotes, demoAccountRequired: false }));
+else console.log('WAIT review contact: the owner has to add the phone number');
 
 const free = (await api(`apps/${app.id}/appPricePoints?filter[territory]=ARE&limit=200`)).find(p => +p.attributes.customerPrice === 0);
 if (!free) { bad++; console.log('FAIL no free price point'); }
