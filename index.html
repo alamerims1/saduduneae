@@ -329,7 +329,7 @@ function apply(){
  if(!cup)return;
  cup.lid(lidOn);if(inMenu)cup.prepare().catch(()=>{}); // have the cream cup ready before it is picked
  const b=inMenu&&drink===1;if(b!==back)cup.face(back=b); // قهوة اليوم shows the side with the line
- cup.shift(0,inMenu&&phone()?$('sheet').offsetHeight*.5+Math.max(0,760-innerHeight)*.9:0); // on a phone the sheet covers the bottom, so the cup moves up
+ cup.shift(0,inMenu&&phone()?$('sheet').offsetHeight*.5+Math.max(0,760-innerHeight)*.35:0); // on a phone the sheet covers the bottom, so the cup moves up
 }
 const pick=(id,fn)=>[...$(id).children].forEach((b,i,all)=>b.onclick=()=>{$(id).dataset.i=i;all.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));fn(i);apply()});
 pick('temp',i=>{iced=i===1});
