@@ -22,8 +22,15 @@ const Snd=(()=>{
   function bank(f){const b=BK[f]=BK[f]||{};if(!ac||b.buf||b.busy||b.fail>2)return b;b.busy=true;
     fetch(f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,n)=>ac.decodeAudioData(a,y,n))).then(x=>{b.buf=x}).catch(()=>{b.fail=(b.fail||0)+1}).then(()=>{b.busy=false});return b}
   function clip(f,k,v=1,loop){const c=CLIP[f][k],b=bank(f);if(!c||!b.buf||mute||ac.state!=='running')return null;const t=ac.currentTime,s=ac.createBufferSource(),g=ac.createGain();s.buffer=b.buf;g.gain.setValueAtTime(loop?0.0001:v,t);if(loop){s.loop=true;s.loopStart=c[0]+.1;s.loopEnd=c[0]+c[1]-.1;g.gain.linearRampToValueAtTime(v,t+2)}s.connect(g);g.connect(TALK.test(k)?bus.v:bus.s);loop?s.start(t,c[0]+.1):s.start(t,c[0],c[1]);return{s,g,d:c[1]}}
+  // الآيفون يسكت الصوت بعد ما تطلع من اللعبة وترد، حتى لو قال إنه شغال. فنبني الصوت من يديد يوم ترد
+  let nx=0,lpK=null,seenT=-1,seenP=0,badP=0,redo=false;
+  function renew(){if(!ac)return;const o=ac;ac=null;o.onstatechange=null;try{o.close().catch(()=>{})}catch(e){}
+    cur=want=vSrc=lp=rl=null;restT=vEnd=nx=badP=0;seenT=-1;drumT=.05;redo=!!lpK;for(const m of[...Object.values(MUS),...Object.values(BK)])m.busy=false,m.fail=0;on()}
+  // هل الصوت واقف؟ يا حالته مب شغالة، يا ساعته ما تتحرك
+  function dead(){const p=performance.now(),t=ac.currentTime;if(ac.state!=='running'){badP=badP||p;return p-badP>600}badP=0;if(t===seenT)return p-seenP>600;seenT=t;seenP=p;return false}
   function on(){
-    if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();out=ac.createGain();out.gain.value=mute?0:.7;for(const k in VOL){bus[k]=ac.createGain();bus[k].gain.value=volG(k);bus[k].connect(out)}
+    if(ac&&dead())return renew();
+    if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();ac.onstatechange=()=>{if(redo&&ac&&ac.state==='running'&&lpK){redo=false;lp=clip('tale',lpK[0],lpK[1],true)}};out=ac.createGain();out.gain.value=mute?0:.7;for(const k in VOL){bus[k]=ac.createGain();bus[k].gain.value=volG(k);bus[k].connect(out)}
       const c=ac.createDynamicsCompressor();out.connect(c);c.connect(ac.destination);
       nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;wind()}
     if(ac.state!=='running')ac.resume().catch(()=>{});
@@ -39,7 +46,7 @@ const Snd=(()=>{
     say(k,big,f='vo'){if(!ac)return 0;const t=ac.currentTime;if(!big&&t<vEnd+.25)return 0;const c=clip(f,k,1.35);if(!c)return 0;if(vSrc)try{vSrc.g.gain.setTargetAtTime(0,t,.03);vSrc.s.stop(t+.15)}catch(e){}vSrc=c;vEnd=t+c.d;return c.d},
     hush(){if(vSrc)try{vSrc.g.gain.setTargetAtTime(0,ac.currentTime,.08);vSrc.s.stop(ac.currentTime+.4)}catch(e){}vSrc=null;vEnd=0},
     fx(k,v=1){return!!clip('tale',k,v)},
-    loop(k,v=.8){this.unloop();lp=clip('tale',k,v,true)},unloop(){if(!lp)return;try{lp.g.gain.cancelScheduledValues(ac.currentTime);lp.g.gain.setTargetAtTime(0,ac.currentTime,.5);lp.s.stop(ac.currentTime+2)}catch(e){}lp=null},
+    loop(k,v=.8){this.unloop();lpK=[k,v];lp=clip('tale',k,v,true)},unloop(){lpK=null;if(!lp)return;try{lp.g.gain.cancelScheduledValues(ac.currentTime);lp.g.gain.setTargetAtTime(0,ac.currentTime,.5);lp.s.stop(ac.currentTime+2)}catch(e){}lp=null},
     // جو الميدان: المنصة والخفاف، يعلون كل ما قرب الخط
     crowd(k,h=0){if(!ac)return;if(k<0){for(const q of rl||[])try{q.g.gain.cancelScheduledValues(ac.currentTime);q.g.gain.setTargetAtTime(0,ac.currentTime,.7);q.s.stop(ac.currentTime+3)}catch(e){}rl=null;return}
       if(!rl){const a=clip('vo','roar',.0001,true),b=clip('vo','hooves',.0001,true);if(!a||!b)return;rl=[a,b];for(const q of rl)q.g.gain.cancelScheduledValues(ac.currentTime)}
@@ -50,7 +57,7 @@ const Snd=(()=>{
     vol(k,v){if(v===undefined)return VOL[k];on();VOL[k]=Math.max(0,Math.min(10,v));if(bus[k])bus[k].gain.setTargetAtTime(volG(k),ac.currentTime,.05);try{localStorage.setItem('azbati.vol',[VOL.m,VOL.s,VOL.v].join())}catch(e){}return VOL[k]},
     // الموسيقى ما تكمل والشاشة مسكرة
     wake(){if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},
-    sleep(v){if(ac)(v?ac.suspend():ac.resume()).catch(()=>{})},
+    sleep(v){if(!ac)return;if(v)return void ac.suspend().catch(()=>{});renew();setTimeout(()=>{if(ac&&!document.hidden&&(ac.state!=='running'||ac.currentTime===0))renew()},1200)},
     toggle(){on();mute=!mute;if(out)out.gain.value=mute?0:.7;try{localStorage.setItem('azbati.mute',mute?'1':'0')}catch(e){}return mute},
     stepS(sand=1){sand?noise(.09,.05+Math.random()*.025,1500+Math.random()*900,.8,0,'bandpass',600):noise(.035,.08,900+Math.random()*200,1.4)},
     thunder(){noise(1.1,.16,190,.5,0,'lowpass',70);noise(2.4,.2,110,.5,.35,'lowpass',45);noise(1.4,.09,150,.6,1.5,'lowpass',50)},
@@ -70,7 +77,7 @@ const Snd=(()=>{
     voice(w){const f={bean:620,bloom:760,yaddoh:330,dallah:300,arbab:170,suhail:220,khalfan:200,rocket:240}[w]||(210+w.length*14);for(let i=0;i<2;i++)tone(f*(.92+Math.random()*.2),.05,.035,'triangle',i*.055)},
     flap(){for(let i=0;i<7;i++)noise(.035,.06,1500+Math.random()*900,1.2,i*.05)},bark(){for(const w of[0,.17])tone(420,.09,.13,'sawtooth',w,190)},
     // جو المكان: عصافير الصبح، صرصور الليل، وطقطقة الضو
-    amb(clock,fire,rain=0){if(!ac||clock<0)return;const t=ac.currentTime;if(t<(this.nx||0))return;this.nx=t+.12;if(rain){noise(.22,.05,3400,.5);if(Math.random()<.5)tone(900+Math.random()*900,.03,.012,'sine')}
+    amb(clock,fire,rain=0){if(!ac||clock<0)return;const t=ac.currentTime;if(t<nx)return;nx=t+.12;if(rain){noise(.22,.05,3400,.5);if(Math.random()<.5)tone(900+Math.random()*900,.03,.012,'sine')}
       if(fire<150&&Math.random()<.5)noise(.02,.1*(1-fire/150)+.01,1800+Math.random()*2500,3);
       if(clock>300&&clock<560&&Math.random()<.035){const f=2600+Math.random()*1400,n=2+Math.floor(Math.random()*4);for(let i=0;i<n;i++)tone(f,.06,.022,'sine',i*.09,f*(1.12+Math.random()*.25))}
       if((clock>1150||clock<290)&&Math.random()<.09)for(let i=0;i<4;i++)tone(4300,.025,.011,'triangle',i*.045)},
