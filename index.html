@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2EADB">
 <title>Sadu Dune · قهوتك زاهبة</title>
-<meta name="claude:search" content="Home page of Sadu Dune, a specialty coffee brand from Al Wagan, Abu Dhabi, not yet open. In Emirati Arabic, right to left. A 3D coffee cup floats over flat colour fields and turns, moves and changes from the dark cup to the cream cup as you scroll through the menu of V60 and coffee of the day. Then the four house characters with stories that unlock on their reveal dates, a timed order mini game, the brand story and a map. Cream, sand, rust and near-black coffee.">
+<meta name="claude:search" content="Home page of Sadu Dune, a specialty coffee brand from Al Wagan, Abu Dhabi, not yet open. In Emirati Arabic, right to left. A 3D coffee cup floats over flat colour fields and turns, moves and changes from the dark cup to the cream cup as you scroll through the menu of V60 and coffee of the day. Then the four house characters with stories that unlock on their reveal dates, a timed order mini game, the brand story and a map. Cream, sand, caramel and near-black coffee, with small rust accents.">
 <meta name="description" content="Sadu Dune سدو دون: قهوة مختصة من الوقن، أبوظبي. V60 وقهوة اليوم، حار ولا بارد. تعرّف على أهل البيت والعب قبل الختم. بعدنا ما فتحنا.">
 <link rel="canonical" href="https://alamerims1.github.io/saduduneae/">
 <meta property="og:type" content="website">
@@ -50,7 +50,7 @@ img{display:block}[hidden]{display:none!important}
 #bar{position:fixed;z-index:30;top:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(var(--t) + 8px) 18px 8px;color:var(--ink);transition:color .4s}
 #bar::after{content:"";position:absolute;inset:auto 0 0;height:2.5px;background:currentColor;transform:scaleX(var(--sp,0));transform-origin:100% 50%;opacity:.85}
 #bar::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--cream);opacity:0;transition:opacity .3s,background-color .4s}
-[data-solid] #bar::before{opacity:1}[data-tone=dark] #bar::before{background:var(--ink)}[data-tone=rust] #bar::before{background:var(--rust)}
+[data-solid] #bar::before{opacity:1}[data-tone=dark] #bar::before{background:var(--ink)}[data-tone=rust] #bar::before{background:var(--caramel)}
 [data-tone=dark] #bar{color:var(--cream)}[data-tone=rust] #bar{color:var(--cream)}[data-tone=rust] .logo i{background:var(--ink)}
 .chip{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;white-space:nowrap}
 .chip i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 2.4s ease-out infinite}
@@ -59,7 +59,7 @@ img{display:block}[hidden]{display:none!important}
 #open i{display:grid;gap:6px;width:26px}#open i::before,#open i::after{content:"";height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease)}#open i::after{width:60%}
 #open:active i::after{transform:scaleX(1.66);transform-origin:100% 50%}
 
-#nav{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:calc(var(--t) + 8px) 22px calc(var(--b) + 24px);background:var(--rust);color:var(--cream);overscroll-behavior:contain}
+#nav{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:calc(var(--t) + 8px) 22px calc(var(--b) + 24px);background:var(--ink);color:var(--cream);overscroll-behavior:contain}
 #nav[open]{display:flex;flex-direction:column}
 #nav::backdrop{background:none}
 .js #nav[open]{animation:unveil .6s var(--drawer)}
@@ -192,10 +192,10 @@ details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
 .soon{justify-items:start}.soon p{font-size:18px;max-width:30em}
 
 /* a strip of words that never stops */
-.mq{display:flex;direction:ltr;overflow:hidden;background:var(--rust);color:var(--cream);padding-block:12px;user-select:none}
+.mq{display:flex;direction:ltr;overflow:hidden;background:var(--sand);color:var(--ink);padding-block:12px;user-select:none}
 .mq div{flex:none;display:flex;align-items:center;gap:28px;padding-inline-end:28px;font:800 clamp(26px,7vw,44px)/1.5 var(--kufi);white-space:nowrap;animation:slide 26s linear infinite}
 .mq .en{font:400 clamp(26px,7vw,44px)/1 Marcellus,serif;letter-spacing:.05em}
-.mq i{width:.34em;height:.34em;background:var(--ink);transform:rotate(45deg)}
+.mq i{width:.34em;height:.34em;background:var(--rust);transform:rotate(45deg)}
 @keyframes slide{to{transform:translateX(-100%)}}
 
 /* العب */
@@ -297,7 +297,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
  <button type="button" id="open" aria-haspopup="dialog" aria-controls="nav">القائمة<i aria-hidden="true"></i></button>
 </header>
 <dialog id="nav" aria-label="القائمة">
- <div class="top"><span class="logo" aria-hidden="true">SADU<i style="background:var(--ink)"></i> DUNE</span><button type="button" id="shut">سكّر<i aria-hidden="true"></i></button></div>
+ <div class="top"><span class="logo" aria-hidden="true">SADU<i></i> DUNE</span><button type="button" id="shut">سكّر<i aria-hidden="true"></i></button></div>
  <ol>
   <li style="--n:0"><a href="#menu"><span class="en">01</span>المنيو</a></li>
   <li style="--n:1"><a href="#family"><span class="en">02</span>أهل البيت</a></li>
@@ -391,7 +391,7 @@ $('yr').textContent=new Date().getFullYear();
 
 /* the cup's road. p runs 0 to 1 over the pinned screen; four parts, four colours. */
 const stage=$('stage'),view=$('view'),CUT=[.2,.45,.7],MID=[.1,.325,.575,.85],STOP={menu:.3,day:.56,camels:.745,cream:.97};
-const COL=[[242,234,219],[226,190,132],[178,58,34],[59,37,24]],TONE=['light','light','rust','dark'];
+const COL=[[242,234,219],[226,190,132],[138,90,59],[59,37,24]],TONE=['light','light','rust','dark'];
 const words=[...view.querySelectorAll('.word')],chaps=[...view.querySelectorAll('.chap')],ticks=[...view.querySelectorAll('.rail i')];
 let cup=null,failed=false,iced=true,p=0,ch=0,lastP=0,creamOK=false,asked=false;
 const span=()=>stage.offsetHeight-innerHeight,topOf=el=>el.getBoundingClientRect().top+scrollY;
@@ -424,8 +424,8 @@ function paint(){
  const cr=s>.5,cb=$('cups').children;if(cb[1].getAttribute('aria-pressed')!==String(cr)){cb[0].setAttribute('aria-pressed',!cr);cb[1].setAttribute('aria-pressed',cr)}
 }
 /* the bar takes the colour of what is under it, and its line shows how far down we are */
-const zones=[[view,()=>TONE[ch]],[$('family'),'dark'],[$('tale'),'dark'],[document.querySelector('.mq'),'rust'],[$('play'),'light'],[document.querySelector('.end'),'dark']];
-const themes={light:'#F2EADB',dark:'#1B1310',coffee:'#3B2518',rust:'#B23A22'},meta=document.querySelector('meta[name=theme-color]');
+const zones=[[view,()=>TONE[ch]],[$('family'),'dark'],[$('tale'),'dark'],[document.querySelector('.mq'),'light'],[$('play'),'light'],[document.querySelector('.end'),'dark']];
+const themes={light:'#F2EADB',dark:'#1B1310',coffee:'#3B2518',rust:'#8A5A3B'},meta=document.querySelector('meta[name=theme-color]');
 let ticking=false;
 function onScroll(){ticking=false;
  p=lim((scrollY-topOf(stage))/span());if(scrollY<topOf(stage)+stage.offsetHeight)paint();
