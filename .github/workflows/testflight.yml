@@ -28,7 +28,7 @@ jobs:
   upload:
     needs: apple
     if: needs.apple.outputs.app == 'yes'
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 30
     defaults:
       run:
