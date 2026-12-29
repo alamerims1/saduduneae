@@ -3,7 +3,7 @@ name: iOS app
 on:
   push:
     branches: [claude/project-thread-wnmdkv]
-    paths: ['app/**', '!app/testflight.txt', '!app/ios/ExportOptions.plist', '!app/ios/asc.mjs', 'game/**']
+    paths: ['app/**', '!app/testflight.txt', '!app/ios/ExportOptions.plist', '!app/testers.txt', '!app/ios/*.mjs', 'game/**']
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,0 +1,22 @@
+name: TestFlight testers
+# يضيف صاحب الحساب لمجموعة التجربة عقب ما تجهز النسخة. يشتغل بس يوم يتغير app/testers.txt
+on:
+  push:
+    branches: [claude/project-thread-wnmdkv]
+    paths: ['app/testers.txt']
+permissions:
+  contents: read
+jobs:
+  testers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: node app/ios/testers.mjs
