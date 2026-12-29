@@ -18,10 +18,15 @@ const token = () => {
 // السجل مفتوح للكل، فما نطبع فيه أي إيميل
 const hide = t => t.replace(/[^\s"']+@[^\s"']+/g, '***');
 
+// يرد النتيجة حتى لو رفضت آبل، عشان نكمل باقي الخانات
+export async function ask(method, path, body) {
+  const url = 'https://api.appstoreconnect.apple.com/' + (/^v\d\//.test(path) ? '' : 'v1/') + path;
+  const r = await fetch(url, { method, headers: { authorization: 'Bearer ' + token(), 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
+  const j = r.status === 204 ? {} : await r.json().catch(() => ({}));
+  return { ok: r.ok, data: j.data, error: r.ok ? '' : hide(`Apple ${r.status} on ${method} ${path.split('?')[0]}: ${(j.errors || []).map(e => `${e.title}. ${e.detail} ${e.source?.pointer ?? ''}`).join(' | ')}`) };
+}
 export async function api(path, body) {
-  const r = await fetch('https://api.appstoreconnect.apple.com/v1/' + path, { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + token(), 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
-  if (r.status === 204) return;
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) fail(hide(`Apple ${r.status} on ${path.split('?')[0]}: ${(j.errors || []).map(e => `${e.title}. ${e.detail}`).join(' ')}`));
-  return j.data;
+  const r = await ask(body ? 'POST' : 'GET', path, body);
+  if (!r.ok) fail(r.error);
+  return r.data;
 }
