@@ -9,7 +9,25 @@ permissions:
   contents: read
 concurrency: testflight
 jobs:
+  apple:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      app: ${{ steps.asc.outputs.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: asc
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: node app/ios/asc.mjs
   upload:
+    needs: apple
+    if: needs.apple.outputs.app == 'yes'
     runs-on: macos-26
     timeout-minutes: 30
     defaults:
