@@ -234,8 +234,9 @@ details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
 .game .btn{margin-top:8px}
 #best{font-weight:600;color:var(--warm)}
 .more{display:grid;gap:12px;margin-top:10px}
-.more a{display:grid;grid-template-columns:96px 1fr 24px;align-items:center;gap:14px;padding:10px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--ink);text-decoration:none;transition:transform .16s var(--ease),background-color .25s,color .25s}
+.more a,.shut{display:grid;grid-template-columns:96px 1fr 24px;align-items:center;gap:14px;padding:10px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--ink);text-decoration:none;transition:transform .16s var(--ease),background-color .25s,color .25s}
 .more a:active{transform:scale(.98)}
+.shut{box-shadow:inset 0 0 0 1.5px rgba(27,19,16,.3)}.shut img{filter:grayscale(1) brightness(.55)}.shut b,.shut span{opacity:.75}
 .more img{width:96px;height:72px;object-fit:cover;border-radius:12px}
 .more b{display:block;font:800 19px/1.5 var(--kufi)}
 .more span{display:block;font-size:15px;line-height:1.5}
@@ -359,7 +360,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
    <a class="btn hot" href="arbab/">العب الحين<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5.500 4.500 12l6.500 6.500"/></svg></a></div>
  </article>
  <div class="more">
-  <a id="bosh" href="game/" hidden><img src="game/share.jpg" width="1200" height="630" alt="" loading="lazy"><div><b>راعي البوش</b><span>عزبة جدّك وناقة وحدة، وحوار تربيه لين الختامي.</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5.500 4.500 12l6.500 6.500"/></svg></a>
+  <div class="shut" id="bosh"><img src="game/share.jpg" width="1200" height="630" alt="" loading="lazy"><div><b>راعي البوش</b><span>مقفولة الحين. قريب على آب ستور.</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8.500 10.500V7.500a3.500 3.500 0 0 1 7 0v3"/></svg></div>
   <a href="cup3d.html"><img src="img/cup-camels.jpg" alt="" loading="lazy"><div><b>العب بالكوب</b><span>لفّه، هزّه، واسمع الثلج.</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5.500 4.500 12l6.500 6.500"/></svg></a>
  </div>
 </div></section>
@@ -520,12 +521,6 @@ const boot=async()=>{new Image().src='cup3d/band.webp';
  new IntersectionObserver(([e])=>cup.play(e.isIntersecting)).observe(stage)}catch(e){console.warn('3D cup unavailable, showing the picture',e);failed=true;$('c').remove();$('pic').hidden=false;view.classList.add('dead');pose()}};
 const later=()=>('requestIdleCallback'in window?requestIdleCallback(boot,{timeout:1500}):setTimeout(boot,300));
 document.readyState==='complete'?later():addEventListener('load',later,{once:true});
-</script>
-<script>
-/* راعي البوش: يطلع للي عندهم كود التجربة، وللكل يوم يصير game/on.json على open */
-(async()=>{try{const K='azbati.key',q=new URLSearchParams(location.search).get('k');if(q)localStorage.setItem(K,q.trim());
-const c=await(await fetch('game/on.json',{cache:'no-store'})).json();let a=2166136261;for(const x of localStorage.getItem(K)||'')a=Math.imul(a^x.codePointAt(0),16777619)>>>0;
-if(c.mode==='open'||c.mode==='friends'&&a===c.key)document.getElementById('bosh').hidden=false}catch(e){}})();
 </script>
 </body>
 </html>
