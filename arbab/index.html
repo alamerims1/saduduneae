@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قبل لا يختم الأرباب</title>
+<meta name="claude:search" content="One-thumb coffee order game for phones by Sadu Dune, in Emirati Arabic. Tap the ingredients in the right order before the guests lose patience, or Al Arbab, the living book, slams his rejected stamp. Three stages (morning, afternoon, rush night) with up to three stars each, three guests with different tempers, two guests at once, a final challenge from Al Arbab, and an open round. 3D characters, sound, best scores. Cooking, time management, arcade game.">
+<meta name="description" content="لعبة من سدو دون: جهّز الطلب بالترتيب قبل لا يخلص الوقت ويختم الأرباب «مرفوض».">
+<meta name="theme-color" content="#F0CF9F">
+<link rel="icon" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<meta property="og:title" content="قبل لا يختم الأرباب · Sadu Dune">
+<meta property="og:description" content="جهّز الطلب بالترتيب قبل لا يخلص الوقت.">
+<meta property="og:image" content="https://alamerims1.github.io/saduduneae/img/share.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;700&family=Noto+Kufi+Arabic:wght@800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" data-mode="loading">
+  <svg class="land" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="400" height="400" class="sky"/><circle cx="118" cy="150" r="74" class="sun"/>
+    <path d="M-10 232Q70 176 150 214T300 196T410 226V400H-10Z" class="far"/><path d="M150 214Q120 240 60 262Q110 236 96 196Q122 200 150 214Z" class="farS"/>
+    <path d="M-10 290Q90 232 190 270T410 246V400H-10Z" class="near"/><path d="M190 270Q230 262 300 250Q262 280 270 330Q230 290 190 270Z" class="nearS"/>
+  </svg>
+
+  <header class="hud">
+    <div class="score"><b id="score">0</b><small id="streak"></small><small id="rest"></small></div>
+    <div id="stamps" role="img" aria-label="الأختام: 0 من 3"><i></i><i></i><i></i></div>
+    <div class="tools"><button id="sound" aria-label="الصوت" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="on" d="M16 8.5q3 3.5 0 7M18.6 6q5 6 0 12"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5"/></svg></button>
+    <button id="stop" aria-label="وقّف"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  </header>
+
+  <section id="stage" aria-label="الكاونتر">
+    <div id="maker" class="who"><img class="on" data-p="idle" src="img/habboub-idle.webp" alt="حبّوب"><img data-p="wave" src="img/habboub-wave.webp" alt=""></div>
+    <div id="seats"></div>
+    <p id="toast"></p>
+    <div id="boss" class="who"><img class="on" data-p="idle" src="img/arbab-idle.webp" alt=""><img data-p="raise" src="img/arbab-raise.webp" alt=""><img data-p="hit" src="img/arbab-hit.webp" alt=""></div>
+  </section>
+
+  <div id="pad" role="group" aria-label="المكونات"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <section id="title" class="sheet">
+    <h1>قبل لا يختم<br>الأرباب</h1>
+    <p>جهّز الطلب بالترتيب، قبل لا يوصل بختمه.</p>
+    <div class="cast"><img class="a" src="img/arbab-raise.webp" alt="الأرباب رافع ختم مرفوض"><img class="h" src="img/habboub-idle.webp" alt="حبّوب"><img class="d" src="img/dalloul-idle.webp" alt="دلّول"></div>
+    <footer><button id="play" class="go" disabled>لحظة…</button><a class="home" href="../">رد للموقع</a></footer>
+  </section>
+
+  <section id="levels" class="sheet"><h2>أي وقت تبا؟</h2><div id="list"></div></section>
+
+  <section id="pause" class="sheet veil"><h2>وقفنا شوي</h2><button id="resume" class="go">كمّل</button><button class="soft toLevels">المراحل</button></section>
+
+  <section id="over" class="sheet veil">
+    <div class="judge"><img src="img/arbab-idle.webp" alt="الأرباب"><b id="yes">مقبول</b></div>
+    <div class="slip"><h2 id="verdict"></h2><div id="stars"></div><p class="big" id="final"></p><p id="record"></p><dl><div><dt>طلبات زهبت</dt><dd id="served"></dd></div><div><dt>أطول سلسلة</dt><dd id="chain"></dd></div></dl></div>
+    <button id="next" class="go"></button>
+    <div class="row"><button id="again" class="soft">مرة ثانية</button><button class="soft toLevels">المراحل</button></div>
+  </section>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>
