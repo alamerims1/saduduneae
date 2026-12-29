@@ -14,7 +14,7 @@ const fail=m=>{$('load').classList.remove('done');$('load').textContent=m};
 
 /* ---------- renderer ---------- */
 const canvas=$('c');
-let R;try{R=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){fail('جهازك ما يشغّل الـ3D، جرّب متصفح ثاني');throw e}
+let R;try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:SITE,powerPreference:'high-performance'})}catch(e){fail('جهازك ما يشغّل الـ3D، جرّب متصفح ثاني');throw e}
 R.outputColorSpace=THREE.LinearSRGBColorSpace; // the shaders write display values themselves
 R.toneMapping=THREE.NoToneMapping;R.autoClear=false;
 const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,1,400);
@@ -110,10 +110,10 @@ function drawRug(){
 shared.uRug.value=drawRug();
 
 /* ---------- drifting grains ---------- */
-const sandU={uPx:{value:1}};
+const sandU={uPx:{value:1}};let grains;
 {const n=1300,a=new Float32Array(n*4),g=new THREE.BufferGeometry();for(let i=0;i<a.length;i++)a[i]=Math.random();
  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('seed',new THREE.BufferAttribute(a,4));
- const p=new THREE.Points(g,mat(sandV,sandF,sandU,{transparent:true,depthWrite:false}));p.frustumCulled=false;p.renderOrder=5;S.add(p)}
+ const p=new THREE.Points(g,mat(sandV,sandF,sandU,{transparent:true,depthWrite:false}));p.frustumCulled=false;p.renderOrder=5;S.add(grains=p)}
 
 /* ---------- physics + hand ---------- */
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -232,6 +232,9 @@ export const cup3d={
  lid(on){st.lid=on},shake,design,prepare:needCream,
  face(back){const b=back?Math.PI:0,k=2*Math.PI;spin=0;h.yaw.t=b+k*Math.round((h.yaw.t-b)/k)},
  shift(x,y){shiftT=[x,y]}, // move the picture by this many pixels: left, up
+ // the home page shows the cup alone, floating over the page, and ties it to the scroll
+ float(on){bg.visible=grains.visible=!on;R.autoClear=on;R.setClearColor(0,0)},
+ turn(d){h.yaw.t+=d},swap(v){swapK=swapT=v},zoom(z){zoomT=z},
  play(on){if(on!==playing){playing=on;run()}}};
 window.sadu={design,get swap(){return swapK},set swap(v){swapK=swapT=v},W,h,st,advance,place,R,S,cam,shake,sync,size,set(o){if('zoom'in o)zoom=zoomT=o.zoom;if('elev'in o)elev=o.elev;if('lidK'in o)lidK=o.lidK;if('held'in o)held=o.held},
  async shot(){place(1e-4);R.render(S,cam);return canvas.toDataURL('image/jpeg',.93)}};
