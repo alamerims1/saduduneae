@@ -33,7 +33,7 @@ function stepRace(r,dt,ease){
       if(q.style==='stubborn'){const near=r.run.some(o=>o!==q&&Math.abs(o.p-q.p)<5);v+=near?.12:r.run.every(o=>o===q||o.p<q.p)?0:-.38}
       if(ease){q.st=Math.min(q.stMax,q.st+RT.easeSt*dt);v-=RT.easeV}else q.st-=RT.drain*dt;
       v+=q.boost;if(r.stickT>0)v+=RT.stickV*r.L.stick;if(q.st<=0){q.st=0;v-=2.6}
-    }else{v+=Math.sin(r.t*.7+q.ph)*.25;const gap=q.p-m.p;if(!m.fin)v-=Math.max(-.45,Math.min(.35,gap*.014))}
+    }else{v+=Math.sin(r.t*.7+q.ph)*.25;const gap=q.p-m.p;if(q.ghost)v=q.base;else if(!m.fin)v-=Math.max(-.45,Math.min(.35,gap*.014))}
     v*=Math.min(1,.35+r.t*.3);q.v+=(v-q.v)*Math.min(1,dt*3);q.p+=q.v*dt;
     if(!q.fin&&q.p>=RT.len){q.fin=r.t-(q.p-RT.len)/q.v;r.order.push(q)}
   }
