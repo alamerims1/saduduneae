@@ -1006,7 +1006,7 @@ window.LANG_D={
 "سوق حمران": "Hamran market",
 "الوقن": "Al Wagan",
 "البياطرة": "Vets",
-"الدورة": "Roundabout",
+"الدورة": "Race meet",
 "الكرين": "Kireen",
 "القوع": "Al Quaa",
 "وين بتروح؟": "Where to?",

@@ -59,10 +59,11 @@ step('category', await patch('appInfos', info.id, undefined, { primaryCategory: 
 step('content rights', await patch('apps', app.id, { contentRightsDeclaration: 'USES_THIRD_PARTY_CONTENT' }));
 
 const age = await api(`appInfos/${info.id}/ageRatingDeclaration`), none = {}, no = {};
-for (const k of ['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulated', 'gunsOrOtherWeapons', 'medicalOrTreatmentInformation', 'profanityOrCrudeHumor', 'sexualContentGraphicAndNudity', 'sexualContentOrNudity', 'matureOrSuggestiveThemes', 'violenceCartoonOrFantasy', 'violenceRealisticProlongedGraphicOrSadistic', 'violenceRealistic']) none[k] = 'NONE';
+for (const k of ['contests', 'gamblingSimulated', 'gunsOrOtherWeapons', 'medicalOrTreatmentInformation', 'profanityOrCrudeHumor', 'sexualContentGraphicAndNudity', 'sexualContentOrNudity', 'matureOrSuggestiveThemes', 'violenceCartoonOrFantasy', 'violenceRealisticProlongedGraphicOrSadistic', 'violenceRealistic']) none[k] = 'NONE';
 for (const k of ['advertising', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat', 'parentalControls', 'ageAssurance', 'unrestrictedWebAccess', 'userGeneratedContent', 'socialMedia', 'socialMediaAgeRestricted', 'datingAndRelationships', 'sharedLocation']) no[k] = false;
-console.log('age rating fields not answered here:', Object.keys(age.attributes).filter(k => !(k in none) && !(k in no) && k !== 'horrorOrFearThemes').join(' '));
-step('age rating', await patch('ageRatingDeclarations', age.id, { ...none, ...no, horrorOrFearThemes: 'INFREQUENT_OR_MILD' }));
+console.log('age rating fields not answered here:', Object.keys(age.attributes).filter(k => !(k in none) && !(k in no) && !['horrorOrFearThemes', 'alcoholTobaccoOrDrugUseOrReferences'].includes(k)).join(' '));
+// قصة الشنطة: غريب يعرض شي يسرّع المطية، واللجنة تعاقب عليه
+step('age rating', await patch('ageRatingDeclarations', age.id, { ...none, ...no, horrorOrFearThemes: 'INFREQUENT_OR_MILD', alcoholTobaccoOrDrugUseOrReferences: 'INFREQUENT_OR_MILD' }));
 
 const owner = (await api('users?limit=50')).find(u => u.attributes.roles.includes('ACCOUNT_HOLDER')).attributes;
 step('version settings', await patch('appStoreVersions', ver.id, { copyright: `2026 ${owner.firstName} ${owner.lastName}`, releaseType: 'MANUAL' }));
